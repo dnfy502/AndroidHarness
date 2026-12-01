@@ -55,6 +55,9 @@ internal class AppRuntimePolicy(private val context: Context, private val settin
         if (shown) { leaving?.cancel(); visible.value = true } else leaveIfHidden()
     }
 
+    /** True while an activity or the assistant panel is on screen. */
+    fun isShown(): Boolean = visible.value
+
     private fun leaveIfHidden() {
         if (started.isNotEmpty() || overlayShown) return
         // Activity replacement and rotation must not interrupt an active agent.

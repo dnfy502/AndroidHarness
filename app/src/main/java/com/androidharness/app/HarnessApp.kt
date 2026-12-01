@@ -469,7 +469,7 @@ class AppContainer(val appContext: Context) {
     val githubRepositories = com.androidharness.app.github.GitHubWorkspaces(this)
     val automation = com.androidharness.app.automation.AutomationManager(this)
     val reminders = com.androidharness.app.reminders.ReminderManager(appContext)
-    val clockAlarms = com.androidharness.app.reminders.ClockAlarms(appContext)
+    val clockAlarms = com.androidharness.app.reminders.ClockAlarms(appContext) { runtimePolicy.isShown() }
     val projectDeletion = com.androidharness.app.workspace.ProjectDeletion(this)
     internal var telegram = com.androidharness.app.telegram.TelegramManager(this)
     val interactiveTerminal = com.androidharness.app.terminal.InteractiveTerminalManager(linuxEnv, runManager)

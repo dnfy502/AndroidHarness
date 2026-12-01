@@ -10,7 +10,7 @@ import java.time.DayOfWeek
 /** What the Chat alarm tools need, so they can be tested without Android. */
 interface ClockBackend {
     fun clockAvailable(): Boolean
-    /** Android only lets an app open the Clock app while the app is on screen. */
+    /** Android only lets an app open the Clock app while one of its windows is visible. */
     fun inForeground(): Boolean
     /** Returns null on success, or a reason it failed. */
     fun setAlarm(hour: Int, minute: Int, label: String?, days: List<DayOfWeek>): String?
@@ -22,11 +22,19 @@ interface ClockBackend {
  * other alarm. This needs only the normal SET_ALARM permission; the Clock app
  * owns the alarm afterwards, so it cannot be listed or removed from here.
  */
-class ClockAlarms(private val context: Context) : ClockBackend {
+class ClockAlarms(
+    private val context: Context,
+    /**
+     * True while an activity or the assistant panel is on screen. The panel is a
+     * VoiceInteractionSession window, so the process importance alone misses it
+     * even though Android lets that visible window start the Clock activity.
+     */
+    private val onScreen: () -> Boolean = { false },
+) : ClockBackend {
     override fun clockAvailable(): Boolean =
         Intent(AlarmClock.ACTION_SET_ALARM).resolveActivity(context.packageManager) != null
 
-    override fun inForeground(): Boolean = ActivityManager.RunningAppProcessInfo()
+    override fun inForeground(): Boolean = onScreen() || ActivityManager.RunningAppProcessInfo()
         .also { ActivityManager.getMyMemoryState(it) }
         .importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
 
