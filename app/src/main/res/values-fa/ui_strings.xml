@@ -87,9 +87,7 @@
     <string name="ui_retry">"دوباره امتحان کنید"</string>
     <string name="ui_details">"جزئیات"</string>
     <string name="ui_open_subagent_page">"صفحه زیر عامل را باز کنید"</string>
-    <string name="ui_what_do_you_want_to_build">"چه چیزی می خواهید بسازید؟"</string>
     <string name="ui_connect_a_provider">"یک ارائه دهنده را وصل کنید"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"با یک ایده شروع کنید یا یک پروژه جدید ایجاد کنید."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"برای شروع یک کلید API برای OpenAI، Anthropic یا Gemini اضافه کنید."</string>
     <string name="ui_open_buy_me_a_coffee">"برای من قهوه بخرید را باز کنید"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"هیچ مرورگری در دسترس نیست. برای اهدا به سایت buymeacoffee.com/sanuj7 مراجعه کنید."</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"به ما در ادامه ساختن کمک کنید"</string>
     <string name="ui_open_navigation">"ناوبری را باز کنید"</string>
     <string name="ui_forked_session">"جلسه فورکی"</string>
-    <string name="ui_workspace_files">"فایل های فضای کاری"</string>
     <string name="ui_more_options">"گزینه های بیشتر"</string>
     <string name="ui_search_depth">"عمق جستجو"</string>
     <string name="ui_search_depth_current">"عمق جستجو: %1$s"</string>

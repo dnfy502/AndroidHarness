@@ -87,9 +87,7 @@
     <string name="ui_retry">"Cuba semula"</string>
     <string name="ui_details">"Butiran"</string>
     <string name="ui_open_subagent_page">"Buka halaman subagen"</string>
-    <string name="ui_what_do_you_want_to_build">"Apa yang anda mahu bina?"</string>
     <string name="ui_connect_a_provider">"Sambungkan pembekal"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"Mulakan dengan idea atau buat projek baharu."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Tambahkan kunci API untuk OpenAI, Anthropic atau Gemini untuk bermula."</string>
     <string name="ui_open_buy_me_a_coffee">"Buka Beli Saya Kopi"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Tiada penyemak imbas tersedia. Lawati buymeacoffee.com/sanuj7 untuk menderma."</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"Bantu kami terus membina"</string>
     <string name="ui_open_navigation">"Buka navigasi"</string>
     <string name="ui_forked_session">"Sesi bercabang"</string>
-    <string name="ui_workspace_files">"Fail ruang kerja"</string>
     <string name="ui_more_options">"Lebih banyak pilihan"</string>
     <string name="ui_search_depth">"Kedalaman carian"</string>
     <string name="ui_search_depth_current">"Kedalaman carian: %1$s"</string>

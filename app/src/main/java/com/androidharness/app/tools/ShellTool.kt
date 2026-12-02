@@ -57,7 +57,7 @@ class ShellTool(
                 )
             val cwd =
                 if (remote != null) File(remote.commandPath(args["cwd"]?.jsonPrimitive?.content ?: "."))
-                else resolveShellWorkingDirectory(args["cwd"]?.jsonPrimitive?.content, root, ctx.sandboxOff)
+                else resolveShellWorkingDirectory(args["cwd"]?.jsonPrimitive?.content, root, ctx.sandboxOff || ctx.readOutsideWorkspace)
 
             // Full access skips the denylist re-check; the engine already
             // gated this call against the same policy.

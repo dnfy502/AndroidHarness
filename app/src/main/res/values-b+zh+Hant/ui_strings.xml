@@ -87,9 +87,7 @@
     <string name="ui_retry">"重試"</string>
     <string name="ui_details">"詳情"</string>
     <string name="ui_open_subagent_page">"開啟子智慧體頁面"</string>
-    <string name="ui_what_do_you_want_to_build">"你想構建什麼？"</string>
     <string name="ui_connect_a_provider">"連線提供商"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"從一個想法開始，或建立新專案。"</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"新增 OpenAI、Anthropic 或 Gemini 的 API 金鑰以開始使用。"</string>
     <string name="ui_open_buy_me_a_coffee">"開啟 Buy Me a Coffee"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"沒有可用的瀏覽器。請訪問 buymeacoffee.com/sanuj7 捐贈。"</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"支援我們繼續開發"</string>
     <string name="ui_open_navigation">"開啟導航"</string>
     <string name="ui_forked_session">"分支會話"</string>
-    <string name="ui_workspace_files">"工作區檔案"</string>
     <string name="ui_more_options">"更多選項"</string>
     <string name="ui_search_depth">"搜尋深度"</string>
     <string name="ui_search_depth_current">"搜尋深度：%1$s"</string>

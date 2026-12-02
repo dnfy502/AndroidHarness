@@ -36,12 +36,11 @@ import com.androidharness.app.ui.common.Button
 internal fun EmptyState(
     hasProvider: Boolean,
     onAddProvider: () -> Unit,
-    chatOnly: Boolean = false,
     /** Fill the chat list's viewport (fillParentMaxHeight) so content can center. */
     modifier: Modifier = Modifier,
 ) {
     if (hasProvider) {
-        ChatEmptyState(modifier = modifier, code = !chatOnly)
+        ChatEmptyState(modifier = modifier)
         return
     }
     val uiContext = androidx.compose.ui.platform.LocalContext.current

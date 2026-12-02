@@ -48,6 +48,7 @@ fun ChatWorkspaceScreen(
     onOpenFiles: () -> Unit = {},
     onOpenSubagent: (String) -> Unit,
     onOpenSettings: () -> Unit = {},
+    onAttachWorkspace: () -> Unit = {},
     onNavigateToSession: (String) -> Unit = {},
     searchMessageId: String? = null,
     onNavigateToMessage: (String, String?) -> Unit = { sid, _ -> onNavigateToSession(sid) },
@@ -57,6 +58,12 @@ fun ChatWorkspaceScreen(
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = com.androidharness.app.data.AppSettings())
     val chatState by viewModel.state.collectAsStateWithLifecycle()
     val project by viewModel.activeWorkspace.collectAsStateWithLifecycle(initialValue = null)
+    // Projects stay optional: panes appear automatically only when the user attached one.
+    val attachedProject by remember(chatState.sessionId) {
+        container.workspace.workProjectForChat(chatState.sessionId)
+    }.collectAsStateWithLifecycle(initialValue = null)
+    val nonDefaultWorkspace = attachedProject != null ||
+        project?.kind?.let { it != com.androidharness.app.workspace.WorkspaceManager.KIND_APP } == true
     val focus = LocalFocusManager.current
     val inputFocus = remember { FocusRequester() }
     val scope = rememberCoroutineScope()
@@ -91,7 +98,8 @@ fun ChatWorkspaceScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val windowWidth = maxWidth.value
         val fontScale = LocalDensity.current.fontScale
-        val wide = useWorkspacePanes(settings.workspaceLayout, maxWidth.value, fontScale)
+        val wide = useWorkspacePanes(settings.workspaceLayout, maxWidth.value, fontScale) &&
+            (settings.workspaceLayout == WorkspaceLayoutMode.DESKTOP || nonDefaultWorkspace)
         val desktop = settings.workspaceLayout != WorkspaceLayoutMode.PHONE && (wide || inheritedDesktop)
         val embedded = settings.workspaceLayout != WorkspaceLayoutMode.PHONE && (desktop || toolsUsed)
         val visible = settings.workspaceLayout != WorkspaceLayoutMode.PHONE && if (wide) panelOpen else compactOpen
@@ -188,6 +196,7 @@ fun ChatWorkspaceScreen(
                             onOpenFiles = { if (embedded) showTool("Files") else onOpenFiles() },
                             onOpenSubagent = { guard.navigate { onOpenSubagent(it) } },
                             onOpenSettings = { guard.navigate(onOpenSettings) },
+                            onAttachWorkspace = { guard.navigate(onAttachWorkspace) },
                             onNavigateToSession = { guard.navigate { onNavigateToSession(it) } }, searchMessageId = searchMessageId,
                             onNavigateToMessage = { sid, mid -> guard.navigate { onNavigateToMessage(sid, mid) } })
                     }, panel = {

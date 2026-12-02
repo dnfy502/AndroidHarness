@@ -23,6 +23,11 @@ data class ToolContext(
     val imageInputAllowed: Boolean = true,
     val configuration: com.androidharness.app.config.HarnessConfig? = null,
     val skills: com.androidharness.app.skills.SkillStore? = null,
+    /**
+     * This call is a READ-tier action: tools may resolve absolute paths outside
+     * the workspace root (cwd for read-only shell commands). Writes never set it.
+     */
+    val readOutsideWorkspace: Boolean = false,
 )
 
 data class ToolResult(

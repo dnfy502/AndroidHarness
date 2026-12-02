@@ -72,13 +72,11 @@ import kotlinx.coroutines.launch
 
 /**
  * New Chat screen. Identity sits in the upper part (mark, headline,
- * agent choice, support links), leaving the composer to the thumb.
+ * support links), leaving the composer to the thumb.
  */
 @Composable
 internal fun ChatEmptyState(
     modifier: Modifier = Modifier,
-    /** Code-style copy and mark. */
-    code: Boolean = false,
 ) {
     // One counter drives the whole entrance so every piece keeps its layout
     // slot from the first frame and only fades, rises and scales in.
@@ -108,20 +106,19 @@ internal fun ChatEmptyState(
             ) {
                 ChatHeroMark(
                     icon = null,
-                    morph = if (code) LogoMorph.Code else LogoMorph.Discover,
+                    morph = LogoMorph.Discover,
                     visible = step > 0,
                 )
                 Spacer(Modifier.height(20.dp))
                 Text(
-                    if (code) stringResource(R.string.ui_what_do_you_want_to_build) else stringResource(R.string.chat_empty_title),
+                    stringResource(R.string.chat_empty_title),
                     style = MaterialTheme.typography.headlineMediumEmphasized,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.enterRise(step > 1),
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    if (code) stringResource(R.string.ui_start_with_an_idea_or_create_a)
-                    else stringResource(R.string.chat_empty_description),
+                    stringResource(R.string.chat_empty_description),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

@@ -96,7 +96,7 @@ class DesktopInputDeviceTest {
         await { find("Delete") != null }
         tap("Delete"); tap("Delete chat")
         await { runBlocking { c.sessions.session(first) == null } }
-        await { find("What do you want to build?") != null }
+        await { find("What is on your mind?") != null }
         assertNotNull(find("Donate"))
         assertNotNull(find("Native other chat"))
     }
@@ -142,7 +142,7 @@ class DesktopInputDeviceTest {
         tap("Close")
         key(KeyEvent.KEYCODE_L, KeyEvent.META_CTRL_ON)
         key(KeyEvent.KEYCODE_N, KeyEvent.META_CTRL_ON)
-        await { find("What do you want to build?") != null }
+        await { find("What is on your mind?") != null }
     }
 
     private fun withWorkspace(block: (File, String, ActivityScenario<ChatListTestActivity>) -> Unit) = runBlocking {

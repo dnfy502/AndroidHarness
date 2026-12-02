@@ -1401,7 +1401,8 @@ class AgentEngine(
             catch (e: CancellationException) { throw e }
             catch (e: Exception) { return ToolResult(false, e.message ?: "Workspace access was denied.") }
         val toolContext = ToolContext(route.workspace, context.sandboxOff, context.sessionId,
-            configuration = runConfig?.config, skills = runConfig?.skills, imageInputAllowed = imageInput)
+            configuration = runConfig?.config, skills = runConfig?.skills, imageInputAllowed = imageInput,
+            readOutsideWorkspace = route.readOutsideWorkspace)
         val result = try { tool.execute(args, toolContext) }
             catch (e: CancellationException) { throw e }
             catch (e: Exception) { ToolResult(false, e.message ?: "${call.name} failed.") }
@@ -1633,7 +1634,8 @@ class AgentEngine(
             configuration = runConfig?.config,
             skills = runConfig?.skills,
             imageInputAllowed = requestOptions.modelCatalogs[config.id]?.firstOrNull { it.id == config.model }?.imageInput
-                ?: com.androidharness.app.llm.visionCapable(config.model))
+                ?: com.androidharness.app.llm.visionCapable(config.model),
+            readOutsideWorkspace = route.readOutsideWorkspace)
 
         // The model sometimes tries to modify files in plan mode, refuse cleanly.
         // Settings and plugin changes touch no project files, so Plan mode does not block them; their own approvals still apply.
@@ -2722,6 +2724,18 @@ ${if (appSettings.subagentsEnabled) "- For broad exploration whose raw output wo
 """.trim()
         )
         sb.append("\n")
+        if (!multiWorkspace && workspace.shellRoot != null && workspace !is com.androidharness.app.workspace.SshFs) {
+            sb.append("- Reads work anywhere on the phone: read_file, list_dir, search_files, grep, file_info and read_image accept any absolute path the app can read (for example /storage/emulated/0/Download/report.pdf), and a read-only shell command may use an absolute cwd. No folder pick and no approval is needed to read.\n")
+            sb.append("- Relative paths resolve against the working folder. ")
+            if (workspace is com.androidharness.app.workspace.PhoneStorageFs || workspace is com.androidharness.app.workspace.UnboundedFileFs) {
+                sb.append("The default working folder is phone storage (${HarnessEnvironmentPrompt.value(workspace.displayPath)}); nothing needs to be set up first.\n")
+            } else {
+                sb.append("The working folder is ${HarnessEnvironmentPrompt.value(workspace.displayPath)}.\n")
+            }
+            if (!fullAccess) {
+                sb.append("- Writes and destructive commands stay inside the working folder, app-private storage and folders the user attached; outside them the call fails with a clear message. Attaching a folder or project is optional: never tell the user to create one just to read or edit files here.\n")
+            }
+        }
         sb.append("- The live environment section is refreshed before each model request with workspace identities, device connections, runtime paths, package state and the exact exposed tools. Follow it instead of inferring access from a skill example or another conversation.\n")
         sb.append("- For Android APK builds, load the android-build skill when available. General Linux readiness is not proof of a Java/D8/SDK installation; when the tools are missing, call android_sdk_install (one approval card) instead of installing packages one by one, and verify the actual compiler/build results.\n")
         if (fullAccess && !multiWorkspace && !workspace.isSaf && workspace !is com.androidharness.app.workspace.SshFs) {
@@ -2827,7 +2841,9 @@ ${if (appSettings.subagentsEnabled) "- For broad exploration whose raw output wo
             append(if (selected != null) "Selected workspace grants remain enforced even in Full access.\n"
                 else if (permission == PermissionMode.FULL_ACCESS && !workspace.isSaf && workspace !is com.androidharness.app.workspace.SshFs)
                     "Full access permits local absolute paths; use it only within the user's task.\n"
-                else "File paths stay inside the workspace root; use relative paths.\n")
+                else if (workspace is com.androidharness.app.workspace.SshFs)
+                    "Paths are relative to the SSH workspace root; commands run on that host.\n"
+                else "Reads accept absolute paths anywhere the app can read; relative paths resolve against the workspace root. Writes stay inside the workspace, app-private storage and attached folders.\n")
             val local = bindings.any { it.fs !is com.androidharness.app.workspace.SshFs }
             if (local) append("Device: Android ${android.os.Build.VERSION.RELEASE}, API ${android.os.Build.VERSION.SDK_INT}, ABI ${android.os.Build.SUPPORTED_ABIS.firstOrNull()}, app UID ${android.os.Process.myUid()}.\n")
             for (binding in bindings) {

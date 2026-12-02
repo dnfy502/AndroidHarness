@@ -87,9 +87,7 @@
     <string name="ui_retry">"Erneut versuchen"</string>
     <string name="ui_details">"Details"</string>
     <string name="ui_open_subagent_page">"Subagenten-Seite öffnen"</string>
-    <string name="ui_what_do_you_want_to_build">"Was möchtest du bauen?"</string>
     <string name="ui_connect_a_provider">"Anbieter verbinden"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"Starte mit einer Idee oder erstelle ein neues Projekt."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Füge einen API-Schlüssel für OpenAI, Anthropic oder Gemini hinzu, um zu starten."</string>
     <string name="ui_open_buy_me_a_coffee">"Buy Me a Coffee öffnen"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Kein Browser verfügbar. Besuche buymeacoffee.com/sanuj7, um zu spenden."</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"Hilf uns weiterzubauen"</string>
     <string name="ui_open_navigation">"Navigation öffnen"</string>
     <string name="ui_forked_session">"Verzweigte Sitzung"</string>
-    <string name="ui_workspace_files">"Dateien im Arbeitsbereich"</string>
     <string name="ui_more_options">"Weitere Optionen"</string>
     <string name="ui_search_depth">"Suchtiefe"</string>
     <string name="ui_search_depth_current">"Suchtiefe: %1$s"</string>

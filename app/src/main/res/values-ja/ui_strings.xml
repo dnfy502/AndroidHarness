@@ -87,9 +87,7 @@
     <string name="ui_retry">"再試行"</string>
     <string name="ui_details">"詳細"</string>
     <string name="ui_open_subagent_page">"サブエージェントページを開く"</string>
-    <string name="ui_what_do_you_want_to_build">"何を作りたいですか？"</string>
     <string name="ui_connect_a_provider">"プロバイダーを接続"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"アイデアから始めるか、新しいプロジェクトを作成してください。"</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"OpenAI、Anthropic、GeminiのAPIキーを追加して開始します。"</string>
     <string name="ui_open_buy_me_a_coffee">"Buy Me a Coffeeを開く"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"ブラウザが利用できません。buymeacoffee.com/sanuj7 にアクセスして寄付してください。"</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"開発の継続にご協力ください"</string>
     <string name="ui_open_navigation">"ナビゲーションを開く"</string>
     <string name="ui_forked_session">"フォークされたセッション"</string>
-    <string name="ui_workspace_files">"ワークスペースファイル"</string>
     <string name="ui_more_options">"その他のオプション"</string>
     <string name="ui_search_depth">"検索深度"</string>
     <string name="ui_search_depth_current">"検索深度: %1$s"</string>

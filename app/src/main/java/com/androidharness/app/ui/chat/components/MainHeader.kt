@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.ForkRight
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Language
@@ -112,6 +113,8 @@ internal fun MainHeader(
     onOpenUndo: () -> Unit,
     onOpenFiles: () -> Unit,
     onOpenGitHub: () -> Unit,
+    /** Optional extra: attach a folder or project to this conversation. */
+    onAttachWorkspace: () -> Unit = {},
     canOpenGitHub: Boolean = true,
     onOpenWebPreview: () -> Unit = {},
     showWebPreviewShortcut: Boolean = false,
@@ -150,7 +153,8 @@ internal fun MainHeader(
             workspaceName = workspaceName, onOpenDrawer = onOpenDrawer,
             searchDepth = searchDepth, onSetSearchDepth = onSetSearchDepth, onFind = onFind,
             onOpenChatSettings = onOpenChatSettings, onOpenSources = onOpenSources,
-            chatPinned = chatPinned, chatArchived = chatArchived, onToggleChatPin = onToggleChatPin, onToggleChatArchive = onToggleChatArchive)
+            chatPinned = chatPinned, chatArchived = chatArchived, onToggleChatPin = onToggleChatPin, onToggleChatArchive = onToggleChatArchive,
+            onOpenFiles = onOpenFiles, onAttachWorkspace = onAttachWorkspace)
         }
         if (permissionSheet) PermissionModeSheet(
             mode = permissionMode,
@@ -191,38 +195,32 @@ internal fun MainHeader(
                         }
                     }
 
-                    // Workspace files explorer, migrated here from the drawer;
-                    // workspace switching itself lives inside the file manager.
-                    if (true) ExpressiveIconButton(glassChrome = true, onClick = onOpenFiles) {
-                        Icon(
-                            painterResource(R.drawable.ic_chat_folder),
-                            modifier = Modifier.size(18.dp),
-                            contentDescription = uiContext.getString(R.string.ui_workspace_files),
-                            tint = scheme.onSurfaceVariant,
-                        )
-                    }
-                    if (true) ExpressiveIconButton(glassChrome = true, onClick = onOpenGitHub, enabled = canOpenGitHub) {
-                        Icon(painterResource(R.drawable.ic_github), contentDescription = uiContext.getString(R.string.ui_open_github),
-                            modifier = Modifier.size(18.dp))
-                    }
-                    if (true) {
-                        if (glass) Spacer(Modifier.width(4.dp))
-                        SearchDepthControl(searchDepth, onSetSearchDepth)
-                        Spacer(Modifier.width(2.dp))
-                    }
+                    if (glass) Spacer(Modifier.width(4.dp))
+                    SearchDepthControl(searchDepth, onSetSearchDepth)
+                    Spacer(Modifier.width(2.dp))
                     Box {
                         ExpressiveIconButton(glassChrome = true, onClick = { menu = true }) {
                             Icon(painterResource(R.drawable.ic_chat_ellipsis_vertical), contentDescription = uiContext.getString(R.string.ui_more_options), modifier = Modifier.size(18.dp))
                         }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            if (true) {
-                                WorkspaceMenuEntries { menu = false }
-                                DropdownMenuItem(
-                                    text = { Text("GitHub") }, enabled = canOpenGitHub,
-                                    leadingIcon = { Icon(painterResource(R.drawable.ic_github), null, Modifier.size(18.dp)) },
-                                    onClick = { menu = false; onOpenGitHub() },
-                                )
-                            }
+                            // Workspaces stay optional: one entry opens the picker,
+                            // and file/GitHub panes live here instead of the header.
+                            DropdownMenuItem(
+                                text = { Text(uiContext.getString(R.string.ui_attach_folder_project)) },
+                                leadingIcon = { Icon(Icons.Outlined.FolderOpen, contentDescription = null) },
+                                onClick = { menu = false; onAttachWorkspace() },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(uiContext.getString(R.string.ui_files)) },
+                                leadingIcon = { Icon(painterResource(R.drawable.ic_chat_folder), contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                onClick = { menu = false; onOpenFiles() },
+                            )
+                            DropdownMenuItem(
+                                text = { Text("GitHub") }, enabled = canOpenGitHub,
+                                leadingIcon = { Icon(painterResource(R.drawable.ic_github), null, Modifier.size(18.dp)) },
+                                onClick = { menu = false; onOpenGitHub() },
+                            )
+                            HorizontalDivider(Modifier.padding(vertical = 6.dp))
                             DropdownMenuItem(
                                 text = { Text(uiContext.getString(R.string.ui_thinking_152, (localizedThinkingOption(thinkingResolved?.label ?: thinkingLevel.label)).toString())) },
                                 leadingIcon = {
@@ -287,6 +285,19 @@ internal fun MainHeader(
                         }
                     }
                 }
+                // Only a non-default workspace is named here; ordinary chats stay clean.
+                if (!workspaceName.isNullOrBlank()) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(painterResource(R.drawable.ic_chat_folder), contentDescription = null,
+                            modifier = Modifier.size(12.dp), tint = scheme.onSurfaceVariant)
+                        Spacer(Modifier.width(4.dp))
+                        Text(workspaceName, style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
             }
         }
         if (!glass) HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.5f))
@@ -323,6 +334,8 @@ private fun DesktopConversationHeader(
     chatArchived: Boolean = false,
     onToggleChatPin: (() -> Unit)? = null,
     onToggleChatArchive: (() -> Unit)? = null,
+    onOpenFiles: () -> Unit = {},
+    onAttachWorkspace: () -> Unit = {},
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val scheme = MaterialTheme.colorScheme
@@ -346,9 +359,6 @@ private fun DesktopConversationHeader(
             HeaderModelPicker(model, onModel, Modifier.widthIn(max = 180.dp), compact = false)
             if (thinkingResolved?.customConfig != null || levels.isNotEmpty() || thinkingResolved?.spec?.style == com.androidharness.app.agent.ThinkingSpecs.Style.AUTOMATIC)
                 HeaderThinkingControl(thinking, levels, thinkingMenu, { thinkingMenu = it }, onThinking, onModel, thinkingResolved, busy, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel)
-            if (true) ExpressiveIconButton(glassChrome = true, onClick = onGitHub, enabled = canGitHub, modifier = Modifier.size(36.dp)) {
-                Icon(painterResource(R.drawable.ic_github), uiContext.getString(R.string.ui_open_github), Modifier.size(18.dp))
-            }
             if (workspaceTools != null) {
                 androidx.compose.material3.VerticalDivider(Modifier.size(width = 1.dp, height = 24.dp).padding(horizontal = 4.dp),
                     color = scheme.outlineVariant.copy(alpha = .6f))
@@ -364,6 +374,16 @@ private fun DesktopConversationHeader(
                     Icon(Icons.Filled.MoreVert, uiContext.getString(R.string.ui_conversation_actions), Modifier.size(18.dp))
                 }
                 DropdownMenu(menu, { menu = false }) {
+                    DropdownMenuItem(
+                        text = { Text(uiContext.getString(R.string.ui_attach_folder_project)) },
+                        leadingIcon = { Icon(Icons.Outlined.FolderOpen, null) },
+                        onClick = { menu = false; onAttachWorkspace() },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(uiContext.getString(R.string.ui_files)) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_chat_folder), null) },
+                        onClick = { menu = false; onOpenFiles() },
+                    )
                     WorkspaceMenuEntries { menu = false }
                     ChatOrganizationMenuItems(chatPinned, chatArchived, onToggleChatPin, onToggleChatArchive) { menu = false }
                     DropdownMenuItem(

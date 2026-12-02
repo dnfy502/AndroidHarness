@@ -224,7 +224,7 @@ class HarnessGlassDeviceTest {
                     }
                 }
             }
-            await("What do you want to build?")
+            await("What is on your mind?")
             screenshot("welcome-code-glass").recycle()
             instrumentation.runOnMainSync { chat.value = true }
             await("What is on your mind?")

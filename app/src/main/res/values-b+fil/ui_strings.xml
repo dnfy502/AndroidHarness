@@ -87,9 +87,7 @@
     <string name="ui_retry">"Subukan muli"</string>
     <string name="ui_details">"Mga Detalye"</string>
     <string name="ui_open_subagent_page">"Buksan ang pahina ng subagent"</string>
-    <string name="ui_what_do_you_want_to_build">"Ano ang gusto mong itayo?"</string>
     <string name="ui_connect_a_provider">"Ikonekta ang isang provider"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"Magsimula sa isang ideya o lumikha ng isang bagong proyekto."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Magdagdag ng API key para sa OpenAI, Anthropic o Gemini upang makapagsimula."</string>
     <string name="ui_open_buy_me_a_coffee">"Buksan ang Buy Me a Coffee"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Walang available na browser. Bisitahin ang buymeacoffee.com/sanuj7 para mag-donate."</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"Tulungan kaming magpatuloy sa pagbuo"</string>
     <string name="ui_open_navigation">"Buksan ang nabigasyon"</string>
     <string name="ui_forked_session">"Forked session"</string>
-    <string name="ui_workspace_files">"Mga file ng workspace"</string>
     <string name="ui_more_options">"Higit pang mga pagpipilian"</string>
     <string name="ui_search_depth">"Ang lalim ng paghahanap"</string>
     <string name="ui_search_depth_current">"Lalim ng paghahanap: %1$s"</string>

@@ -87,9 +87,7 @@
     <string name="ui_retry">"Thử lại"</string>
     <string name="ui_details">"Chi tiết"</string>
     <string name="ui_open_subagent_page">"Mở trang trợ lý phụ"</string>
-    <string name="ui_what_do_you_want_to_build">"Bạn muốn xây dựng cái gì?"</string>
     <string name="ui_connect_a_provider">"Kết nối nhà cung cấp"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"Bắt đầu với một ý tưởng hoặc tạo một dự án mới."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Thêm API khóa cho OpenAI, Anthropic hoặc Gemini để bắt đầu."</string>
     <string name="ui_open_buy_me_a_coffee">"Mở Mua cho tôi một ly cà phê"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Không có trình duyệt có sẵn. Hãy truy cập buymeacoffee.com/sanuj7 để quyên góp."</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"Hãy giúp chúng tôi tiếp tục xây dựng"</string>
     <string name="ui_open_navigation">"Mở điều hướng"</string>
     <string name="ui_forked_session">"Phiên rẽ nhánh"</string>
-    <string name="ui_workspace_files">"Các tập tin không gian làm việc"</string>
     <string name="ui_more_options">"Nhiều lựa chọn hơn"</string>
     <string name="ui_search_depth">"Độ sâu tìm kiếm"</string>
     <string name="ui_search_depth_current">"Độ sâu tìm kiếm: %1$s"</string>

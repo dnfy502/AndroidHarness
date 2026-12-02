@@ -109,4 +109,5 @@
     <string name="wp_add_shared_sub">"卸载后仍保留。稳定版和每夜版都能看到它"</string>
     <string name="wp_add_shared_failed">"无法创建 %1$s。请确认已开启所有文件访问权限后重试。"</string>
     <string name="wp_documents_root_summary">"应用工作区"</string>
+    <string name="ui_attach_folder_project">Attach a folder / project…</string>
 </resources>

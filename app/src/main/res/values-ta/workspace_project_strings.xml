@@ -109,4 +109,5 @@
     <string name="wp_add_shared_sub">"நிறுவல் நீக்கிய பிறகும் இருக்கும். நிலையான மற்றும் நைட்லி பதிப்புகள் இரண்டும் இதைப் பார்க்கும்"</string>
     <string name="wp_add_shared_failed">"%1$s உருவாக்க முடியவில்லை. எல்லா கோப்புகளுக்கும் அணுகல் இயக்கத்தில் உள்ளதா எனப் பார்த்து மீண்டும் முயற்சிக்கவும்."</string>
     <string name="wp_documents_root_summary">"ஆப் பணியிடம்"</string>
+    <string name="ui_attach_folder_project">Attach a folder / project…</string>
 </resources>

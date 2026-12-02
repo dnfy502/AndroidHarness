@@ -72,7 +72,7 @@ class ListDirTool : Tool {
             "Large directories are paged: use offset and limit to see the rest."
     override val parametersSchema = Schema.obj(
         mapOf(
-            "path" to Schema.string("Directory path relative to the workspace root. Use \".\" for the root."),
+            "path" to Schema.string("Directory path relative to the workspace root, or an absolute path anywhere the app can read. Use \".\" for the root."),
             "offset" to Schema.integer("1-based entry to start at. Default 1."),
             "limit" to Schema.integer("Entries per page (1..$MAX_LIST_ENTRIES). Default $LIST_PAGE."),
         ),
@@ -116,10 +116,10 @@ class ListDirTool : Tool {
 class ReadFileTool : Tool {
     override val name = "read_file"
     override val description =
-        "Read a text file from the workspace with line numbers. Use offset and limit for large files."
+        "Read a text file with line numbers. Paths are relative to the workspace root or absolute anywhere the app can read. Use offset and limit for large files."
     override val parametersSchema = Schema.obj(
         mapOf(
-            "path" to Schema.string("File path relative to the workspace root."),
+            "path" to Schema.string("File path relative to the workspace root, or absolute anywhere the app can read."),
             "offset" to Schema.integer("1-based line number to start reading from. Defaults to 1."),
             "limit" to Schema.integer("Maximum number of lines to read. Defaults to 2000."),
         ),
@@ -353,7 +353,7 @@ class FileInfoTool : Tool {
     override val description =
         "Inspect file or directory metadata: size in bytes, line count, and trailing newline status."
     override val parametersSchema = Schema.obj(
-        mapOf("path" to Schema.string("Path relative to the workspace root.")),
+        mapOf("path" to Schema.string("Path relative to the workspace root, or an absolute path anywhere the app can read.")),
         required = listOf("path"),
     )
     override val isReadOnly = true
@@ -424,7 +424,7 @@ class WriteFileTool : Tool {
             "so files stay patch- and grep-friendly."
     override val parametersSchema = Schema.obj(
         mapOf(
-            "path" to Schema.string("File path relative to the workspace root."),
+            "path" to Schema.string("File path relative to the workspace root. Writes stay inside the workspace and attached folders."),
             "content" to Schema.string("Full content to write to the file."),
         ),
         required = listOf("path", "content"),
@@ -473,7 +473,7 @@ class EditFileTool : Tool {
             "Fails if not found or appears more than once (unless replace_all is true)."
     override val parametersSchema = Schema.obj(
         mapOf(
-            "path" to Schema.string("File path relative to the workspace root."),
+            "path" to Schema.string("File path relative to the workspace root. Writes stay inside the workspace and attached folders."),
             "old_string" to Schema.string("The text to replace."),
             "new_string" to Schema.string("The replacement text."),
             "replace_all" to Schema.boolean("Replace all occurrences. Defaults to false."),
@@ -527,7 +527,7 @@ class SearchFilesTool : Tool {
     override val parametersSchema = Schema.obj(
         mapOf(
             "pattern" to Schema.string("Glob pattern matched against file names/paths."),
-            "path" to Schema.string("Subdirectory to search in. Defaults to the workspace root."),
+            "path" to Schema.string("Subdirectory to search in, or an absolute path anywhere the app can read. Defaults to the workspace root."),
             "offset" to Schema.integer("1-based result to start at. Default 1."),
             "limit" to Schema.integer("Results per page (1..300). Default 300."),
             "recursive" to Schema.boolean("Search subdirectories too. Default true."),
@@ -796,7 +796,7 @@ class GrepTool(
     override val parametersSchema = Schema.obj(
         mapOf(
             "pattern" to Schema.string("Regular expression to search for."),
-            "path" to Schema.string("Subdirectory to search in. Defaults to the workspace root."),
+            "path" to Schema.string("Subdirectory to search in, or an absolute path anywhere the app can read. Defaults to the workspace root."),
             "include" to Schema.string("Optional glob to limit files, e.g. \"*.kt\"."),
             "offset" to Schema.integer("1-based matching line to start at. Default 1."),
             "limit" to Schema.integer("Matches per page (1..200). Default 200."),
@@ -950,10 +950,10 @@ class ReadImageTool(
 ) : Tool {
     override val name = "read_image"
     override val description =
-        "Inspect and load an image file from the workspace (or a browser screenshot filename/path) so you can see its visual content. The image is rendered and passed directly to your vision context."
+        "Inspect and load an image file from the workspace, an absolute path anywhere the app can read (or a browser screenshot filename/path) so you can see its visual content. The image is rendered and passed directly to your vision context."
     override val parametersSchema = Schema.obj(
         mapOf(
-            "path" to Schema.string("Workspace-relative path to an image file (e.g. 'assets/logo.png', '.harness/screenshots/20260903_120000.jpg') OR screenshot filename returned by browser_screenshot."),
+            "path" to Schema.string("Workspace-relative path or an absolute path anywhere the app can read to an image file (e.g. 'assets/logo.png', '/storage/emulated/0/DCIM/pic.jpg', '.harness/screenshots/20260903_120000.jpg') OR screenshot filename returned by browser_screenshot."),
         ),
         required = listOf("path"),
     )

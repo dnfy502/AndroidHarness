@@ -87,9 +87,7 @@
     <string name="ui_retry">"Yeniden dene"</string>
     <string name="ui_details">"Ayrıntılar"</string>
     <string name="ui_open_subagent_page">"Alt ajan sayfasını aç"</string>
-    <string name="ui_what_do_you_want_to_build">"Ne inşa etmek istiyorsun?"</string>
     <string name="ui_connect_a_provider">"Bir sağlayıcı bağlayın"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"Bir fikirle başlayın veya yeni bir proje yaratın."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Başlamak için OpenAI, Anthropic veya Gemini için bir API anahtarı ekleyin."</string>
     <string name="ui_open_buy_me_a_coffee">"Bana Bir Kahve Al\'ı aç"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Tarayıcı yok. Bağış yapmak için buymeacoffee.com/sanuj7 adresini ziyaret edin."</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"İnşa etmeye devam etmemize yardımcı olun"</string>
     <string name="ui_open_navigation">"Gezinmeyi aç"</string>
     <string name="ui_forked_session">"Çatallı oturum"</string>
-    <string name="ui_workspace_files">"Çalışma alanı dosyaları"</string>
     <string name="ui_more_options">"Daha fazla seçenek"</string>
     <string name="ui_search_depth">"Arama derinliği"</string>
     <string name="ui_search_depth_current">"Arama derinliği: %1$s"</string>

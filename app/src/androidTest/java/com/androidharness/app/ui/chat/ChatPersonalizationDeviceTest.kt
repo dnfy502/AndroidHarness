@@ -293,7 +293,7 @@ class ChatPersonalizationDeviceTest {
             tap("Unpersonalized"); tap("Personalized"); await("Personalized")
             assertTrue(enabled.value)
             scenario.onActivity { chat.value = false }
-            await("What do you want to build?")
+            await("What is on your mind?")
             assertNull(find("Personalized")); assertNull(find("Unpersonalized"))
         }
     }

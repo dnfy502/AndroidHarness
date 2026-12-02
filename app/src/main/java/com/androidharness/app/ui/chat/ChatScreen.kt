@@ -205,6 +205,7 @@ fun ChatScreen(
     onOpenFiles: () -> Unit = {},
     onOpenSubagent: (toolCallId: String) -> Unit,
     onOpenSettings: () -> Unit = {},
+    onAttachWorkspace: () -> Unit = {},
     onNavigateToSession: (sessionId: String) -> Unit = {},
     searchMessageId: String? = null,
     onNavigateToMessage: (String, String?) -> Unit = { sid, _ -> onNavigateToSession(sid) },
@@ -218,7 +219,7 @@ fun ChatScreen(
         val conversation by viewModel.state.collectAsStateWithLifecycle()
         com.androidharness.app.ui.theme.HarnessCanvasBackdrop(appearance.harnessCanvas, Modifier.fillMaxSize()) {
         ChatScreenContent(viewModel, onOpenDrawer, onOpenFile, onNewChat, onOpenTerminal,
-            onOpenFiles, onOpenSubagent, onOpenSettings, onNavigateToSession, searchMessageId, onNavigateToMessage)
+            onOpenFiles, onOpenSubagent, onOpenSettings, onAttachWorkspace, onNavigateToSession, searchMessageId, onNavigateToMessage)
         }
     }
 }
@@ -234,6 +235,7 @@ private fun ChatScreenContent(
     onOpenFiles: () -> Unit = {},
     onOpenSubagent: (toolCallId: String) -> Unit,
     onOpenSettings: () -> Unit = {},
+    onAttachWorkspace: () -> Unit = {},
     onNavigateToSession: (sessionId: String) -> Unit = {},
     searchMessageId: String? = null,
     onNavigateToMessage: (String, String?) -> Unit = { sid, _ -> onNavigateToSession(sid) },
@@ -259,32 +261,6 @@ private fun ChatScreenContent(
     val conversationStart = state.conversationReady && !state.isLoadingMessages &&
         state.messages.isEmpty() && !state.busy && state.streamingText == null
     val showChatStartControls = conversationStart
-    var addingStartWorkspace by remember { mutableStateOf(false) }
-    // The system folder picker for the add sheet's "System picker" choice.
-    val startFolderPicker = androidx.activity.compose.rememberLauncherForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) viewModel.addStartFolder(uri)
-    }
-    if (addingStartWorkspace) {
-        com.androidharness.app.ui.common.AddWorkspaceDialog(viewModel.container,
-            onDismiss = { addingStartWorkspace = false },
-            onPickSaf = {
-                addingStartWorkspace = false
-                startFolderPicker.launch(null)
-            },
-            onSelected = viewModel::chooseStartWorkspace,
-            activateWorkspace = state.sessionId == null)
-    }
-    // A workspace picker at the start, with a way to add another workspace.
-    val startWorkspaces by remember(state.sessionId) { viewModel.workspaces }
-        .collectAsStateWithLifecycle(initialValue = emptyList())
-    val startProject by remember(state.sessionId) { viewModel.container.workspace.workProjectForChat(state.sessionId) }
-        .collectAsStateWithLifecycle(initialValue = null)
-    val startSelection by remember(state.sessionId) { viewModel.container.workspace.selectionForChat(state.sessionId) }
-        .collectAsStateWithLifecycle(initialValue = null)
-    // Project chats and multi-folder chats keep their own access, edited from the workspace sheet.
-    val showCodeWorkspacePicker = conversationStart && startWorkspaces.isNotEmpty() &&
-        startProject == null && (startSelection?.grants?.size ?: 1) <= 1
     val effectiveImageFrequency = com.androidharness.app.core.ChatExperience
         .effectiveImageFrequency(state.conversation.imageFrequency, globalSettings.chatImageFrequency)
     val ttsState by viewModel.container.tts.state.collectAsStateWithLifecycle()
@@ -302,6 +278,12 @@ private fun ChatScreenContent(
     }
     val desktopLayout = com.androidharness.app.ui.LocalDesktopLayout.current
     val currentProject by viewModel.activeWorkspace.collectAsStateWithLifecycle(initialValue = null)
+    // Projects are optional. The default phone-storage/App workspace stays unlabelled.
+    val attachedProject by remember(state.sessionId) {
+        viewModel.container.workspace.workProjectForChat(state.sessionId)
+    }.collectAsStateWithLifecycle(initialValue = null)
+    val workspaceIndicator = attachedProject?.name ?: currentProject
+        ?.takeIf { it.kind != com.androidharness.app.workspace.WorkspaceManager.KIND_APP }?.name
     var githubProject by remember { mutableStateOf<Pair<String, String>?>(null) }
     val listState = rememberChatListState()
     val snackbar = remember { SnackbarHostState() }
@@ -1522,7 +1504,7 @@ private fun ChatScreenContent(
             MainHeader(
                 conversation = state.conversation,
                 sessionTitle = state.sessionTitle,
-                workspaceName = currentProject?.name,
+                workspaceName = workspaceIndicator,
                 busy = state.busy,
                 pickerLabel = when {
                     !state.modelSelectionReady -> uiContext.getString(R.string.ui_loading_model)
@@ -1581,6 +1563,7 @@ private fun ChatScreenContent(
                 } },
                 onOpenUndo = { showUndoDialog = true },
                 onOpenFiles = onOpenFiles,
+                onAttachWorkspace = onAttachWorkspace,
                 canOpenGitHub = currentProject != null,
                 onOpenGitHub = {
                     // Keep the review tied to the workspace selected when opened.
@@ -1603,19 +1586,6 @@ private fun ChatScreenContent(
                         onSelect = { enabled ->
                             viewModel.setChatSettings(state.conversation.instructions, enabled, state.conversation.imageFrequency)
                         },
-                    )
-                }
-            }
-            if (showCodeWorkspacePicker) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically) {
-                    com.androidharness.app.ui.chat.components.CodeWorkspaceDropdown(
-                        workspaces = startWorkspaces,
-                        selectedId = currentProject?.id,
-                        enabled = !state.busy && !state.conversationSaving,
-                        describe = viewModel::workspaceDescription,
-                        onSelect = viewModel::chooseStartWorkspace,
-                        onAdd = { addingStartWorkspace = true },
                     )
                 }
             }
@@ -1916,7 +1886,6 @@ private fun ChatScreenContent(
                                             fadeOutSpec = com.androidharness.app.ui.theme.fastEffectsSpec(),
                                         ),
                                         hasProvider = state.activeProvider != null,
-                                        chatOnly = false,
                                         onAddProvider = { addProviderInitially = true; activeProviderManagerTarget = ModelSelectionTarget.ACTIVE },
                                     )
                                 }

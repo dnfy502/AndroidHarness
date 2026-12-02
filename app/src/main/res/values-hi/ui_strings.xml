@@ -87,9 +87,7 @@
     <string name="ui_retry">"पुनः प्रयास करें"</string>
     <string name="ui_details">"विवरण"</string>
     <string name="ui_open_subagent_page">"सबएजेंट पेज खोलें"</string>
-    <string name="ui_what_do_you_want_to_build">"आप क्या बनाना चाहते हैं?"</string>
     <string name="ui_connect_a_provider">"एक प्रदाता कनेक्ट करें"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"किसी विचार से शुरुआत करें या एक नया प्रोजेक्ट बनाएं।"</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"आरंभ करने के लिए OpenAI, Anthropic या Gemini के लिए एक API कुंजी जोड़ें।"</string>
     <string name="ui_open_buy_me_a_coffee">"मेरे लिए कॉफ़ी खरीदें खोलें"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"कोई ब्राउज़र उपलब्ध नहीं है. दान करने के लिए buymeacoffee.com/sanuj7 पर जाएं।"</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"निर्माण जारी रखने में हमारी सहायता करें"</string>
     <string name="ui_open_navigation">"नेविगेशन खोलें"</string>
     <string name="ui_forked_session">"फोर्क्ड सत्र"</string>
-    <string name="ui_workspace_files">"कार्यस्थान फ़ाइलें"</string>
     <string name="ui_more_options">"अधिक विकल्प"</string>
     <string name="ui_search_depth">"गहराई खोजें"</string>
     <string name="ui_search_depth_current">"खोज गहराई: %1$s"</string>

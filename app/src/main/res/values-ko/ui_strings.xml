@@ -87,9 +87,7 @@
     <string name="ui_retry">"재시도"</string>
     <string name="ui_details">"세부정보"</string>
     <string name="ui_open_subagent_page">"하위 에이전트 페이지 열기"</string>
-    <string name="ui_what_do_you_want_to_build">"무엇을 만들고 싶나요?"</string>
     <string name="ui_connect_a_provider">"공급자 연결"</string>
-    <string name="ui_start_with_an_idea_or_create_a">"아이디어로 시작하거나 새 프로젝트를 만들어 보세요."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"시작하려면 OpenAI, Anthropic 또는 Gemini용 API 키를 추가하세요."</string>
     <string name="ui_open_buy_me_a_coffee">"Buy Me a Coffee 열기"</string>
     <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"사용 가능한 브라우저가 없습니다. buymeacoffee.com/sanuj7을 방문하여 기부하세요."</string>
@@ -97,7 +95,6 @@
     <string name="ui_help_us_keep_building">"계속해서 구축할 수 있도록 도와주세요"</string>
     <string name="ui_open_navigation">"탐색 열기"</string>
     <string name="ui_forked_session">"포크된 세션"</string>
-    <string name="ui_workspace_files">"작업공간 파일"</string>
     <string name="ui_more_options">"추가 옵션"</string>
     <string name="ui_search_depth">"검색 깊이"</string>
     <string name="ui_search_depth_current">"검색 깊이: %1$s"</string>

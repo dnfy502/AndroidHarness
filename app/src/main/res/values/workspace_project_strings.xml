@@ -109,4 +109,5 @@
     <string name="wp_app_workspace_reset_title">Reset app workspace?</string>
     <string name="wp_app_workspace_reset_body">Deletes %1$s, %2$s and every file in the app workspace folder on this device (%3$s in total), including project memory and undo history. The workspace stays as an empty default. This cannot be undone.</string>
     <string name="wp_app_workspace_reset_confirm">Reset workspace</string>
+    <string name="ui_attach_folder_project">Attach a folder / project…</string>
 </resources>

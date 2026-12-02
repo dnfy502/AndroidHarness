@@ -2657,38 +2657,9 @@ class ChatViewModel(
     /** The shared container, for host-side pickers (AddWorkspaceDialog). */
     val container: AppContainer get() = c
 
-    val workspaces: Flow<List<com.androidharness.app.data.db.ProjectEntity>>
-        get() = c.workspace.projects
-
-    fun workspaceDescription(project: com.androidharness.app.data.db.ProjectEntity) = c.workspace.describe(project)
-
     fun setWorkspace(projectId: String) {
         viewModelScope.launch {
             try { c.runManager.assignWorkspace(ensureSession(), projectId) }
-            catch (e: Exception) { _state.update { it.copy(error = e.message) } }
-        }
-    }
-
-    /**
-     * The start-of-chat picker. An unsent chat only moves the default, so no empty
-     * chat row is created; either way the pick becomes the default for new chats.
-     */
-    fun chooseStartWorkspace(projectId: String) {
-        viewModelScope.launch {
-            try {
-                val sid = sessionId
-                if (sid != null) c.runManager.assignWorkspace(sid, projectId)
-                c.workspace.setActiveProject(projectId)
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { _state.update { it.copy(error = e.message) } }
-        }
-    }
-
-    /** A folder added from the start-of-chat picker, without creating an empty chat. */
-    fun addStartFolder(uri: Uri) {
-        viewModelScope.launch {
-            try { chooseStartWorkspace(c.workspace.addPickedFolder(uri, activate = sessionId == null).id) }
-            catch (e: kotlinx.coroutines.CancellationException) { throw e }
             catch (e: Exception) { _state.update { it.copy(error = e.message) } }
         }
     }

@@ -659,6 +659,7 @@ fun AppNav(container: AppContainer) {
                         }
                     },
                     onOpenSettings = { nav.navigate("settings") },
+                    onAttachWorkspace = { showWorkspaceSheet = true },
                     onNavigateToSession = { sid ->
                         nav.navigateToConversation("chat/$sid")
                     },
@@ -706,6 +707,7 @@ fun AppNav(container: AppContainer) {
                         }
                     },
                     onOpenSettings = { nav.navigate("settings") },
+                    onAttachWorkspace = { showWorkspaceSheet = true },
                     onNavigateToSession = { sid ->
                         nav.navigateToConversation("chat/$sid")
                     },

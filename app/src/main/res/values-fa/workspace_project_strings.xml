@@ -109,4 +109,5 @@
     <string name="wp_add_shared_sub">"پس از حذف برنامه باقی می‌ماند. نسخه stable و nightly هر دو آن را می‌بینند"</string>
     <string name="wp_add_shared_failed">"%1$s ساخته نشد. بررسی کنید دسترسی به همه فایل‌ها روشن باشد و دوباره تلاش کنید."</string>
     <string name="wp_documents_root_summary">"فضای کاری برنامه"</string>
+    <string name="ui_attach_folder_project">Attach a folder / project…</string>
 </resources>
