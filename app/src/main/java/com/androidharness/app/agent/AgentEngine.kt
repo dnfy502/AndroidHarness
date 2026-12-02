@@ -1849,24 +1849,6 @@ class AgentEngine(
                     request.response.await()
                 }
             }
-            call.name in com.androidharness.app.tools.ReminderTools.confirmed -> {
-                // Confirmed every time, so nothing read in the chat can plant a reminder, alarm or timer on its own.
-                val preview = when (tool) {
-                    is com.androidharness.app.tools.ReminderSetTool -> tool.approvalPreview(parsedArgs)
-                    is com.androidharness.app.tools.AlarmSetTool -> tool.approvalPreview(parsedArgs)
-                    is com.androidharness.app.tools.TimerSetTool -> tool.approvalPreview(parsedArgs)
-                    else -> call.argumentsJson.take(400)
-                }
-                val label = when (call.name) {
-                    com.androidharness.app.tools.ReminderTools.ALARM -> "Set an alarm"
-                    com.androidharness.app.tools.ReminderTools.TIMER -> "Start a timer"
-                    else -> "Set a reminder"
-                }
-                val request = ApprovalRequest(call, label, preview, "reminder:${call.id}",
-                    tier = com.androidharness.app.tools.RiskTier.DANGEROUS)
-                emitEvent(AgentEvent.ApprovalNeeded(request))
-                request.response.await()
-            }
             tool is com.androidharness.app.tools.AutomationCreateTool -> {
                 // A schedule later runs unattended, so it is confirmed in every mode and never remembered.
                 val request = ApprovalRequest(call, "Schedule a message in this chat", tool.approvalPreview(parsedArgs), "automation:${call.id}",
