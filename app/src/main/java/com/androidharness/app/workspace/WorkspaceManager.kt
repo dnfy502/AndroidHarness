@@ -55,6 +55,13 @@ class WorkspaceManager(
      */
     val sharedFolder: File get() = File(android.os.Environment.getExternalStorageDirectory(), SHARED_FOLDER_NAME)
 
+    /** The phone's shared storage, used as the default workspace once broad access is granted. */
+    val phoneStorageRoot: File get() = android.os.Environment.getExternalStorageDirectory()
+
+    /** Broad shared-storage access: All files access on Android 11+, runtime storage before that. */
+    private fun phoneStorageGranted(): Boolean =
+        runCatching { com.androidharness.app.data.env.StorageAccess.isGranted(context) }.getOrDefault(false)
+
     val projects: Flow<List<ProjectEntity>> = dao.projectsFlow()
 
     /** Projects the user created. Adding a workspace never adds one. */
@@ -242,6 +249,11 @@ class WorkspaceManager(
     }
 
     fun fsFor(project: ProjectEntity): WorkspaceFs = when {
+        // With All files access the default workspace is the phone itself, not
+        // the private app folder. The private folder stays reachable (absolute
+        // path and the shell) for the toolchain, caches and git config.
+        project.kind == KIND_APP && phoneStorageGranted() ->
+            PhoneStorageFs(phoneStorageRoot, extraRoots = listOf(appPrivateRoot))
         project.kind == KIND_SSH -> SshFs(requireNotNull(sshConnections),
             kotlinx.serialization.json.Json.decodeFromString<SshLocation>(requireNotNull(project.uri)))
         project.kind == KIND_SAF && project.uri != null -> {
@@ -428,8 +440,13 @@ class WorkspaceManager(
                 shellCapable = true
             }
             KIND_APP -> {
-                kindLabel = "App workspace"
-                kindSub = "Private app folder: shell always works, safest option"
+                if (phoneStorageGranted()) {
+                    kindLabel = "Phone storage"
+                    kindSub = "Shared storage (${phoneStorageRoot.path}): file tools and shell, gated by permissions"
+                } else {
+                    kindLabel = "App workspace"
+                    kindSub = "Private app folder: shell always works, safest option"
+                }
                 shellCapable = true
             }
             KIND_SHELL -> {

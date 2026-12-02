@@ -47,8 +47,13 @@ class StorageManager(private val container: AppContainer) {
         val roots = linkedMapOf<String, File>()
         val workspaces = projects.map { project ->
             if (project.kind == WorkspaceManager.KIND_SSH) return@map StorageWorkspaceEntry(project.id, project.name, null, StorageGap.SSH_HOST)
-            val root = runCatching { container.workspace.fsFor(project).shellRoot?.let(::canonical) }
-            val folder = root.getOrNull()
+            // The default app workspace can be the phone's whole shared storage
+            // (All files access). The app's own footprint is still the private
+            // folder, so measure that instead of walking the entire device.
+            val root: Result<File?> = if (project.kind == WorkspaceManager.KIND_APP)
+                Result.success(container.workspace.appPrivateRoot)
+            else runCatching { container.workspace.fsFor(project).shellRoot }
+            val folder = root.getOrNull()?.let(::canonical)
             when {
                 root.isFailure -> StorageWorkspaceEntry(project.id, project.name, null, StorageGap.SCAN_ERROR)
                 folder == null -> StorageWorkspaceEntry(project.id, project.name, null, StorageGap.SAF_FOLDER)
@@ -116,7 +121,8 @@ class StorageManager(private val container: AppContainer) {
     private suspend fun guard(): StorageGuard {
         val home = File(env.prefix, "home")
         val workspaces = container.workspace.projects.first().mapNotNull { project ->
-            runCatching { container.workspace.fsFor(project).shellRoot }.getOrNull()
+            if (project.kind == WorkspaceManager.KIND_APP) container.workspace.appPrivateRoot
+            else runCatching { container.workspace.fsFor(project).shellRoot }.getOrNull()
         }
         val protectedRoots = listOf(
             File(context.filesDir, "9router"), env.prefix, File(context.filesDir, "shared-tools"),

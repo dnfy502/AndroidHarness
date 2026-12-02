@@ -308,6 +308,67 @@ class UnboundedFileFs(root: File) : WorkspaceFs {
 }
 
 // ---------------------------------------------------------------------------
+// Phone storage (the default workspace with All files access)
+// ---------------------------------------------------------------------------
+
+/**
+ * The default workspace once broad storage access is granted: the phone's
+ * shared storage is the root, so the agent lands in Download, Documents, DCIM
+ * and the rest instead of the private app folder. Relative paths anchor at
+ * [root]; absolute paths are accepted anywhere under it (including the
+ * /sdcard alias, which canonicalizes into it). [extraRoots] keeps the
+ * app-private folder reachable by absolute path so internal workflows
+ * (toolchain, caches, git config) keep working.
+ *
+ * The shell needs no bind mount: this app has no mount namespace, and its
+ * app-uid (or privileged) shell sees the same absolute host paths directly.
+ */
+class PhoneStorageFs(
+    root: File,
+    extraRoots: List<File> = emptyList(),
+) : WorkspaceFs {
+    private val rootPath: java.nio.file.Path = root.canonicalFile.toPath()
+    private val allowedRoots: List<java.nio.file.Path> =
+        (listOf(root) + extraRoots).map { it.canonicalFile.toPath() }
+
+    override val displayPath: String = root.absolutePath
+    override val shellRoot: File = root
+    override val isSaf = false
+
+    private fun open(path: String): File = try {
+        val resolved = if (path.startsWith('/')) File(path) else File(root, path)
+        val file = resolved.canonicalFile
+        // Canonicalizing also collapses /sdcard and /storage/self/primary onto
+        // the real root, so one containment check covers every alias.
+        if (allowedRoots.none { file.toPath().startsWith(it) }) {
+            throw ToolFailure("Path is outside phone storage and was blocked: $path")
+        }
+        // Broad access is not a permission bypass: a revoked grant still blocks.
+        com.androidharness.app.data.env.StorageGate.requireFiles("This file tool", file)
+        file
+    } catch (e: Exception) {
+        if (e is ToolFailure) throw e
+        if (isNameTooLong(e, path)) throw ToolFailure(longFilenameGuidance(path))
+        throw e
+    }
+
+    override fun resolve(path: String): FsNode = FileFsNode(open(path), rootPath)
+
+    override fun walk(path: String): Sequence<FsNode> {
+        val file = open(path)
+        if (!file.exists()) throw ToolFailure("Path does not exist: $path")
+        if (file.isFile) return sequenceOf(FileFsNode(file, rootPath))
+        return file.walkTopDown()
+            .onEnter { dir -> !WorkspaceIgnore.shouldSkipEnter(path, dir.name) }
+            .asSequence()
+            .map { FileFsNode(it, rootPath) }
+            // Entries the app cannot even stat (Android/data of other apps) are
+            // left out instead of aborting the whole search.
+            .filter { n -> runCatching { !n.isFile || !WorkspaceIgnore.shouldSkip(n.relPath, path) }.getOrDefault(false) }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // SAF (user-picked folder) implementation
 // ---------------------------------------------------------------------------
 
