@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Нет включённых навыков. Добавьте их в Настройки → Код → Навыки."</string>
     <string name="chat_agents_search_skills">"Поиск навыков"</string>
     <string name="chat_agents_skill_large">"Этот навык слишком велик для Chat. Выберите более короткий навык с инструкциями."</string>
-    <string name="chat_agents_starters">"Начало разговора"</string>
-    <string name="chat_agents_starters_desc">"Необязательно · по одному в строке, не более четырёх"</string>
     <string name="chat_agents_save">"Сохранить агента"</string>
     <string name="chat_agents_saving">"Сохранение…"</string>
     <string name="chat_agents_discard">"Отменить изменения?"</string>

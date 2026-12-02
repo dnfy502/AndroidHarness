@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"ලබා ගත හැකි හැකියාවන් නොමැත. Settings → Coding → Skills වෙත ඒවා එකතු කරන්න."</string>
     <string name="chat_agents_search_skills">"සොයන හැකියාවන්"</string>
     <string name="chat_agents_skill_large">"මෙම දක්ෂතාව චැට් සඳහා ඉතා විශාලයි. කෙටි උපදෙස් මත පදනම් වූ දක්ෂතාව භාවිතා කරන්න."</string>
-    <string name="chat_agents_starters">"සංවාදය ආරම්භකයින්"</string>
-    <string name="chat_agents_starters_desc">"විකල්ප · රේඛාවකට එක්, 4 දක්වා"</string>
     <string name="chat_agents_save">"නියෝජිතයා සුරකින්න"</string>
     <string name="chat_agents_saving">"සුරකිමින්…"</string>
     <string name="chat_agents_discard">"වෙනස්කම් ඉවත් කරන්නද?"</string>

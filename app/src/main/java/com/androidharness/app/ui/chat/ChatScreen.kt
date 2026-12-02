@@ -2015,13 +2015,6 @@ private fun ChatScreenContent(
                                                 modifier = Modifier.fillMaxWidth(), setupCard = true,
                                             )
                                         },
-                                        onSuggestion = { viewModel.send(it) },
-                                        onStarter = { prefill ->
-                                            setComposerText(prefill)
-                                            quoteComposerFocus?.requestFocus()
-                                            scheduleKeyboard?.show()
-                                        },
-                                        startersVisible = composerText.isBlank(),
                                         onAddProvider = { addProviderInitially = true; activeProviderManagerTarget = ModelSelectionTarget.ACTIVE },
                                     )
                                 }
@@ -2192,20 +2185,6 @@ private fun ChatScreenContent(
                                                 }
                                             }
                                             if (isTurnFinal && message.toolCalls.isEmpty() && !isTurnRunning) {
-                                                if (message.turnId == latestUserTurnId) {
-                                                    val followUps = message.generation.followUps
-                                                    val searched = conversationTurn.any { turnMessage -> turnMessage.toolCalls.any { it.name == "web_search" } }
-                                                    val digDeeper: (() -> Unit)? = if (searched && !state.busy) ({ viewModel.digDeeper() }) else null
-                                                    if (followUps.isNotEmpty() || digDeeper != null) {
-                                                        com.androidharness.app.ui.chat.components.FollowUpChips(followUps, digDeeper) { suggestion ->
-                                                            attachedConceptJson = null
-                                                            attachedResponseJson = null
-                                                            setComposerText(suggestion)
-                                                            quoteComposerFocus?.requestFocus()
-                                                            scheduleKeyboard?.show()
-                                                        }
-                                                    }
-                                                }
                                                 com.androidharness.app.ui.chat.components.ChatSources(conversationTurn) { url -> webPreviewUrl = url; showWebPreview = true }
                                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                                     CopyIconButton(replyText)

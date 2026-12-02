@@ -25,7 +25,6 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -46,7 +45,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -168,7 +166,6 @@ import com.androidharness.app.ui.chat.components.ApprovalCard
 import com.androidharness.app.ui.chat.components.AssistantText
 import com.androidharness.app.ui.chat.RumbleDirector
 import com.androidharness.app.ui.chat.components.ChatActivity
-import com.androidharness.app.ui.chat.components.FollowUpChips
 import com.androidharness.app.ui.chat.components.LiveSourceChips
 import com.androidharness.app.ui.chat.components.LocalChatImageOpen
 import com.androidharness.app.ui.chat.components.LocalChatImageSources
@@ -316,7 +313,7 @@ private fun AssistantPanel(
     val latestSettings by rememberUpdatedState(settings)
 
     var draft by remember(showKey) { mutableStateOf("") }
-    // Typing, dragging or picking a suggestion means the user is busy with the panel, so the halo settles down.
+    // Typing or dragging means the user is busy with the panel, so the halo settles down.
     var engaged by remember(showKey) { mutableStateOf(false) }
     var voiceMode by remember(showKey) { mutableStateOf(settings.assistantVoiceFirst) }
     val focus = remember { FocusRequester() }
@@ -328,8 +325,8 @@ private fun AssistantPanel(
     // When the latest question was sent, so its bubble rises in once, even when the saved copy replaces it.
     var sentAt by remember(showKey) { mutableLongStateOf(0L) }
 
-    fun send(text: String, spoken: Boolean = false, withScreen: Boolean = false): Boolean {
-        val sent = controller.send(text, spoken, withScreen) != null
+    fun send(text: String, spoken: Boolean = false): Boolean {
+        val sent = controller.send(text, spoken) != null
         if (sent) {
             userSized = false
             following = true
@@ -547,13 +544,6 @@ private fun AssistantPanel(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                AnimatedVisibility(
-                    // They stay while the mic listens too: a tap stops listening and asks that instead.
-                    visible = !state.hasConversation && body < 1f && !leaving,
-                    enter = fadeIn(tween(160)) + expandVertically(spring(stiffness = 500f)),
-                    exit = fadeOut(tween(120)) + shrinkVertically(tween(160)),
-                ) { Suggestions(grow = { grow.value }, onPick = { engaged = true; voice.cancel(); send(it, withScreen = true) }) }
-
                 Surface(
                     shape = shape,
                     color = scheme.surfaceContainerHigh,
@@ -653,36 +643,6 @@ private fun DragHandle(modifier: Modifier) {
     Box(modifier.height(18.dp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         Box(Modifier.padding(top = 6.dp).size(width = 36.dp, height = 4.dp)
             .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f), CircleShape))
-    }
-}
-
-@Composable
-private fun Suggestions(grow: () -> Float, onPick: (String) -> Unit) {
-    val picks = listOf(R.string.assistant_suggest_summarize, R.string.assistant_suggest_explain, R.string.assistant_suggest_reply)
-        .map { stringResource(it) }
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-    ) {
-        picks.forEachIndexed { i, text ->
-            Surface(
-                onClick = { onPick(text) },
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                shadowElevation = 3.dp,
-                modifier = Modifier.graphicsLayer {
-                    // Each chip pops up a beat after the one before it, once the pill has opened.
-                    val t = ((grow() - 0.5f - 0.1f * i) / 0.3f).coerceIn(0f, 1f)
-                    translationY = (1f - t) * 18.dp.toPx()
-                    scaleX = lerp(0.8f, 1f, t); scaleY = scaleX
-                    alpha = t
-                },
-            ) {
-                Text(text, Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
-                    style = MaterialTheme.typography.labelLarge, maxLines = 1)
-            }
-        }
     }
 }
 
@@ -1002,9 +962,9 @@ private fun PanelBody(
                         key(id) {
                             Answer(
                                 id = id, text = text, live = live, done = final != null && final.id == id && !running,
-                                turnId = turnId, items = items, final = final, latest = latest, busy = state.busy,
+                                turnId = turnId, items = items,
                                 responseImages = responseImages, tts = tts, onOpenUrl = onOpenUrl, onAsk = onAsk,
-                                onDigDeeper = { controller.digDeeper() }, onSpeak = controller::speak,
+                                onSpeak = controller::speak,
                             )
                         }
                     }
@@ -1115,14 +1075,10 @@ private fun Answer(
     done: Boolean,
     turnId: String?,
     items: List<ChatMessage>,
-    final: ChatMessage?,
-    latest: Boolean,
-    busy: Boolean,
     responseImages: Map<String, ImageRef>,
     tts: TtsState,
     onOpenUrl: (String) -> Unit,
     onAsk: (String) -> Unit,
-    onDigDeeper: () -> Unit,
     onSpeak: (String, String) -> Unit,
 ) {
     val paced = rememberPacedText(text, live)
@@ -1142,12 +1098,6 @@ private fun Answer(
             exit = fadeOut(tween(90)) + shrinkVertically(spring(dampingRatio = 1f, stiffness = 700f)),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (latest && final != null) {
-                    val followUps = final.generation.followUps
-                    val searched = remember(items) { items.any { m -> m.toolCalls.any { it.name == "web_search" } } }
-                    val digDeeper: (() -> Unit)? = if (searched && !busy) onDigDeeper else null
-                    if (followUps.isNotEmpty() || digDeeper != null) FollowUpChips(followUps, digDeeper) { onAsk(it) }
-                }
                 PanelSources(items, onOpenUrl)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CopyIconButton(reply)

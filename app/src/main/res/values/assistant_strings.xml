@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">New question</string>
     <string name="assistant_drag_handle">Drag to resize</string>
     <string name="assistant_screen_this_screen">This screen</string>
-    <string name="assistant_suggest_summarize">Summarize</string>
-    <string name="assistant_suggest_explain">Explain this</string>
-    <string name="assistant_suggest_reply">Help me reply</string>
     <string name="assistant_mic">Talk</string>
     <string name="assistant_keyboard">Type instead</string>
     <string name="assistant_listening">Listening</string>

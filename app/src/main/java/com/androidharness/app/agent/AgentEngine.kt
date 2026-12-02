@@ -1091,14 +1091,11 @@ class AgentEngine(
         model: String,
         responseState: com.androidharness.app.core.ProviderMessageState?,
     ): ChatMessage {
-        val followUps = if (chat)
-            com.androidharness.app.core.FollowUpSuggestions.extract(text.toString())
-        else com.androidharness.app.core.FollowUpSuggestions(text.toString(), emptyList())
         return ChatMessage(
             role = Role.ASSISTANT,
-            text = followUps.text,
+            text = text.toString(),
             toolCalls = calls.toList(),
-            images = if (chat) com.androidharness.app.core.ChatResponseImages.referenced(followUps.text, working) else emptyList(),
+            images = if (chat) com.androidharness.app.core.ChatResponseImages.referenced(text.toString(), working) else emptyList(),
             thinking = thinking.toString(),
             thinkingMs = thinkingTiming.durationMs(ThinkingTiming.now()),
             outputTokens = outputTokens,
@@ -1110,7 +1107,6 @@ class AgentEngine(
                 reasoningSetting = reasoningSetting,
                 suppliedMemories = suppliedMemories,
                 model = model,
-                followUps = followUps.items,
             ),
         ).let { it.copy(generation = it.generation.copy(state = responseState?.boundTo(it))) }
     }

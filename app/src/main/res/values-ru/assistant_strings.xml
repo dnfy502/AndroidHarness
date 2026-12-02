@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"Новый вопрос"</string>
     <string name="assistant_drag_handle">"Потяните, чтобы изменить размер"</string>
     <string name="assistant_screen_this_screen">"Этот экран"</string>
-    <string name="assistant_suggest_summarize">"Пересказать"</string>
-    <string name="assistant_suggest_explain">"Объяснить это"</string>
-    <string name="assistant_suggest_reply">"Помочь ответить"</string>
     <string name="assistant_mic">"Говорить"</string>
     <string name="assistant_keyboard">"Ввести текстом"</string>
     <string name="assistant_listening">"Слушаю"</string>

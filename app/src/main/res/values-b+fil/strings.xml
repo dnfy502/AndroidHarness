@@ -705,16 +705,7 @@
     <string name="chat_create_code">"Lumikha ng Code na pag-uusap"</string>
     <string name="chat_from_chat">"Mula sa Chat"</string>
     <string name="chat_empty_title">"Ano ang nasa isip mo?"</string>
-    <string name="chat_empty_description">"Pumili ng simula sa ibaba o magsimulang mag-type."</string>
-    <string name="chat_empty_description_side">"Pumili ng simula o magsimulang mag-type."</string>
-    <string name="chat_suggestion_explain">"Ipaliwanag nang simple ang isang nakakalito na paksa"</string>
-    <string name="chat_suggestion_ideas">"Tulungan akong mag-brainstorm ng ideya"</string>
-    <string name="chat_suggestion_draft">"Tulungan akong magsulat ng malinaw na mensahe"</string>
-    <string name="chat_suggestion_think">"Tulungan mo akong pag-isipan ang isang bagay"</string>
-    <string name="chat_prefill_explain">"Ipaliwanag ito sa akin nang simple:"</string>
-    <string name="chat_prefill_ideas">"Tulungan mo akong mag-isip ng mga ideya para sa"</string>
-    <string name="chat_prefill_draft">"Tulungan mo akong sumulat ng malinaw na mensahe kay"</string>
-    <string name="chat_prefill_think">"Tulungan mo akong pag-isipan ang"</string>
+    <string name="chat_empty_description">Mag-type ng mensahe para magsimula.</string>
     <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"Magpadala o mag-alis ng mga attachment bago lumipat ng mga seksyon. Itatago ang iyong draft."</string>
     <string name="chat_file_requires_code">"Gamitin ang Code para sa file na ito. Ang Chat ay maaaring magbasa ng mga larawan, text file, at PDF na may na-extract na text."</string>
@@ -1089,7 +1080,6 @@
     <string name="settings_group_data_sync">"Data at sync"</string>
     <string name="settings_group_help_about">"Tulong at tungkol"</string>
     <string name="settings_page_background_desc">"Trabaho sa background, baterya at mga notification"</string>
-    <string name="chat_dig_deeper">"Tumuklas pa"</string>
     <string name="chat_answer_outline">"Lumukso sa seksyon"</string>
     <string name="chat_claim_check">"Suriin ang pahayag na ito"</string>
     <string name="chat_claim_sources">"Magkasalungat ang mga source o isa lang ang sumusuporta dito"</string>

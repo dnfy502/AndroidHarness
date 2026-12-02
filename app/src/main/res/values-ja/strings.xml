@@ -704,16 +704,7 @@
     <string name="chat_create_code">"Code会話を作成"</string>
     <string name="chat_from_chat">"Chatから"</string>
     <string name="chat_empty_title">"何を考えていますか？"</string>
-    <string name="chat_empty_description">"下からスターターを選ぶか、そのまま入力してください。"</string>
-    <string name="chat_empty_description_side">"スターターを選ぶか、そのまま入力してください。"</string>
-    <string name="chat_suggestion_explain">"難しいトピックを簡単に説明"</string>
-    <string name="chat_suggestion_ideas">"アイデアのブレインストーミングを手伝って"</string>
-    <string name="chat_suggestion_draft">"分かりやすいメッセージを書くのを手伝って"</string>
-    <string name="chat_suggestion_think">"あることをじっくり考えたい"</string>
-    <string name="chat_prefill_explain">"これを簡単に説明して："</string>
-    <string name="chat_prefill_ideas">"アイデアを出してほしいテーマ："</string>
-    <string name="chat_prefill_draft">"わかりやすいメッセージを書きたい相手："</string>
-    <string name="chat_prefill_think">"じっくり考えたいこと："</string>
+    <string name="chat_empty_description">メッセージを入力して始めましょう。</string>
     <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"セクションを切り替える前に添付ファイルを送信または削除してください。下書きは保持されます。"</string>
     <string name="chat_file_requires_code">"このファイルにはCodeを使用してください。Chatは画像、テキストファイル、抽出可能なテキスト付きPDFを読めます。"</string>
@@ -1086,7 +1077,6 @@
     <string name="settings_group_data_sync">"データと同期"</string>
     <string name="settings_group_help_about">"ヘルプと情報"</string>
     <string name="settings_page_background_desc">"バックグラウンド動作、バッテリー、通知"</string>
-    <string name="chat_dig_deeper">"さらに深掘り"</string>
     <string name="chat_answer_outline">"セクションへ移動"</string>
     <string name="chat_claim_check">"この主張を確認"</string>
     <string name="chat_claim_sources">"情報源が食い違っているか、1 件しか裏付けがありません"</string>

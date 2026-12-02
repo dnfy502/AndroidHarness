@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"कोई सक्षम कौशल उपलब्ध नहीं है. उन्हें सेटिंग्स → कोडिंग → स्किल्स में जोड़ें।"</string>
     <string name="chat_agents_search_skills">"खोज कौशल"</string>
     <string name="chat_agents_skill_large">"यह कौशल Chat के लिए बहुत बड़ा है। छोटे निर्देश-आधारित कौशल का उपयोग करें।"</string>
-    <string name="chat_agents_starters">"बातचीत आरंभ करने वाले"</string>
-    <string name="chat_agents_starters_desc">"वैकल्पिक · प्रति पंक्ति एक, चार तक"</string>
     <string name="chat_agents_save">"एजेंट सहेजें"</string>
     <string name="chat_agents_saving">"सहेजा जा रहा है..."</string>
     <string name="chat_agents_discard">"परिवर्तन त्यागें?"</string>

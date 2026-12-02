@@ -53,7 +53,7 @@ data class GenerationMetadata(
     val execution: List<com.androidharness.app.data.env.ExecutionReceipt> = emptyList(),
     /** Catalog id of the model that produced this answer, for provenance. */
     val model: String? = null,
-    /** Short next-question chips offered under the answer. */
+    /** Legacy next-question suggestions from older saved conversations. No longer produced or shown. */
     val followUps: List<String> = emptyList(),
     val research: ResearchReceipt? = null,
     val settings: SettingsReceipt? = null,

@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Etkinleştirilen beceri yok. Bunları Ayarlar → Kodlama → Beceriler\'e ekleyin."</string>
     <string name="chat_agents_search_skills">"Arama becerileri"</string>
     <string name="chat_agents_skill_large">"Bu beceri Chat için çok büyük. Daha kısa, talimata dayalı bir beceri kullanın."</string>
-    <string name="chat_agents_starters">"Konuşma başlatıcılar"</string>
-    <string name="chat_agents_starters_desc">"İsteğe bağlı · satır başına bir tane, en fazla dört"</string>
     <string name="chat_agents_save">"Ajanı kaydet"</string>
     <string name="chat_agents_saving">"Kaydediliyor…"</string>
     <string name="chat_agents_discard">"Değişiklikler silinsin mi?"</string>

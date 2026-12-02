@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"مهارت فعالی در دسترس نیست. از تنظیمات ← کدنویسی ← مهارت‌ها اضافه کنید."</string>
     <string name="chat_agents_search_skills">"جستجوی مهارت‌ها"</string>
     <string name="chat_agents_skill_large">"این مهارت برای Chat بیش از حد بزرگ است. مهارت دستوری کوتاه‌تری انتخاب کنید."</string>
-    <string name="chat_agents_starters">"شروع‌کننده‌های گفتگو"</string>
-    <string name="chat_agents_starters_desc">"اختیاری · هر مورد در یک خط، حداکثر چهار مورد"</string>
     <string name="chat_agents_save">"ذخیرهٔ عامل"</string>
     <string name="chat_agents_saving">"در حال ذخیره…"</string>
     <string name="chat_agents_discard">"تغییرات کنار گذاشته شوند؟"</string>

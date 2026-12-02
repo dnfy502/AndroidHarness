@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Tiada kemahiran yang didayakan tersedia. Tambahkannya dalam Tetapan → Pengekodan → Kemahiran."</string>
     <string name="chat_agents_search_skills">"Kemahiran mencari"</string>
     <string name="chat_agents_skill_large">"Kemahiran ini terlalu besar untuk Chat. Gunakan kemahiran berasaskan arahan yang lebih pendek."</string>
-    <string name="chat_agents_starters">"Permulaan perbualan"</string>
-    <string name="chat_agents_starters_desc">"Pilihan · satu setiap baris, sehingga empat"</string>
     <string name="chat_agents_save">"Jimat ejen"</string>
     <string name="chat_agents_saving">"Menyimpan…"</string>
     <string name="chat_agents_discard">"Buang perubahan?"</string>

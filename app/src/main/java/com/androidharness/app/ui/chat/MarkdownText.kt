@@ -128,15 +128,11 @@ fun MarkdownText(
     /** False for external documents such as release notes; no remote fetches. */
     media: Boolean = true,
 ) {
-    // Strip agent system directives (follow-up chips, web preview) so raw
-    // markup is never visible to the user, including mid-stream.
+    // Strip the web-preview system directive so raw markup is never visible to
+    // the user, including mid-stream.
     val cleanText = remember(text) {
-        val withoutFollowUps = com.androidharness.app.core.FollowUpSuggestions.stripForDisplay(text)
-        if (withoutFollowUps.contains("preview")) {
-            com.androidharness.app.core.WebResourceExtractor.stripDirectives(withoutFollowUps)
-        } else {
-            withoutFollowUps
-        }
+        if (text.contains("preview")) com.androidharness.app.core.WebResourceExtractor.stripDirectives(text)
+        else text
     }
 
     val tracker = remember { MarkdownStreamTracker() }

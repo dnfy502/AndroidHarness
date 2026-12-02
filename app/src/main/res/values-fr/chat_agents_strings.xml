@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Aucune compétence activée disponible. Ajoutez-les dans Paramètres → Codage → Compétences."</string>
     <string name="chat_agents_search_skills">"Compétences de recherche"</string>
     <string name="chat_agents_skill_large">"Cette compétence est trop importante pour Chat. Utilisez une compétence basée sur des instructions plus courtes."</string>
-    <string name="chat_agents_starters">"Démarreurs de conversation"</string>
-    <string name="chat_agents_starters_desc">"Facultatif · un par ligne, jusqu\'à quatre"</string>
     <string name="chat_agents_save">"Enregistrer l\'agent"</string>
     <string name="chat_agents_saving">"Sauvegarde…"</string>
     <string name="chat_agents_discard">"Supprimer les modifications ?"</string>

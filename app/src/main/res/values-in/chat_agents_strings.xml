@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Tidak ada keterampilan aktif. Tambahkan di Pengaturan → Coding → Keterampilan."</string>
     <string name="chat_agents_search_skills">"Cari keterampilan"</string>
     <string name="chat_agents_skill_large">"Keterampilan ini terlalu besar untuk Chat. Gunakan keterampilan berbasis instruksi yang lebih pendek."</string>
-    <string name="chat_agents_starters">"Pembuka percakapan"</string>
-    <string name="chat_agents_starters_desc">"Opsional · satu per baris, hingga empat"</string>
     <string name="chat_agents_save">"Simpan agen"</string>
     <string name="chat_agents_saving">"Menyimpan…"</string>
     <string name="chat_agents_discard">"Buang perubahan?"</string>

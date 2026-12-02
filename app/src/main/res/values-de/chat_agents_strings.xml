@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Keine aktivierten Fähigkeiten verfügbar. Füge sie unter Einstellungen → Programmieren → Fähigkeiten hinzu."</string>
     <string name="chat_agents_search_skills">"Fähigkeiten suchen"</string>
     <string name="chat_agents_skill_large">"Diese Fähigkeit ist für Chat zu groß. Verwende eine kürzere anweisungsbasierte Fähigkeit."</string>
-    <string name="chat_agents_starters">"Gesprächseinstiege"</string>
-    <string name="chat_agents_starters_desc">"Optional · einer pro Zeile, höchstens vier"</string>
     <string name="chat_agents_save">"Agent speichern"</string>
     <string name="chat_agents_saving">"Wird gespeichert…"</string>
     <string name="chat_agents_discard">"Änderungen verwerfen?"</string>

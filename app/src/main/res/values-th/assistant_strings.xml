@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"คำถามใหม่"</string>
     <string name="assistant_drag_handle">"ลากเพื่อปรับขนาด"</string>
     <string name="assistant_screen_this_screen">"หน้าจอนี้"</string>
-    <string name="assistant_suggest_summarize">"สรุป"</string>
-    <string name="assistant_suggest_explain">"อธิบายสิ่งนี้"</string>
-    <string name="assistant_suggest_reply">"ช่วยฉันตอบ"</string>
     <string name="assistant_mic">"พูด"</string>
     <string name="assistant_keyboard">"พิมพ์แทน"</string>
     <string name="assistant_listening">"กำลังฟัง"</string>

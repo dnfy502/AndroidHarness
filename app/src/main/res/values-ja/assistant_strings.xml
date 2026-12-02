@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"新しい質問"</string>
     <string name="assistant_drag_handle">"ドラッグしてサイズを変更"</string>
     <string name="assistant_screen_this_screen">"この画面"</string>
-    <string name="assistant_suggest_summarize">"要約"</string>
-    <string name="assistant_suggest_explain">"これを説明"</string>
-    <string name="assistant_suggest_reply">"返信を手伝って"</string>
     <string name="assistant_mic">"話す"</string>
     <string name="assistant_keyboard">"キーボードで入力"</string>
     <string name="assistant_listening">"聞き取り中"</string>

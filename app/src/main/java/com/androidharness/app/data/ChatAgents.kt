@@ -34,6 +34,7 @@ data class ChatAgentProfile(
     val capabilities: Set<AgentCapability> = setOf(AgentCapability.WEB, AgentCapability.IMAGES),
     val memory: AgentMemory = AgentMemory.PRIVATE,
     val sharedHistory: Boolean = false,
+    /** Kept so saved agents still load; conversation starters are no longer edited or shown. */
     val starters: List<String> = emptyList(),
     val knowledge: List<AgentKnowledge> = emptyList(),
     val skills: List<AgentSkill> = emptyList(),

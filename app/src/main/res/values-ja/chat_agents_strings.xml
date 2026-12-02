@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"有効なスキルがありません。「設定 → コーディング → スキル」で追加してください。"</string>
     <string name="chat_agents_search_skills">"スキルを検索"</string>
     <string name="chat_agents_skill_large">"このスキルは Chat の上限を超えています。より短い指示に基づくスキルを使用してください。"</string>
-    <string name="chat_agents_starters">"会話のきっかけ"</string>
-    <string name="chat_agents_starters_desc">"任意 · 1 行に 1 件、最大 4 件"</string>
     <string name="chat_agents_save">"エージェントを保存"</string>
     <string name="chat_agents_saving">"保存中…"</string>
     <string name="chat_agents_discard">"変更を破棄しますか？"</string>

@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"Câu hỏi mới"</string>
     <string name="assistant_drag_handle">"Kéo để đổi kích thước"</string>
     <string name="assistant_screen_this_screen">"Màn hình này"</string>
-    <string name="assistant_suggest_summarize">"Tóm tắt"</string>
-    <string name="assistant_suggest_explain">"Giải thích điều này"</string>
-    <string name="assistant_suggest_reply">"Giúp tôi trả lời"</string>
     <string name="assistant_mic">"Nói"</string>
     <string name="assistant_keyboard">"Gõ thay vào đó"</string>
     <string name="assistant_listening">"Đang nghe"</string>

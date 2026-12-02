@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"புதிய கேள்வி"</string>
     <string name="assistant_drag_handle">"அளவை மாற்ற இழுக்கவும்"</string>
     <string name="assistant_screen_this_screen">"இந்தத் திரை"</string>
-    <string name="assistant_suggest_summarize">"சுருக்கம்"</string>
-    <string name="assistant_suggest_explain">"இதை விளக்கு"</string>
-    <string name="assistant_suggest_reply">"பதிலளிக்க உதவு"</string>
     <string name="assistant_mic">"பேசு"</string>
     <string name="assistant_keyboard">"அதற்குப் பதிலாக தட்டச்சு"</string>
     <string name="assistant_listening">"கேட்கிறது"</string>

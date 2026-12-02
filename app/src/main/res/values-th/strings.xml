@@ -704,16 +704,7 @@
     <string name="chat_create_code">"สร้างการสนทนา Code"</string>
     <string name="chat_from_chat">"จาก Chat"</string>
     <string name="chat_empty_title">"อะไรอยู่ในใจของคุณ?"</string>
-    <string name="chat_empty_description">"เลือกจุดเริ่มต้นด้านล่างหรือพิมพ์ได้เลย"</string>
-    <string name="chat_empty_description_side">"เลือกจุดเริ่มต้นหรือพิมพ์ได้เลย"</string>
-    <string name="chat_suggestion_explain">"อธิบายหัวข้อที่ยุ่งยากง่ายๆ"</string>
-    <string name="chat_suggestion_ideas">"ช่วยระดมความคิดหน่อยค่ะ"</string>
-    <string name="chat_suggestion_draft">"ช่วยฉันเขียนข้อความที่ชัดเจน"</string>
-    <string name="chat_suggestion_think">"ช่วยฉันคิดเรื่องหนึ่งให้รอบคอบ"</string>
-    <string name="chat_prefill_explain">"อธิบายเรื่องนี้ให้เข้าใจง่าย ๆ:"</string>
-    <string name="chat_prefill_ideas">"ช่วยคิดไอเดียสำหรับ"</string>
-    <string name="chat_prefill_draft">"ช่วยเขียนข้อความที่ชัดเจนถึง"</string>
-    <string name="chat_prefill_think">"ช่วยฉันคิดเรื่อง"</string>
+    <string name="chat_empty_description">พิมพ์ข้อความเพื่อเริ่มต้น</string>
     <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"ส่งหรือลบไฟล์แนบก่อนเปลี่ยนส่วน ฉบับร่างของคุณจะถูกเก็บไว้"</string>
     <string name="chat_file_requires_code">"ใช้ Code สำหรับไฟล์นี้ Chat สามารถอ่านรูปภาพ ไฟล์ข้อความ และ PDF พร้อมข้อความที่แยกออกมาได้"</string>
@@ -1086,7 +1077,6 @@
     <string name="settings_group_data_sync">"ข้อมูลและการซิงค์"</string>
     <string name="settings_group_help_about">"ช่วยเหลือและเกี่ยวกับ"</string>
     <string name="settings_page_background_desc">"งานเบื้องหลัง แบตเตอรี่ และการแจ้งเตือน"</string>
-    <string name="chat_dig_deeper">"เจาะลึกเพิ่ม"</string>
     <string name="chat_answer_outline">"ไปยังหัวข้อ"</string>
     <string name="chat_claim_check">"ตรวจสอบข้อกล่าวอ้างนี้"</string>
     <string name="chat_claim_sources">"แหล่งข้อมูลขัดแย้งกันหรือมีเพียงแหล่งเดียวที่สนับสนุน"</string>

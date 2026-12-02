@@ -705,16 +705,7 @@
     <string name="chat_create_code">"Code কথোপকথন তৈরি করুন"</string>
     <string name="chat_from_chat">"Chat থেকে"</string>
     <string name="chat_empty_title">"আপনার মনে কি আছে?"</string>
-    <string name="chat_empty_description">"নিচে থেকে একটি শুরু বেছে নিন বা সরাসরি টাইপ শুরু করুন."</string>
-    <string name="chat_empty_description_side">"একটি শুরু বেছে নিন বা সরাসরি টাইপ শুরু করুন."</string>
-    <string name="chat_suggestion_explain">"একটি জটিল বিষয় সহজভাবে ব্যাখ্যা করুন"</string>
-    <string name="chat_suggestion_ideas">"আমাকে একটি ধারণা নিয়ে চিন্তা করতে সাহায্য করুন"</string>
-    <string name="chat_suggestion_draft">"আমাকে একটি পরিষ্কার বার্তা লিখতে সাহায্য করুন"</string>
-    <string name="chat_suggestion_think">"কোনো বিষয় নিয়ে ভাবতে সাহায্য করুন"</string>
-    <string name="chat_prefill_explain">"এটি আমাকে সহজভাবে ব্যাখ্যা করুন:"</string>
-    <string name="chat_prefill_ideas">"এই বিষয়ে ধারণা বের করতে সাহায্য করুন"</string>
-    <string name="chat_prefill_draft">"একজনকে পরিষ্কার বার্তা লিখতে সাহায্য করুন"</string>
-    <string name="chat_prefill_think">"ভেবে দেখতে সাহায্য করুন"</string>
+    <string name="chat_empty_description">শুরু করতে একটি বার্তা টাইপ করুন।</string>
     <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"বিভাগগুলি পরিবর্তন করার আগে সংযুক্তিগুলি পাঠান বা সরান৷ আপনার খসড়া রাখা হবে."</string>
     <string name="chat_file_requires_code">"এই ফাইলের জন্য Code ব্যবহার করুন। Chat এক্সট্রাক্টেবল টেক্সট সহ ছবি, টেক্সট ফাইল এবং PDF পড়তে পারে।"</string>
@@ -1089,7 +1080,6 @@
     <string name="settings_group_data_sync">"ডেটা ও সিঙ্ক"</string>
     <string name="settings_group_help_about">"সহায়তা ও পরিচিতি"</string>
     <string name="settings_page_background_desc">"ব্যাকগ্রাউন্ড কাজ, ব্যাটারি ও বিজ্ঞপ্তি"</string>
-    <string name="chat_dig_deeper">"আরও গভীরে যান"</string>
     <string name="chat_answer_outline">"বিভাগে যান"</string>
     <string name="chat_claim_check">"এই দাবিটি যাচাই করুন"</string>
     <string name="chat_claim_sources">"উৎসগুলি পরস্পরবিরোধী বা কেবল একটি উৎস এটি সমর্থন করে"</string>

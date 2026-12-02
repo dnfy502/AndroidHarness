@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"Yeni soru"</string>
     <string name="assistant_drag_handle">"Yeniden boyutlandırmak için sürükle"</string>
     <string name="assistant_screen_this_screen">"Bu ekran"</string>
-    <string name="assistant_suggest_summarize">"Özetle"</string>
-    <string name="assistant_suggest_explain">"Bunu açıkla"</string>
-    <string name="assistant_suggest_reply">"Yanıtlamama yardım et"</string>
     <string name="assistant_mic">"Konuş"</string>
     <string name="assistant_keyboard">"Bunun yerine yaz"</string>
     <string name="assistant_listening">"Dinliyor"</string>

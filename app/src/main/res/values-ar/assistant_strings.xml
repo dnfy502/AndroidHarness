@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"سؤال جديد"</string>
     <string name="assistant_drag_handle">"اسحب لتغيير الحجم"</string>
     <string name="assistant_screen_this_screen">"هذه الشاشة"</string>
-    <string name="assistant_suggest_summarize">"تلخيص"</string>
-    <string name="assistant_suggest_explain">"اشرح هذا"</string>
-    <string name="assistant_suggest_reply">"ساعدني في الرد"</string>
     <string name="assistant_mic">"تحدث"</string>
     <string name="assistant_keyboard">"الكتابة بدلاً من ذلك"</string>
     <string name="assistant_listening">"يستمع"</string>

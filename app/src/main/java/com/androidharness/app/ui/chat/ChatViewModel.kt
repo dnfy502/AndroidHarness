@@ -2519,13 +2519,6 @@ class ChatViewModel(
         return startRun(newText, replacement = message, retryModel = retryModel, searchDepth = searchDepth)
     }
 
-    /** Answers the latest question again with Deep search, kept as a new answer version; the saved depth is unchanged. */
-    fun digDeeper() {
-        if (_state.value.busy || !_state.value.conversation.isChat) return
-        val question = _state.value.messages.lastOrNull { it.role == Role.USER } ?: return
-        editAndResend(question, question.text, searchDepth = com.androidharness.app.data.SearchDepth.DEEP)
-    }
-
     fun retryLatestResponse(retryModel: com.androidharness.app.data.ModelShortcut? = null) {
         if (_state.value.busy || !_state.value.conversation.isChat) return
         val question = _state.value.messages.lastOrNull { it.role == Role.USER } ?: return

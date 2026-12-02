@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"නව ප්‍රශ්නයක්"</string>
     <string name="assistant_drag_handle">"ප්‍රමාණය වෙනස් කිරීමට අදින්න"</string>
     <string name="assistant_screen_this_screen">"මෙම තිරය"</string>
-    <string name="assistant_suggest_summarize">"සාරාංශ කරන්න"</string>
-    <string name="assistant_suggest_explain">"මෙය පැහැදිලි කරන්න"</string>
-    <string name="assistant_suggest_reply">"පිළිතුරු දීමට උදව් කරන්න"</string>
     <string name="assistant_mic">"කතා කරන්න"</string>
     <string name="assistant_keyboard">"ඒ වෙනුවට ටයිප් කරන්න"</string>
     <string name="assistant_listening">"අසමින්"</string>

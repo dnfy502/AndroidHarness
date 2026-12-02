@@ -46,7 +46,7 @@ class DiscordCommunityDeviceTest {
         fun display(host: ChatListTestActivity) = host.setContent {
             HarnessTheme(ThemeMode.LIGHT, dynamicColor = false) {
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
-                    EmptyState(true, {}, {}, chatOnly = chat.value, modifier = Modifier.fillMaxSize())
+                    EmptyState(true, {}, chatOnly = chat.value, modifier = Modifier.fillMaxSize())
                 }
             }
         }
@@ -83,7 +83,7 @@ class DiscordCommunityDeviceTest {
                     HarnessTheme(if (dark.value) ThemeMode.DARK else ThemeMode.LIGHT, dynamicColor = false) {
                         Surface(Modifier.fillMaxSize()) {
                             Box(Modifier.width(320.dp).fillMaxHeight().safeDrawingPadding()) {
-                                EmptyState(true, {}, {}, chatOnly = chat.value, modifier = Modifier.fillMaxSize())
+                                EmptyState(true, {}, chatOnly = chat.value, modifier = Modifier.fillMaxSize())
                             }
                         }
                     }

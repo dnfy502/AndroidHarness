@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Walang magagamit na mga kakayahan. Idagdag ang mga ito sa Mga Setting → Coding → Mga Kasanayan."</string>
     <string name="chat_agents_search_skills">"Mga kasanayan sa paghahanap"</string>
     <string name="chat_agents_skill_large">"Ang kasanayang ito ay masyadong malaki para sa Chat. Gumamit ng mas maikling kasanayang nakabatay sa pagtuturo."</string>
-    <string name="chat_agents_starters">"Mga simula ng pag-uusap"</string>
-    <string name="chat_agents_starters_desc">"Opsyonal · isa bawat linya, hanggang apat"</string>
     <string name="chat_agents_save">"I-save ang ahente"</string>
     <string name="chat_agents_saving">"Sine-save..."</string>
     <string name="chat_agents_discard">"Itapon ang mga pagbabago?"</string>

@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">No enabled skills available. Add them in Settings → Coding → Skills.</string>
     <string name="chat_agents_search_skills">Search skills</string>
     <string name="chat_agents_skill_large">This skill is too large for Chat. Use a shorter instruction-based skill.</string>
-    <string name="chat_agents_starters">Conversation starters</string>
-    <string name="chat_agents_starters_desc">Optional · one per line, up to four</string>
     <string name="chat_agents_save">Save agent</string>
     <string name="chat_agents_saving">Saving…</string>
     <string name="chat_agents_discard">Discard changes?</string>

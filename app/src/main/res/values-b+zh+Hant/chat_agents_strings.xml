@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"沒有可用的已啟用技能。請在設定 → 編碼 → 技能中新增。"</string>
     <string name="chat_agents_search_skills">"搜尋技能"</string>
     <string name="chat_agents_skill_large">"此技能對 Chat 而言過大。請使用較短的指令型技能。"</string>
-    <string name="chat_agents_starters">"開場話題"</string>
-    <string name="chat_agents_starters_desc">"可選，每行一個，最多四個"</string>
     <string name="chat_agents_save">"儲存智慧體"</string>
     <string name="chat_agents_saving">"正在儲存…"</string>
     <string name="chat_agents_discard">"放棄更改？"</string>

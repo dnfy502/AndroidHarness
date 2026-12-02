@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"செயல்படுத்தப்பட்ட திறன்கள் இல்லை. அவற்றை அமைப்புகள் → கோடிங் → திறன்களில் சேர்க்கவும்."</string>
     <string name="chat_agents_search_skills">"தேடல் திறன்"</string>
     <string name="chat_agents_skill_large">"இந்த திறன் Chat க்கு மிகவும் பெரியது. குறுகிய அறிவுறுத்தல் அடிப்படையிலான திறமையைப் பயன்படுத்தவும்."</string>
-    <string name="chat_agents_starters">"உரையாடலைத் தொடங்குபவர்கள்"</string>
-    <string name="chat_agents_starters_desc">"விருப்பமானது · ஒரு வரிக்கு ஒன்று, நான்கு வரை"</string>
     <string name="chat_agents_save">"முகவரைச் சேமிக்கவும்"</string>
     <string name="chat_agents_saving">"சேமிக்கிறது…"</string>
     <string name="chat_agents_discard">"மாற்றங்களை நிராகரிக்கவா?"</string>

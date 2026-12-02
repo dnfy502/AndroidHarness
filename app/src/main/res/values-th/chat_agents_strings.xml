@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"ไม่มีทักษะที่เปิดใช้งานอยู่ เพิ่มในการตั้งค่า → การเข้ารหัส → ทักษะ"</string>
     <string name="chat_agents_search_skills">"ทักษะการค้นหา"</string>
     <string name="chat_agents_skill_large">"ทักษะนี้ใหญ่เกินไปสำหรับ Chat ใช้ทักษะการสอนที่สั้นกว่า"</string>
-    <string name="chat_agents_starters">"การเริ่มบทสนทนา"</string>
-    <string name="chat_agents_starters_desc">"ไม่บังคับ · หนึ่งรายการต่อบรรทัด สูงสุดสี่รายการ"</string>
     <string name="chat_agents_save">"บันทึกเอเจนต์"</string>
     <string name="chat_agents_saving">"กำลังบันทึก..."</string>
     <string name="chat_agents_discard">"ยกเลิกการเปลี่ยนแปลงใช่ไหม"</string>

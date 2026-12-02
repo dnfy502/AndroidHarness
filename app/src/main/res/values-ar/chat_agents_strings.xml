@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"لا توجد مهارات مفعّلة. أضفها من الإعدادات ← البرمجة ← المهارات."</string>
     <string name="chat_agents_search_skills">"البحث في المهارات"</string>
     <string name="chat_agents_skill_large">"هذه المهارة كبيرة جدًا على Chat. استخدم مهارة أقصر قائمة على التعليمات."</string>
-    <string name="chat_agents_starters">"بدايات المحادثة"</string>
-    <string name="chat_agents_starters_desc">"اختياري · واحدة في كل سطر، حتى أربع"</string>
     <string name="chat_agents_save">"حفظ الوكيل"</string>
     <string name="chat_agents_saving">"جارٍ الحفظ…"</string>
     <string name="chat_agents_discard">"تجاهل التغييرات؟"</string>

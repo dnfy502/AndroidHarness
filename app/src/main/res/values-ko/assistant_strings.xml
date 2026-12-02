@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"새 질문"</string>
     <string name="assistant_drag_handle">"끌어서 크기 조절"</string>
     <string name="assistant_screen_this_screen">"이 화면"</string>
-    <string name="assistant_suggest_summarize">"요약"</string>
-    <string name="assistant_suggest_explain">"이것 설명"</string>
-    <string name="assistant_suggest_reply">"답장 도움"</string>
     <string name="assistant_mic">"말하기"</string>
     <string name="assistant_keyboard">"대신 입력"</string>
     <string name="assistant_listening">"듣는 중"</string>

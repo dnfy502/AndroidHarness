@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"Bagong tanong"</string>
     <string name="assistant_drag_handle">"I-drag para baguhin ang laki"</string>
     <string name="assistant_screen_this_screen">"Ang screen na ito"</string>
-    <string name="assistant_suggest_summarize">"I-summarize"</string>
-    <string name="assistant_suggest_explain">"Ipaliwanag ito"</string>
-    <string name="assistant_suggest_reply">"Tulungan mo akong sumagot"</string>
     <string name="assistant_mic">"Magsalita"</string>
     <string name="assistant_keyboard">"Mag-type na lang"</string>
     <string name="assistant_listening">"Nakikinig"</string>

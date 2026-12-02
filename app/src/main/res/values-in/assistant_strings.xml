@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"Pertanyaan baru"</string>
     <string name="assistant_drag_handle">"Seret untuk mengubah ukuran"</string>
     <string name="assistant_screen_this_screen">"Layar ini"</string>
-    <string name="assistant_suggest_summarize">"Ringkas"</string>
-    <string name="assistant_suggest_explain">"Jelaskan ini"</string>
-    <string name="assistant_suggest_reply">"Bantu saya membalas"</string>
     <string name="assistant_mic">"Bicara"</string>
     <string name="assistant_keyboard">"Ketik saja"</string>
     <string name="assistant_listening">"Mendengarkan"</string>

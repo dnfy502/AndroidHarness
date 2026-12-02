@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"활성화된 기술이 없습니다. 설정 → 코딩 → 스킬에서 추가하세요."</string>
     <string name="chat_agents_search_skills">"검색 기술"</string>
     <string name="chat_agents_skill_large">"이 스킬은 Chat에 비해 너무 큽니다. 더 짧은 지침 기반 기술을 사용하십시오."</string>
-    <string name="chat_agents_starters">"대화 시작자"</string>
-    <string name="chat_agents_starters_desc">"선택사항 · 한 줄에 1개, 최대 4개"</string>
     <string name="chat_agents_save">"에이전트 저장"</string>
     <string name="chat_agents_saving">"저장 중…"</string>
     <string name="chat_agents_discard">"변경사항을 취소하시겠습니까?"</string>

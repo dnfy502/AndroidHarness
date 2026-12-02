@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"কোন সক্ষম দক্ষতা উপলব্ধ. সেগুলিকে সেটিংস → কোডিং → দক্ষতা এ যোগ করুন।"</string>
     <string name="chat_agents_search_skills">"অনুসন্ধান দক্ষতা"</string>
     <string name="chat_agents_skill_large">"এই দক্ষতা Chat এর জন্য খুব বড়। একটি সংক্ষিপ্ত নির্দেশ-ভিত্তিক দক্ষতা ব্যবহার করুন।"</string>
-    <string name="chat_agents_starters">"কথোপকথন শুরু"</string>
-    <string name="chat_agents_starters_desc">"ঐচ্ছিক · প্রতি লাইনে একটি, চারটি পর্যন্ত"</string>
     <string name="chat_agents_save">"সেভ এজেন্ট"</string>
     <string name="chat_agents_saving">"সংরক্ষণ করা হচ্ছে..."</string>
     <string name="chat_agents_discard">"পরিবর্তনগুলি বাতিল করবেন?"</string>

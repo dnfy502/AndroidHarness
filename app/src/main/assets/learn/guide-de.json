@@ -1513,7 +1513,7 @@
       "steps": [
         {
           "title": "Erstellen Sie das Profil",
-          "body": "Wählen Sie Agent erstellen. Legen Sie Namen, Symbol, Beschreibung, Anweisungen, Ton und optionale Gesprächsstarter fest."
+          "body": "Wählen Sie Agent erstellen. Legen Sie Namen, Symbol, Beschreibung, Anweisungen und Ton fest."
         },
         {
           "title": "Wählen Sie Modell und Wissen",

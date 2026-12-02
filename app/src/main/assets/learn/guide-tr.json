@@ -1513,7 +1513,7 @@
       "steps": [
         {
           "title": "Profili oluştur",
-          "body": "Temsilci oluştur'u seçin. Adını, simgesini, açıklamasını, talimatlarını, tonunu ve isteğe bağlı konuşma başlatıcılarını ayarlayın."
+          "body": "Temsilci oluştur'u seçin. Adını, simgesini, açıklamasını, talimatlarını ve tonunu ayarlayın."
         },
         {
           "title": "Modeli ve bilgiyi seçin",

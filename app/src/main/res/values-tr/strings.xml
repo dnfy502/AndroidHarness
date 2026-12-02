@@ -705,16 +705,7 @@
     <string name="chat_create_code">"Code konuşması oluştur"</string>
     <string name="chat_from_chat">"Chat\'den"</string>
     <string name="chat_empty_title">"Aklında ne var?"</string>
-    <string name="chat_empty_description">"Aşağıdan bir başlangıç seçin ya da doğrudan yazmaya başlayın."</string>
-    <string name="chat_empty_description_side">"Bir başlangıç seçin ya da doğrudan yazmaya başlayın."</string>
-    <string name="chat_suggestion_explain">"Zor bir konuyu basitçe açıklayın"</string>
-    <string name="chat_suggestion_ideas">"Bir fikir için beyin fırtınası yapmama yardım et"</string>
-    <string name="chat_suggestion_draft">"Açık bir mesaj yazmama yardım et"</string>
-    <string name="chat_suggestion_think">"Bir şeyi iyice düşünmeme yardım et"</string>
-    <string name="chat_prefill_explain">"Bunu bana basitçe açıkla:"</string>
-    <string name="chat_prefill_ideas">"Şunun için fikir üretmeme yardım et:"</string>
-    <string name="chat_prefill_draft">"Şuna net bir mesaj yazmama yardım et:"</string>
-    <string name="chat_prefill_think">"Şunu iyice düşünmeme yardım et:"</string>
+    <string name="chat_empty_description">Başlamak için bir mesaj yazın.</string>
     <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"Bölümleri değiştirmeden önce ekleri gönderin veya kaldırın. Taslağınız saklanacaktır."</string>
     <string name="chat_file_requires_code">"Bu dosya için Code kullanın. Chat, görüntüleri, metin dosyalarını ve çıkarılabilir metin içeren PDF\'leri okuyabilir."</string>
@@ -1089,7 +1080,6 @@
     <string name="settings_group_data_sync">"Veriler ve eşitleme"</string>
     <string name="settings_group_help_about">"Yardım ve hakkında"</string>
     <string name="settings_page_background_desc">"Arka plan çalışması, pil ve bildirimler"</string>
-    <string name="chat_dig_deeper">"Daha derine in"</string>
     <string name="chat_answer_outline">"Bölüme git"</string>
     <string name="chat_claim_check">"Bu iddiayı kontrol et"</string>
     <string name="chat_claim_sources">"Kaynaklar çelişiyor ya da yalnızca biri bunu destekliyor"</string>

@@ -27,7 +27,6 @@ import com.androidharness.app.data.ChatModelSelection
 import com.androidharness.app.data.ChatModelState
 import com.androidharness.app.data.ConversationConfig
 import com.androidharness.app.data.ConversationKind
-import com.androidharness.app.data.SearchDepth
 import com.androidharness.app.llm.HarnessProvider
 import com.androidharness.app.llm.ModelEntry
 import com.androidharness.app.llm.ModelsDev
@@ -301,15 +300,9 @@ internal class AssistantController(private val context: Context, private val c: 
         if (mutable.value.messages.any { it.id == speaking }) c.tts.stop()
     }
 
-    /** Answers the latest question again with deep research, the way Chat's "Dig deeper" does. */
-    fun digDeeper(): Job? {
-        val question = mutable.value.messages.lastOrNull { it.role == Role.USER && it.id != null } ?: return null
-        return run(question.text, spoken = false, replacement = question, depth = SearchDepth.DEEP)
-    }
-
-    /** [withScreen]: a suggestion like Summarize, which is always about the screen, so it goes with the question. */
-    fun send(question: String, spoken: Boolean = false, withScreen: Boolean = false): Job? =
-        run(question.trim(), spoken, null, null, withScreen)
+    /** Sends a typed or spoken question. */
+    fun send(question: String, spoken: Boolean = false): Job? =
+        run(question.trim(), spoken, null)
 
     /**
      * Asks the last question again after an error: a saved question is answered again in
@@ -317,11 +310,11 @@ internal class AssistantController(private val context: Context, private val c: 
      */
     fun retry(): Job? {
         val saved = mutable.value.messages.lastOrNull { it.role == Role.USER && it.id != null }
-        if (saved != null && saved.createdAt >= sentAt) return run(saved.text, false, saved, null)
+        if (saved != null && saved.createdAt >= sentAt) return run(saved.text, false, saved)
         return lastAsked?.let { send(it) }
     }
 
-    private fun run(text: String, spoken: Boolean, replacement: ChatMessage?, depth: SearchDepth?, withScreen: Boolean = false): Job? {
+    private fun run(text: String, spoken: Boolean, replacement: ChatMessage?): Job? {
         if (text.isEmpty() || starting || mutable.value.busy) return null
         starting = true
         quiet()
@@ -333,7 +326,7 @@ internal class AssistantController(private val context: Context, private val c: 
         mutable.update { it.copy(busy = true, error = null, sending = if (replacement == null) text else null) }
         return scope.launch {
             try {
-                val sid = start(text, replacement, depth, withScreen)
+                val sid = start(text, replacement)
                 mutable.update { it.copy(sessionId = sid) }
             } catch (e: CancellationException) {
                 throw e
@@ -349,7 +342,7 @@ internal class AssistantController(private val context: Context, private val c: 
     }
 
     /** The Chat screen's send path, step for step, with the screen riding along on the first question. */
-    private suspend fun start(text: String, replacement: ChatMessage?, depth: SearchDepth?, withScreen: Boolean): String {
+    private suspend fun start(text: String, replacement: ChatMessage?): String {
         val models = c.chatModels.observe(session.value).first()
         models.error?.let { error(it) }
         val own = ownModel(models)
@@ -398,7 +391,7 @@ internal class AssistantController(private val context: Context, private val c: 
         // screen with read_screen when the question is about it. Android may still be delivering
         // the screen when a quick question goes out, so it is picked up when the model asks.
         val share = first && replacement == null && (current.screen.hasContent || !current.screenSettled)
-        var images = replacement?.images ?: emptyList()
+        val images = replacement?.images ?: emptyList()
         val payload = if (share) {
             val gen = generation
             val ready = scope.async {
@@ -415,24 +408,11 @@ internal class AssistantController(private val context: Context, private val c: 
                 }
             }
             SharedScreens.put(sid, shared)
-            val screen = if (withScreen) shared.content() else null
-            val app = (if (withScreen) mutable.value.screen.appName else current.screen.appName) ?: "another app"
-            if (screen != null) {
-                // A suggestion is about the screen by definition: send it now instead of waiting for the tool.
-                val sees = c.providers.catalogs.first()[provider.id]?.firstOrNull { it.id == model }?.imageInput
-                    ?: com.androidharness.app.llm.visionCapable(model)
-                if (sees) shared.screenshot()?.let { images = images + it }
-                // A model that cannot see gets the screenshot's text too: it catches what the app's text leaves out.
-                val read = if (sees) null else shared.screenshotText()
-                val body = if (read == null) screen.text else screen.text + "\n\n" + ReadScreenTool.screenshotTextBlock(read)
-                text + "\n\n" + FileAttachments.inlineBlock("Screen from $app.txt", "text/plain",
-                    FileAttachments.humanBytes(body.toByteArray().size.toLong()), body, null)
-            } else {
-                val note = "The user opened the assistant over $app. When their message is about what is on their screen, " +
-                    "call ${ReadScreenTool.NAME} to see it. Otherwise answer normally."
-                text + "\n\n" + FileAttachments.inlineBlock("Screen from $app.txt", "text/plain",
-                    FileAttachments.humanBytes(note.toByteArray().size.toLong()), note, null)
-            }
+            val app = current.screen.appName ?: "another app"
+            val note = "The user opened the assistant over $app. When their message is about what is on their screen, " +
+                "call ${ReadScreenTool.NAME} to see it. Otherwise answer normally."
+            text + "\n\n" + FileAttachments.inlineBlock("Screen from $app.txt", "text/plain",
+                FileAttachments.humanBytes(note.toByteArray().size.toLong()), note, null)
         } else text
 
         val prefs = models.settings
@@ -448,7 +428,6 @@ internal class AssistantController(private val context: Context, private val c: 
             workspaceOverride = c.workspace.forSession(sid), notifyOnFinish = false,
             replacementMessageId = replacement?.id,
             allowModelFallback = sameModel,
-            searchDepthOverride = depth,
         )
     }
 

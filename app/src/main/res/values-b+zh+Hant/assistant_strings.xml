@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"新問題"</string>
     <string name="assistant_drag_handle">"拖曳以調整大小"</string>
     <string name="assistant_screen_this_screen">"此畫面"</string>
-    <string name="assistant_suggest_summarize">"摘要"</string>
-    <string name="assistant_suggest_explain">"解釋這個"</string>
-    <string name="assistant_suggest_reply">"幫我回覆"</string>
     <string name="assistant_mic">"說話"</string>
     <string name="assistant_keyboard">"改用鍵盤"</string>
     <string name="assistant_listening">"正在聆聽"</string>

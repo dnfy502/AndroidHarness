@@ -219,7 +219,6 @@ private val profileSaver = Saver<ChatAgentProfile, String>(
 @Composable
 internal fun ChatAgentEditor(container: AppContainer, initial: ChatAgentProfile, onDismiss: () -> Unit, onSaved: () -> Unit) {
     var profile by rememberSaveable(initial.id, stateSaver = profileSaver) { mutableStateOf(initial) }
-    var starters by rememberSaveable(initial.id) { mutableStateOf(initial.starters.joinToString("\n")) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
     var importing by remember { mutableStateOf(false) }
@@ -248,7 +247,7 @@ internal fun ChatAgentEditor(container: AppContainer, initial: ChatAgentProfile,
             .resolveThinking(config, catalogs[config.id].orEmpty().firstOrNull { it.id == config.model }) }
     }
     var thinkingMenu by remember { mutableStateOf(false) }
-    fun close() { if (saving || importing) return; if (profile != initial || starters != initial.starters.joinToString("\n")) discard = true else onDismiss() }
+    fun close() { if (saving || importing) return; if (profile != initial) discard = true else onDismiss() }
     val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             importing = true; error = null
@@ -317,8 +316,7 @@ internal fun ChatAgentEditor(container: AppContainer, initial: ChatAgentProfile,
                                         val chosenLevels = if (thinkingProvider != null && resolvedThinking?.customLevel != null)
                                             mapOf(com.androidharness.app.agent.CustomReasoning.key(thinkingProvider) to resolvedThinking.customLevel) else emptyMap()
                                         val next = profile.copy(name = profile.name.trim(), thinking = thinkingLevel,
-                                            customThinkingLevels = chosenLevels,
-                                            starters = starters.lines().map(String::trim).filter(String::isNotBlank))
+                                            customThinkingLevels = chosenLevels)
                                         container.settings.saveChatAgent(next); onSaved()
                                     } catch (e: CancellationException) { throw e }
                                     catch (e: Exception) { error = e.message }
@@ -361,7 +359,6 @@ internal fun ChatAgentEditor(container: AppContainer, initial: ChatAgentProfile,
                                 lines = 4, hint = R.string.chat_agents_instructions_hint)
                             AgentField(profile.persona, { profile = profile.copy(persona = it.take(2_000)) }, R.string.chat_agents_persona, saving,
                                 lines = 2, hint = R.string.chat_agents_persona_hint)
-                            AgentField(starters, { starters = it.take(804) }, R.string.chat_agents_starters, saving, lines = 3, hint = R.string.chat_agents_starters_desc)
                         }
                         AgentEditorGroup(stringResource(R.string.chat_agents_model), Icons.Outlined.Tune) {
                             Text(stringResource(R.string.chat_agents_model_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

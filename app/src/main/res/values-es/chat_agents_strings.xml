@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"No hay habilidades activadas. Añádelas en Ajustes → Programación → Habilidades."</string>
     <string name="chat_agents_search_skills">"Buscar habilidades"</string>
     <string name="chat_agents_skill_large">"Esta habilidad es demasiado grande para Chat. Usa una habilidad más corta basada en instrucciones."</string>
-    <string name="chat_agents_starters">"Inicios de conversación"</string>
-    <string name="chat_agents_starters_desc">"Opcional · uno por línea, hasta cuatro"</string>
     <string name="chat_agents_save">"Guardar agente"</string>
     <string name="chat_agents_saving">"Guardando…"</string>
     <string name="chat_agents_discard">"¿Descartar cambios?"</string>

@@ -66,8 +66,6 @@
     <string name="chat_agents_skills_empty">"Không có kỹ năng kích hoạt có sẵn. Thêm chúng vào Cài đặt → Lập trình → Kỹ năng."</string>
     <string name="chat_agents_search_skills">"Kỹ năng tìm kiếm"</string>
     <string name="chat_agents_skill_large">"Kỹ năng này quá lớn đối với Chat. Sử dụng kỹ năng dựa trên hướng dẫn ngắn hơn."</string>
-    <string name="chat_agents_starters">"Bắt đầu cuộc trò chuyện"</string>
-    <string name="chat_agents_starters_desc">"Tùy chọn · một trên mỗi dòng, tối đa bốn"</string>
     <string name="chat_agents_save">"Lưu trợ lý"</string>
     <string name="chat_agents_saving">"Đang lưu…"</string>
     <string name="chat_agents_discard">"Hủy thay đổi?"</string>

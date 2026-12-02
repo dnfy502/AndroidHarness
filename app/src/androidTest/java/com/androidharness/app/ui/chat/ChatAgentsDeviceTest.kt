@@ -96,7 +96,6 @@ class ChatAgentsDeviceTest {
     @Test fun libraryEditorSavesAndLargeTextKeepsActionsReachable(): Unit = runBlocking {
         val original = c.settings.settings.first()
         val initial = ChatAgentProfile(name = "Study partner", description = "A patient guide for curious questions", avatar = "study",
-            starters = listOf("Explain something with an example", "Help me make a study plan"),
             knowledge = listOf(AgentKnowledge(name = "study-notes.md", text = "Plan short study sessions.")))
         try {
             c.settings.saveChatAgent(initial)
@@ -137,9 +136,8 @@ class ChatAgentsDeviceTest {
         } finally { c.settings.restorePortable(original) }
     }
 
-    @Test fun newChatUsesAgentHeaderAndConversationStarters(): Unit = runBlocking {
-        val agent = ChatAgentProfile(name = "Writing companion", description = "Find the words you need", avatar = "write",
-            starters = listOf("Help me shape this idea"))
+    @Test fun newChatShowsAgentHeaderWithoutStarterPrompts(): Unit = runBlocking {
+        val agent = ChatAgentProfile(name = "Writing companion", description = "Find the words you need", avatar = "write")
         val id = c.startChatAgent(agent)
         val store = ViewModelStore()
         try {
@@ -149,7 +147,7 @@ class ChatAgentsDeviceTest {
                     store.put("agent-chat", vm)
                     host.setContent { HarnessTheme { ChatScreen(vm, {}, { _, _ -> }, {}, {}, onOpenSubagent = {}) } }
                 }
-                awaitText("Help me shape this idea")
+                awaitText("Find the words you need")
                 assertNotNull(find { it.text?.toString() == "Writing companion" })
                 screenshot("agent-conversation")
             }
@@ -258,7 +256,7 @@ class ChatAgentsDeviceTest {
         } finally { shell("settings put system font_scale $oldScale") }
     }
 
-    @Test fun agentSetupSitsAbovePromptsAndSelectionMovesRightOfPersonalization(): Unit = runBlocking {
+    @Test fun agentSetupSitsAboveComposerAndSelectionMovesRightOfPersonalization(): Unit = runBlocking {
         val original = c.settings.settings.first()
         val before = c.sessions.sessions.first().map { it.id }.toSet()
         val store = ViewModelStore()
@@ -281,18 +279,18 @@ class ChatAgentsDeviceTest {
                     } }
                 }
                 val setup = Rect().also(awaitText("Set a chat agent")::getBoundsInScreen)
-                val firstPrompt = Rect().also(awaitText("Explain a tricky topic simply")::getBoundsInScreen)
-                assertTrue("Agent setup goes before starter prompts", setup.bottom < firstPrompt.top)
+                val composer = Rect().also(awaitText("Message input")::getBoundsInScreen)
+                assertTrue("Agent setup goes above the composer", setup.bottom < composer.top)
                 awaitText("Auto")
                 assertNull(find { it.text?.toString() == "Agent" })
-                screenshot("agent-setup-above-prompts")
-                val agent = ChatAgentProfile(name = "Layout tutor", description = "A patient guide", starters = listOf("Start a lesson"))
-                val other = ChatAgentProfile(name = "Writing partner", description = "A helpful editor", starters = listOf("Shape my draft"))
+                screenshot("agent-setup-above-composer")
+                val agent = ChatAgentProfile(name = "Layout tutor", description = "A patient guide")
+                val other = ChatAgentProfile(name = "Writing partner", description = "A helpful editor")
                 c.settings.saveChatAgent(agent); c.settings.saveChatAgent(other)
                 // Saving a profile alone does not add another header control.
                 awaitText("Set a chat agent")
                 tap("Set a chat agent"); awaitText("Regular Chat"); tap("Layout tutor")
-                awaitText("Start a lesson")
+                awaitText("A patient guide")
                 assertNull(find { it.text?.toString() == "Set a chat agent" })
                 val personal = Rect().also(awaitChoice("Personalized")::getBoundsInScreen)
                 val selected = Rect().also(awaitChoice("Layout tutor")::getBoundsInScreen)
@@ -301,7 +299,7 @@ class ChatAgentsDeviceTest {
                 assertTrue("The dropdowns share a row: $selected / $personal", kotlin.math.abs(selected.centerY() - personal.centerY()) < 12)
                 tap("Layout tutor"); awaitText("Regular Chat"); awaitText("Create agent")
                 screenshot("agent-matching-dropdown")
-                tap("Writing partner"); awaitText("Shape my draft")
+                tap("Writing partner"); awaitText("A helpful editor")
                 tap("Personalized"); tap("Unpersonalized"); awaitText("Unpersonalized")
                 scenario.onActivity { scale.value = 1.5f }
                 awaitText("Writing partner")

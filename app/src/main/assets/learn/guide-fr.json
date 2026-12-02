@@ -1513,7 +1513,7 @@
       "steps": [
         {
           "title": "Créer le profil",
-          "body": "Choisissez Créer un agent. Définissez son nom, son icône, sa description, ses instructions, son ton et les démarreurs de conversation facultatifs."
+          "body": "Choisissez Créer un agent. Définissez son nom, son icône, sa description, ses instructions et son ton."
         },
         {
           "title": "Choisissez le modèle et les connaissances",

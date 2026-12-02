@@ -87,6 +87,13 @@ class ChatAgentsTest {
         assertTrue(runCatching { ChatAgentProfile.encodeList(List(25) { agent.copy(id = "$it") }) }.isFailure)
     }
 
+    @Test fun legacyConversationStartersAndFollowUpsStillDecode() {
+        val legacyAgent = """[{"id":"tutor","name":"Tutor","starters":["Say hello"]}]"""
+        assertEquals(listOf("Say hello"), ChatAgentProfile.decodeList(legacyAgent).single().starters)
+        val legacyGeneration = """{"followUps":["Tell me more"]}"""
+        assertEquals(listOf("Tell me more"), com.androidharness.app.core.GenerationMetadata.decode(legacyGeneration).followUps)
+    }
+
     @Test fun settingsBackupIncludesProfilesAndFiltersNonportableModelReferences() {
         val settings = AppSettings(chatAgents = listOf(agent.copy(model = ChatModelChoice("provider", "model"))))
         val exported = SettingsBackupPolicy.exportSettings(settings, setOf("provider"))

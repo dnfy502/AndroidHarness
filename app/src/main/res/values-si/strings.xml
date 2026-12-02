@@ -705,16 +705,7 @@
     <string name="chat_create_code">"කේත සංවාදය නිර්මාණය කරන්න"</string>
     <string name="chat_from_chat">"චැට් සිට"</string>
     <string name="chat_empty_title">"ඔබේ සිතේ තිබෙන්නේ කුමක්ද?"</string>
-    <string name="chat_empty_description">"පහළින් ආරම්භකයක් තෝරන්න හෝ කෙලින්ම ලියන්න."</string>
-    <string name="chat_empty_description_side">"ආරම්භකයක් තෝරන්න හෝ කෙලින්ම ලියන්න."</string>
-    <string name="chat_suggestion_explain">"අසීරු මාතෘකාවක් සරලව පැහැදිලි කරන්න"</string>
-    <string name="chat_suggestion_ideas">"අදහසක් ගොඩනඟා ගැනීමට උදව් කරන්න"</string>
-    <string name="chat_suggestion_draft">"පැහැදිලි පණිවිඩයක් ලිවීමට උදව් කරන්න"</string>
-    <string name="chat_suggestion_think">"යමක් ගැන සිතීමට මට උදව් කරන්න"</string>
-    <string name="chat_prefill_explain">"මෙය මට සරලව පැහැදිලි කරන්න:"</string>
-    <string name="chat_prefill_ideas">"මේ සඳහා අදහස් සොයා ගැනීමට උදව් කරන්න"</string>
-    <string name="chat_prefill_draft">"පැහැදිලි පණිවිඩයක් ලිවීමට උදව් කරන්න:"</string>
-    <string name="chat_prefill_think">"සිතා බැලීමට උදව් කරන්න:"</string>
+    <string name="chat_empty_description">ආරම්භ කිරීමට පණිවිඩයක් ලියන්න.</string>
     <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"කොටස් මාරු කිරීමට පෙර ඇදවුම් යැවීම හෝ ඉවත් කරන්න.ඔබේ ව්‍යාපෘතිය ඉතිරි කරනු ඇත."</string>
     <string name="chat_file_requires_code">"මෙම ගොනු සඳහා කේතය භාවිතා කරන්න. චැට් ඡායාරූප, පෙළ ගොනු, සහ ඉවත් කළ හැකි පෙළ සමඟ PDF ගොනු කියවිය හැකිය."</string>
@@ -1089,7 +1080,6 @@
     <string name="settings_group_data_sync">"දත්ත සහ සමමුහුර්තකරණය"</string>
     <string name="settings_group_help_about">"උදව් සහ ගැන"</string>
     <string name="settings_page_background_desc">"පසුබිම් කටයුතු, බැටරිය සහ දැනුම්දීම්"</string>
-    <string name="chat_dig_deeper">"තව ගැඹුරට යන්න"</string>
     <string name="chat_answer_outline">"කොටසට යන්න"</string>
     <string name="chat_claim_check">"මෙම ප්‍රකාශය පරීක්ෂා කරන්න"</string>
     <string name="chat_claim_sources">"මූලාශ්‍ර එකඟ නොවේ නැතහොත් එකක් පමණක් මෙය තහවුරු කරයි"</string>

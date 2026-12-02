@@ -10,9 +10,6 @@
     <string name="assistant_new_chat">"سؤال جدید"</string>
     <string name="assistant_drag_handle">"برای تغییر اندازه بکشید"</string>
     <string name="assistant_screen_this_screen">"این صفحه"</string>
-    <string name="assistant_suggest_summarize">"خلاصه کن"</string>
-    <string name="assistant_suggest_explain">"این را توضیح بده"</string>
-    <string name="assistant_suggest_reply">"کمکم کن پاسخ بدهم"</string>
     <string name="assistant_mic">"صحبت"</string>
     <string name="assistant_keyboard">"به‌جایش تایپ کن"</string>
     <string name="assistant_listening">"در حال شنیدن"</string>
