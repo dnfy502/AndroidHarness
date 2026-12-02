@@ -324,7 +324,7 @@ class UnboundedFileFs(root: File) : WorkspaceFs {
  * app-uid (or privileged) shell sees the same absolute host paths directly.
  */
 class PhoneStorageFs(
-    root: File,
+    private val root: File,
     extraRoots: List<File> = emptyList(),
 ) : WorkspaceFs {
     private val rootPath: java.nio.file.Path = root.canonicalFile.toPath()
