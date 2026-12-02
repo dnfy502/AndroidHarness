@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "চ্যাট এবং কোডের সাথে দেখা করুন",
-      "summary": "আপনি শুরু করার আগে কোন দিকে ব্যবহার করবেন তা জেনে নিন।",
-      "location": "নেভিগেশন মেনু খুলুন, তারপর চ্যাট বা কোড বেছে নিন।",
-      "before": [
-        "আপনি একটি অ্যাকাউন্ট বা একটি ইন্টারনেট সংযোগ ছাড়া এই নির্দেশিকা পড়তে পারেন."
-      ],
-      "steps": [
-        {
-          "title": "কথোপকথনের জন্য চ্যাট ব্যবহার করুন",
-          "body": "প্রশ্ন জিজ্ঞাসা করুন, লিখুন, অধ্যয়ন করুন, গবেষণা করুন, চিত্রগুলি নিয়ে আলোচনা করুন বা একটি ছোট ইন্টারেক্টিভ ভিজ্যুয়াল অনুরোধ করুন। চ্যাট এর অনুমোদিত গবেষণা, মেমরি, ইতিহাস, GitHub-রিডিং এবং অ্যাপ-সেটিংস টুল ব্যবহার করতে পারে।"
-        },
-        {
-          "title": "প্রকল্পের কাজের জন্য কোড ব্যবহার করুন",
-          "body": "আপনি যখন সহকারীকে প্রজেক্ট ফাইল সম্পাদনা করতে, কমান্ড চালাতে, কিছু তৈরি করতে বা সংযুক্ত উন্নয়ন সরঞ্জামগুলি ব্যবহার করতে চান তখন কোড চয়ন করুন৷ একটি ওয়ার্কস্পেস চয়ন করুন যাতে এটি জানে যে কোন ফাইলগুলি টাস্কের অন্তর্গত।"
-        },
-        {
-          "title": "সমর্থনকারী পর্দা খুঁজুন",
-          "body": "প্রকল্প, কথোপকথন, ফাইল, টার্মিনাল, অটোমেশন এবং সেটিংসের জন্য নেভিগেশন মেনু ব্যবহার করুন। প্রশস্ত লেআউটে, এর মধ্যে কিছু কথোপকথনের পাশে উপস্থিত হয়।"
-        },
-        {
-          "title": "একটি পাঠ অনুসরণ করুন, তারপর এটি চেষ্টা করুন",
-          "body": "প্রতিটি পাঠে একটি কোথায় যেতে হবে বাক্স এবং বোতাম রয়েছে যা প্রাসঙ্গিক অ্যাপ স্ক্রীন খুলবে। একটি পাঠের বুকমার্ক সহ সংরক্ষণ করুন, অথবা এটি শেখা হিসাবে চিহ্নিত করুন৷ পিছনের তীরটি গাইডের মাধ্যমে ফিরে আসে।"
-        }
-      ],
-      "outcome": "আপনি একটি বাস্তব প্রকল্পে পরিবর্তনের জন্য একটি ব্যাখ্যা এবং কোডের জন্য চ্যাট বেছে নিতে পারেন।",
-      "limits": [
-        "চ্যাট নীরবে আপনার কর্মক্ষেত্র সম্পাদনা করতে পারে না বা শেল কমান্ড চালাতে পারে না। প্রকল্প কাজের জন্য একটি অনুরোধ কোডে একটি হ্যান্ডঅফ অফার করতে পারে।",
-        "আপনার বেছে নেওয়া মডেল গুণমান, টুল ব্যবহার, দৃষ্টি, খরচ এবং গতিকে প্রভাবিত করে। AndroidHarness ইনস্টল করা প্রতিটি AI মডেলে অ্যাক্সেস দেয় না।"
-      ],
-      "fixes": [
-        {
-          "problem": "আমি একটি সেটিং খুঁজে পাচ্ছি না",
-          "solution": "সেটিংস খুলুন এবং নিয়ন্ত্রণ বা এর ইংরেজি নাম অনুসন্ধান করুন। কোডিং-নির্দিষ্ট সেটিংসও কোডিংয়ের অধীনে থাকে।"
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "চ্যাট খুলুন"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "কোড খুলুন"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "আপনার প্রথম বার্তা পাঠান",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "মক মকিং মডিউল মকআপ ডিজাইন চার্ট গ্রাফ ডায়াগ্রাম ইন্টারেক্টিভ উইজেট HTML SVG ক্যালকুলেটর",
       "example": "আমাকে একটি ইন্টারেক্টিভ স্টাডি টাইমার মকআপ দেখান। আমাকে সেশনের দৈর্ঘ্য পরিবর্তন করতে দিন। এটি স্বয়ংসম্পূর্ণ এবং ব্যবহার করা সহজ রাখুন।"
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "কোডে একটি ধারণা চালিয়ে যান",
-      "summary": "সঠিক প্রসঙ্গের সাথে একটি কথোপকথনকে প্রকল্পের কাজে পরিণত করুন।",
-      "location": "চ্যাট → অফার করা হলে কোড/হ্যান্ডঅফ কার্ডে চালিয়ে যান।",
-      "before": [
-        "চ্যাটে একটি ধারণা বা দরকারী উত্তর আছে.",
-        "কোড কাজের জন্য একটি কর্মক্ষেত্র চয়ন করুন।"
-      ],
-      "steps": [
-        {
-          "title": "কি নির্মাণ করা উচিত বর্ণনা করুন",
-          "body": "কোডে ধারণাটি চালিয়ে যেতে বলুন। আপনার অনুরোধের ফাইল পরিবর্তন বা কমান্ডের প্রয়োজন হলে চ্যাট একটি হ্যান্ডঅফ অফার করতে পারে।"
-        },
-        {
-          "title": "হ্যান্ডঅফ পর্যালোচনা করুন",
-          "body": "প্রস্তাবিত টাস্ক/প্রসঙ্গ পড়ুন এবং কাজটি গ্রহণ করা উচিত এমন কর্মক্ষেত্র বেছে নিন। হ্যান্ডঅফ প্রবাহ দ্বারা দেখানো যেকোনো পছন্দ নিশ্চিত করুন।"
-        },
-        {
-          "title": "কোড কথোপকথন পরীক্ষা করুন",
-          "body": "একবার এটি খোলে, নির্বাচিত ওয়ার্কস্পেস এবং মডেল যাচাই করুন। অনুপস্থিত কোনো সীমাবদ্ধতা যোগ করুন, যেমন ভাষা, পরীক্ষা, বা ফাইল এড়ানোর জন্য।"
-        },
-        {
-          "title": "পর্যালোচনা এবং বাস্তবায়ন পরীক্ষা",
-          "body": "আসলে কী পরিবর্তিত হয়েছে তা পরিদর্শন করতে কোড কার্যকলাপ, ফাইল পরিবর্তন এবং প্রকল্পের পরীক্ষাগুলি ব্যবহার করুন। আপনি যখন ধারণাটি আরও আলোচনা করতে চান তখন মূল চ্যাটে ফিরে যান।"
-        }
-      ],
-      "outcome": "কোড সাইডে নির্বাচিত প্রকল্পে কাজ করার জন্য প্রয়োজনীয় টাস্ক প্রসঙ্গ রয়েছে।",
-      "limits": [
-        "একটি হ্যান্ডঅফ প্রমাণ করে না যে কাজটি বাস্তবায়িত হয়েছে৷ কোড রান এখনও সম্পূর্ণ এবং চেক করা প্রয়োজন.",
-        "হ্যান্ডঅফ অফার করার পরে চ্যাট নিজেই ওয়ার্কস্পেস সম্পাদনা বা শেল সরঞ্জাম লাভ করে না।"
-      ],
-      "fixes": [
-        {
-          "problem": "ভুল ফোল্ডার নির্বাচন করা হয়েছে",
-          "solution": "সম্পাদনা করার আগে থামুন, সঠিক ওয়ার্কস্পেস বেছে নিন এবং কাজটি কোথায় আছে তা পুনরায় উল্লেখ করুন।"
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "কোড খুলুন"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "একটি ব্যক্তিগত চ্যাট এজেন্ট তৈরি করুন",
-      "summary": "একটি অধ্যয়ন অংশীদার বা লেখার সহচরকে তার নিজস্ব সেটআপ দিন।",
-      "location": "একটি চ্যাটের সেটিংস বা সেটিংস → চ্যাট সেটিংস → চ্যাট এজেন্ট।",
-      "before": [
-        "এজেন্টের উদ্দেশ্য এবং এটি যে মডেলটি ব্যবহার করা উচিত তা জানুন।"
-      ],
-      "steps": [
-        {
-          "title": "প্রোফাইল তৈরি করুন",
-          "body": "এজেন্ট তৈরি করুন চয়ন করুন. এর নাম, আইকন, বিবরণ, নির্দেশাবলী, স্বন এবং ঐচ্ছিক কথোপকথন শুরুর সেট করুন।"
-        },
-        {
-          "title": "মডেল এবং জ্ঞান চয়ন করুন",
-          "body": "বর্তমান চ্যাট মডেল ব্যবহার করুন বা একটি নির্দিষ্ট নির্বাচন করুন। জ্ঞান হিসাবে পাঠ্য, মার্কডাউন বা পাঠযোগ্য PDF যোগ করুন। সম্পাদক বর্তমান ফাইল এবং অক্ষর সীমা দেখায়."
-        },
-        {
-          "title": "সরঞ্জাম এবং মেমরি চয়ন করুন",
-          "body": "ওয়েব, ছবি পরিদর্শন, GitHub, ইতিহাস, মেমরি স্কোপ, এবং নির্দেশ-ভিত্তিক দক্ষতা পর্যালোচনা করুন। আপনার লক্ষ্য অনুযায়ী ব্যক্তিগত এজেন্ট মেমরি, শেয়ার করা ব্যক্তিগত মেমরি বা বন্ধ বাছুন।"
-        },
-        {
-          "title": "সংরক্ষণ করুন এবং একটি কথোপকথন শুরু করুন",
-          "body": "এজেন্ট সংরক্ষণ করুন, তারপর তার প্রোফাইল থেকে একটি নতুন কথোপকথন শুরু করুন। আপনি যখন অন্য সংস্করণ চান তখন এটি সম্পাদনা করুন বা সদৃশ করুন।"
-        }
-      ],
-      "outcome": "নির্বাচিত এজেন্টের সেভ করা পরিচয়, নির্দেশাবলী, মডেল এবং অনুমোদিত চ্যাট টুল দিয়ে একটি নতুন কথোপকথন শুরু হয়।",
-      "limits": [
-        "প্রোফাইল সম্পাদনা নতুন কথোপকথন প্রযোজ্য. বিদ্যমান কথোপকথনগুলি এজেন্ট সেটআপ রাখে যা তারা শুরু করার সময় সেভ করেছিল।",
-        "নলেজ প্যাসেজগুলি স্থানীয়ভাবে অনুসন্ধান করা হয় এবং প্রাসঙ্গিক পাঠ্য আপনার নির্বাচিত মডেলে সরবরাহ করা যেতে পারে। স্ক্যান করা পিডিএফের পাঠ্য স্বীকৃতি প্রয়োজন; চ্যাট এজেন্টরা চ্যাট ক্ষমতার মধ্যে থাকে।"
-      ],
-      "fixes": [
-        {
-          "problem": "একটি এজেন্ট একটি জ্ঞান ফাইল উপেক্ষা",
-          "solution": "ফাইলটি পঠনযোগ্য পাঠ্য আমদানি করেছে তা পরীক্ষা করুন, একটি নির্দিষ্ট বিভাগ সম্পর্কে একটি প্রশ্ন জিজ্ঞাসা করুন এবং নিশ্চিত করুন যে নির্বাচিত মডেলটিতে যথেষ্ট প্রসঙ্গ রয়েছে।"
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "চ্যাট এজেন্ট পরিচালনা করুন"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "অধ্যয়ন লেখার টিউটর মডিউল জ্ঞান ব্যক্তিগত সহকারী"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "আপনি ফিরে আসলে কি খুলবে চয়ন করুন",
-      "summary": "চ্যাট এবং কোড স্টার্টআপ আচরণ স্বাধীনভাবে সেট করুন।",
-      "location": "সেটিংস → চ্যাট সেটিংস এবং সেটিংস → কোডিং৷",
-      "before": [
-        "আপনি একটি নতুন কথোপকথন পছন্দ করেন নাকি আপনার সাম্প্রতিক কাজে ফিরে যেতে চান তা নির্ধারণ করুন।"
-      ],
-      "steps": [
-        {
-          "title": "প্রারম্ভিক বিভাগ নির্বাচন করুন",
-          "body": "চ্যাট সেটিংসে, স্টার্ট স্ক্রিনটিকে চ্যাট, কোড বা অফার হিসাবে শেষ নির্বাচিত বিভাগে সেট করুন।"
-        },
-        {
-          "title": "চ্যাট স্টার্টআপ বেছে নিন",
-          "body": "উপলব্ধ পছন্দ অনুযায়ী চ্যাটে প্রবেশ নতুন করে শুরু হবে নাকি শেষ চ্যাট পুনরায় শুরু হবে তা সেট করুন।"
-        },
-        {
-          "title": "কোড স্টার্টআপ নির্বাচন করুন",
-          "body": "কোডিং খুলুন এবং এর নতুন/রিজুমে আচরণ চয়ন করুন। পূর্ববর্তী কোড কথোপকথনে ফিরে যাওয়ার সময় বর্তমান প্রকল্পটি পর্যালোচনা করুন।"
-        },
-        {
-          "title": "পরবর্তী লঞ্চ চেষ্টা করুন",
-          "body": "নির্বাচিত আচরণ আপনার কর্মপ্রবাহের সাথে খাপ খায় কিনা তা পরীক্ষা করতে অ্যাপটি ছেড়ে দিন এবং পুনরায় খুলুন। বিদ্যমান চ্যাট নেভিগেশন তালিকায় উপলব্ধ থাকে।"
-        }
-      ],
-      "outcome": "পছন্দ প্রযোজ্য হলে অ্যাপটি আপনার নির্বাচিত বিভাগ এবং কথোপকথন আচরণ খোলে।",
-      "limits": [
-        "এই পছন্দগুলি পুরানো কথোপকথন মুছে দেয় না বা একটি ব্যাকআপ তৈরি করে না।",
-        "একটি অনুপস্থিত/মুছে ফেলা কথোপকথন বা কর্মক্ষেত্রে পুরানোটিকে পুনরুদ্ধার করার পরিবর্তে একটি নতুন পছন্দের প্রয়োজন হতে পারে।"
-      ],
-      "fixes": [
-        {
-          "problem": "অ্যাপটি অপ্রত্যাশিত কিছু পুনরায় শুরু করে",
-          "solution": "বিভাগ ডিফল্ট এবং সেই বিভাগের স্টার্টআপ পছন্দ উভয়ই পর্যালোচনা করুন, তারপর কোন সাম্প্রতিক চ্যাট/প্রকল্প এখনও উপলব্ধ তা নিশ্চিত করুন।"
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "চ্যাট স্টার্টআপ বেছে নিন"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "কোড স্টার্টআপ নির্বাচন করুন"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant সহায়ক ডিজিটাল সহায়ক অ্যাপ পাওয়ার হোম কোণ সোয়াইপ স্ক্রিন স্ক্রিনশট overlay অন্য অ্যাপের উপরে"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

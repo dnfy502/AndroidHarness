@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "ملاقات با چت و کد",
-      "summary": "قبل از شروع بدانید از کدام طرف استفاده کنید.",
-      "location": "منوی پیمایش را باز کنید، سپس Chat یا Code را انتخاب کنید.",
-      "before": [
-        "شما می توانید این راهنما را بدون حساب کاربری یا اتصال به اینترنت بخوانید."
-      ],
-      "steps": [
-        {
-          "title": "از چت برای مکالمه استفاده کنید",
-          "body": "سوال بپرسید، بنویسید، مطالعه کنید، تحقیق کنید، درباره تصاویر بحث کنید، یا یک تصویر تعاملی کوچک درخواست کنید. چت می‌تواند از ابزارهای مجاز تحقیق، حافظه، تاریخچه، خواندن GitHub و تنظیمات برنامه استفاده کند."
-        },
-        {
-          "title": "از کد برای کار پروژه استفاده کنید",
-          "body": "زمانی که می خواهید دستیار فایل های پروژه را ویرایش کند، دستورات را اجرا کند، چیزی بسازد یا از ابزارهای توسعه متصل استفاده کند، کد را انتخاب کنید. یک فضای کاری انتخاب کنید تا بداند کدام فایل ها متعلق به کار هستند."
-        },
-        {
-          "title": "صفحه های پشتیبانی را پیدا کنید",
-          "body": "از منوی پیمایش برای پروژه ها، مکالمات، فایل ها، ترمینال، اتوماسیون و تنظیمات استفاده کنید. در طرح‌بندی‌های گسترده، برخی از آنها در کنار مکالمه ظاهر می‌شوند."
-        },
-        {
-          "title": "یک درس را دنبال کنید، سپس آن را امتحان کنید",
-          "body": "هر درس دارای جعبه کجا برو و دکمه هایی است که صفحه برنامه مربوطه را باز می کند. یک درس را با نشانک آن ذخیره کنید یا آن را به عنوان آموخته شده علامت گذاری کنید. فلش عقب از طریق راهنما برمی گردد."
-        }
-      ],
-      "outcome": "می‌توانید Chat را برای توضیح و کد را برای تغییر به یک پروژه واقعی انتخاب کنید.",
-      "limits": [
-        "Chat نمی‌تواند بی‌صدا فضای کاری شما را ویرایش کند یا دستورات پوسته را اجرا کند. یک درخواست برای کار پروژه ممکن است به کد انتقال داده شود.",
-        "مدلی که انتخاب می کنید بر کیفیت، استفاده از ابزار، دید، هزینه و سرعت تأثیر می گذارد. نصب AndroidHarness به هر مدل هوش مصنوعی دسترسی نمی دهد."
-      ],
-      "fixes": [
-        {
-          "problem": "من نمی توانم تنظیمی پیدا کنم",
-          "solution": "تنظیمات را باز کنید و کنترل یا نام انگلیسی آن را جستجو کنید. تنظیمات مربوط به کدنویسی نیز در زیر کدگذاری وجود دارد."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "چت را باز کنید"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "کد را باز کنید"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "اولین پیام خود را ارسال کنید",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "ماژول تمسخر ساختگی طراحی ماکت نمودار نمودار نمودار ویجت تعاملی HTML SVG ماشین حساب",
       "example": "ماکت تایمر مطالعه تعاملی را به من نشان دهید. اجازه دهید طول جلسه را تغییر دهم. آن را مستقل و آسان برای استفاده نگه دارید."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "یک ایده را در کد ادامه دهید",
-      "summary": "یک گفتگو را با زمینه مناسب به کار پروژه تبدیل کنید.",
-      "location": "چت ← ادامه در کارت کد / تحویل در صورت ارائه.",
-      "before": [
-        "ایده یا پاسخ مفیدی در چت داشته باشید.",
-        "یک فضای کاری برای کار کد انتخاب کنید."
-      ],
-      "steps": [
-        {
-          "title": "توضیح دهید که چه چیزی باید ساخته شود",
-          "body": "بخواهید ایده را در کد ادامه دهید. هنگامی که درخواست شما نیاز به تغییر فایل یا دستورات داشته باشد، Chat ممکن است یک انتقال ارائه دهد."
-        },
-        {
-          "title": "انتقال را مرور کنید",
-          "body": "کار/زمینه پیشنهادی را بخوانید و فضای کاری را انتخاب کنید که باید کار را دریافت کند. هر انتخابی را که با جریان انتقال نشان داده شده است تأیید کنید."
-        },
-        {
-          "title": "مکالمه کد را بررسی کنید",
-          "body": "پس از باز شدن، فضای کاری و مدل انتخابی را تأیید کنید. هر گونه محدودیتی را که گم شده بود اضافه کنید، مانند زبان، آزمایش یا فایل هایی که باید اجتناب کنید."
-        },
-        {
-          "title": "اجرا را بررسی و آزمایش کنید",
-          "body": "از فعالیت کد، تغییرات فایل و بررسی پروژه برای بررسی آنچه واقعاً تغییر کرده است استفاده کنید. هنگامی که می خواهید درباره ایده بیشتر بحث کنید، به چت اصلی بازگردید."
-        }
-      ],
-      "outcome": "سمت کد دارای زمینه وظایف مورد نیاز برای کار بر روی پروژه انتخابی است.",
-      "limits": [
-        "انتقال ثابت نمی کند که کار اجرا شده است. اجرای کد هنوز باید تکمیل و بررسی شود.",
-        "خود چت پس از ارائه دست‌دف، ابزارهای ویرایش فضای کاری یا پوسته را به دست نمی‌آورد."
-      ],
-      "fixes": [
-        {
-          "problem": "پوشه اشتباه انتخاب شده است",
-          "solution": "قبل از ویرایش متوقف شوید، فضای کاری صحیح را انتخاب کنید و محل کار را مجدداً بیان کنید."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "کد را باز کنید"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "یک عامل چت شخصی ایجاد کنید",
-      "summary": "به یک شریک تحصیلی یا یک همراه نویسندگی تنظیمات خاص خود را بدهید.",
-      "location": "تنظیمات یک گپ، یا تنظیمات ← تنظیمات گپ ← نمایندگان گپ.",
-      "before": [
-        "هدف عامل و مدلی که باید استفاده کند را بشناسید."
-      ],
-      "steps": [
-        {
-          "title": "پروفایل را ایجاد کنید",
-          "body": "ایجاد عامل را انتخاب کنید. نام، نماد، توضیحات، دستورالعمل‌ها، لحن و آغازگرهای اختیاری مکالمه را تنظیم کنید."
-        },
-        {
-          "title": "مدل و دانش را انتخاب کنید",
-          "body": "از مدل چت فعلی استفاده کنید یا مدل خاصی را انتخاب کنید. متن، Markdown یا PDF های قابل خواندن را به عنوان دانش اضافه کنید. ویرایشگر محدودیت فایل و کاراکتر فعلی را نشان می دهد."
-        },
-        {
-          "title": "ابزار و حافظه را انتخاب کنید",
-          "body": "وب، بازرسی تصویر، GitHub، تاریخچه، دامنه حافظه و مهارت های مبتنی بر دستورالعمل را مرور کنید. حافظه عامل خصوصی، حافظه شخصی مشترک یا خاموش را با توجه به هدف خود انتخاب کنید."
-        },
-        {
-          "title": "ذخیره کنید و مکالمه را شروع کنید",
-          "body": "نماینده را ذخیره کنید، سپس یک مکالمه جدید را از نمایه آن شروع کنید. بعداً وقتی نسخه دیگری می‌خواهید آن را ویرایش یا کپی کنید."
-        }
-      ],
-      "outcome": "یک مکالمه جدید با هویت ذخیره شده، دستورالعمل ها، مدل و ابزارهای مجاز چت نماینده انتخاب شده شروع می شود.",
-      "limits": [
-        "ویرایش های نمایه برای مکالمات جدید اعمال می شود. مکالمات موجود تنظیمات عاملی را که هنگام شروع ذخیره کرده بودند حفظ می کنند.",
-        "قسمت های دانش به صورت محلی جستجو می شوند و متن مرتبط می تواند به مدل انتخابی شما ارائه شود. پی دی اف های اسکن شده نیاز به تشخیص متن دارند. عوامل چت در قابلیت‌های چت باقی می‌مانند."
-      ],
-      "fixes": [
-        {
-          "problem": "یک نماینده یک فایل دانش را نادیده می گیرد",
-          "solution": "بررسی کنید که فایل متن قابل خواندن را وارد کرده است، درباره یک بخش خاص سؤال بپرسید و تأیید کنید که مدل انتخابی دارای زمینه کافی است."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "عوامل چت را مدیریت کنید"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "مطالعه ماژول های مدرس نویسندگی دانش دستیار شخصی"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "آنچه را که هنگام بازگشت باز می شود انتخاب کنید",
-      "summary": "رفتار راه اندازی چت و کد را به طور مستقل تنظیم کنید.",
-      "location": "تنظیمات → تنظیمات چت و تنظیمات → کدگذاری.",
-      "before": [
-        "تصمیم بگیرید که آیا یک مکالمه جدید را ترجیح می دهید یا به کار اخیر خود بازگردید."
-      ],
-      "steps": [
-        {
-          "title": "بخش شروع را انتخاب کنید",
-          "body": "در تنظیمات چت، صفحه شروع را روی چت، کد یا آخرین بخش انتخاب شده به صورت پیشنهادی تنظیم کنید."
-        },
-        {
-          "title": "راه اندازی گپ را انتخاب کنید",
-          "body": "با توجه به انتخاب موجود تنظیم کنید که آیا ورود به چت تازه شروع شود یا آخرین گپ از سر گرفته شود."
-        },
-        {
-          "title": "راه اندازی کد را انتخاب کنید",
-          "body": "کدگذاری را باز کنید و رفتار جدید/رزومه آن را انتخاب کنید. هنگام بازگشت به مکالمه کد قبلی، پروژه فعلی را مرور کنید."
-        },
-        {
-          "title": "راه اندازی بعدی را امتحان کنید",
-          "body": "برنامه را ترک کرده و دوباره باز کنید تا بررسی کنید که رفتار انتخاب شده با گردش کار شما مطابقت دارد. چت های موجود در لیست های پیمایش موجود باقی می مانند."
-        }
-      ],
-      "outcome": "وقتی تنظیمات برگزیده اعمال می شود، برنامه بخش و رفتار مکالمه ای را که انتخاب کرده اید باز می کند.",
-      "limits": [
-        "این انتخاب ها مکالمات قدیمی را حذف نمی کنند یا یک نسخه پشتیبان ایجاد نمی کنند.",
-        "یک مکالمه یا فضای کاری از دست رفته/حذف شده می تواند به جای بازیابی فضای قبلی، به انتخاب جدیدی نیاز داشته باشد."
-      ],
-      "fixes": [
-        {
-          "problem": "برنامه چیزی غیرمنتظره را از سر می گیرد",
-          "solution": "هم پیش‌فرض بخش و هم انتخاب راه‌اندازی آن بخش را بررسی کنید، سپس تأیید کنید که کدام چت/پروژه اخیر هنوز در دسترس است."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "راه اندازی گپ را انتخاب کنید"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "راه اندازی کد را انتخاب کنید"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant دستیار دیجیتال برنامه پاور خانه گوشه کشیدن صفحه تصویر overlay روی برنامه‌های دیگر"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

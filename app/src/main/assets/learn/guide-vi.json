@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "Gặp gỡ Trò chuyện và Mã",
-      "summary": "Biết nên sử dụng bên nào trước khi bắt đầu.",
-      "location": "Mở menu điều hướng, sau đó chọn Trò chuyện hoặc Mã.",
-      "before": [
-        "Bạn có thể đọc hướng dẫn này mà không cần có tài khoản hoặc kết nối internet."
-      ],
-      "steps": [
-        {
-          "title": "Sử dụng Trò chuyện để trò chuyện",
-          "body": "Đặt câu hỏi, viết, nghiên cứu, nghiên cứu, thảo luận về hình ảnh hoặc yêu cầu một hình ảnh tương tác nhỏ. Trò chuyện có thể sử dụng các công cụ nghiên cứu, bộ nhớ, lịch sử, đọc GitHub và cài đặt ứng dụng được phép."
-        },
-        {
-          "title": "Sử dụng Mã cho công việc dự án",
-          "body": "Chọn Mã khi bạn muốn trợ lý chỉnh sửa tệp dự án, chạy lệnh, xây dựng nội dung nào đó hoặc sử dụng các công cụ phát triển được kết nối. Chọn một không gian làm việc để nó biết tệp nào thuộc về tác vụ."
-        },
-        {
-          "title": "Tìm màn hình hỗ trợ",
-          "body": "Sử dụng menu điều hướng cho các dự án, cuộc hội thoại, tệp, thiết bị đầu cuối, tự động hóa và Cài đặt. Trên các bố cục rộng, một số trong số này xuất hiện bên cạnh cuộc trò chuyện."
-        },
-        {
-          "title": "Thực hiện theo một bài học, sau đó thử nó",
-          "body": "Mỗi bài học đều có hộp Đi đến đâu và các nút mở màn hình ứng dụng liên quan. Lưu bài học bằng dấu trang hoặc đánh dấu là đã học. Mũi tên quay lại quay lại hướng dẫn."
-        }
-      ],
-      "outcome": "Bạn có thể chọn Trò chuyện để được giải thích và Mã để thay đổi một dự án thực.",
-      "limits": [
-        "Trò chuyện không thể âm thầm chỉnh sửa không gian làm việc của bạn hoặc chạy lệnh shell. Một yêu cầu về công việc của dự án có thể chuyển giao cho Code.",
-        "Mô hình bạn chọn ảnh hưởng đến chất lượng, cách sử dụng công cụ, tầm nhìn, chi phí và tốc độ. Việc cài đặt AndroidHarness không cấp quyền truy cập vào mọi mô hình AI."
-      ],
-      "fixes": [
-        {
-          "problem": "Tôi không thể tìm thấy cài đặt",
-          "solution": "Mở Cài đặt và tìm kiếm điều khiển hoặc tên tiếng Anh của nó. Cài đặt dành riêng cho mã hóa cũng nằm trong Mã hóa."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "Mở Trò chuyện"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Mở mã"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "Gửi tin nhắn đầu tiên của bạn",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "mô phỏng mô-đun chế nhạo mô-đun thiết kế mô hình biểu đồ sơ đồ đồ thị tiện ích tương tác Máy tính HTML SVG",
       "example": "Cho tôi xem mô hình hẹn giờ học tập tương tác. Hãy để tôi thay đổi độ dài phiên. Giữ nó khép kín và dễ sử dụng."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "Tiếp tục một ý tưởng trong Code",
-      "summary": "Biến cuộc trò chuyện thành công việc dự án với bối cảnh phù hợp.",
-      "location": "Trò chuyện → Tiếp tục trong Mã / thẻ bàn giao khi được cung cấp.",
-      "before": [
-        "Có ý tưởng hoặc câu trả lời hữu ích trong Trò chuyện.",
-        "Chọn một không gian làm việc cho công việc Mã."
-      ],
-      "steps": [
-        {
-          "title": "Mô tả những gì cần được xây dựng",
-          "body": "Yêu cầu tiếp tục ý tưởng trong Code. Trò chuyện cũng có thể đưa ra giải pháp khi yêu cầu của bạn cần thay đổi tệp hoặc lệnh."
-        },
-        {
-          "title": "Xem lại bàn giao",
-          "body": "Đọc nhiệm vụ/bối cảnh được đề xuất và chọn không gian làm việc sẽ nhận công việc. Xác nhận bất kỳ lựa chọn nào được hiển thị bởi luồng chuyển giao."
-        },
-        {
-          "title": "Kiểm tra cuộc trò chuyện về Mã",
-          "body": "Khi nó mở ra, hãy xác minh không gian làm việc và mô hình đã chọn. Thêm bất kỳ ràng buộc nào còn thiếu, chẳng hạn như ngôn ngữ, thử nghiệm hoặc tệp cần tránh."
-        },
-        {
-          "title": "Xem xét và kiểm tra việc thực hiện",
-          "body": "Sử dụng hoạt động Mã, thay đổi tệp và kiểm tra dự án để kiểm tra những gì thực sự đã thay đổi. Quay lại Trò chuyện ban đầu khi bạn muốn thảo luận thêm về ý tưởng."
-        }
-      ],
-      "outcome": "Phía Mã có bối cảnh nhiệm vụ cần thiết để thực hiện dự án đã chọn.",
-      "limits": [
-        "Việc chuyển giao không chứng tỏ nhiệm vụ đã được thực hiện. Việc chạy Code vẫn cần phải hoàn thành và được kiểm tra.",
-        "Bản thân trò chuyện không nhận được các công cụ chỉnh sửa không gian làm việc hoặc shell sau khi đưa ra chuyển giao."
-      ],
-      "fixes": [
-        {
-          "problem": "Đã chọn sai thư mục",
-          "solution": "Dừng lại trước khi chỉnh sửa, chọn không gian làm việc chính xác và xác định lại vị trí của tác phẩm."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Mở mã"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "Tạo nhân viên trò chuyện cá nhân",
-      "summary": "Cung cấp cho đối tác nghiên cứu hoặc người đồng hành viết thiết lập riêng của mình.",
-      "location": "Cài đặt của Trò chuyện hoặc Cài đặt → Cài đặt trò chuyện → Nhân viên trò chuyện.",
-      "before": [
-        "Biết mục đích của tác nhân và mô hình mà nó nên sử dụng."
-      ],
-      "steps": [
-        {
-          "title": "Tạo hồ sơ",
-          "body": "Chọn Tạo đại lý. Đặt tên, biểu tượng, mô tả, hướng dẫn, âm báo và phần bắt đầu cuộc trò chuyện tùy chọn."
-        },
-        {
-          "title": "Chọn mô hình và kiến thức",
-          "body": "Sử dụng mô hình Trò chuyện hiện tại hoặc chọn một mô hình cụ thể. Thêm văn bản, Markdown hoặc các tệp PDF có thể đọc được làm kiến ​​thức. Trình chỉnh sửa hiển thị giới hạn tệp và ký tự hiện tại."
-        },
-        {
-          "title": "Chọn công cụ và bộ nhớ",
-          "body": "Xem lại trang web, kiểm tra hình ảnh, GitHub, lịch sử, phạm vi bộ nhớ và các kỹ năng dựa trên hướng dẫn. Chọn bộ nhớ tác nhân riêng, bộ nhớ cá nhân dùng chung hoặc Tắt tùy theo mục tiêu của bạn."
-        },
-        {
-          "title": "Lưu và bắt đầu cuộc trò chuyện",
-          "body": "Lưu nhân viên hỗ trợ, sau đó bắt đầu cuộc trò chuyện mới từ hồ sơ của nhân viên đó. Chỉnh sửa hoặc sao chép nó sau này khi bạn muốn có một phiên bản khác."
-        }
-      ],
-      "outcome": "Một cuộc trò chuyện mới bắt đầu với danh tính đã lưu, hướng dẫn, mô hình và các công cụ Trò chuyện được phép của tổng đài viên đã chọn.",
-      "limits": [
-        "Chỉnh sửa hồ sơ áp dụng cho các cuộc hội thoại mới. Các cuộc hội thoại hiện tại sẽ giữ nguyên thiết lập của tổng đài viên mà họ đã lưu khi bắt đầu.",
-        "Các đoạn kiến ​​thức được tìm kiếm cục bộ và văn bản có liên quan có thể được cung cấp cho mô hình bạn đã chọn. Các tệp PDF được quét cần nhận dạng văn bản; Tác nhân trò chuyện vẫn nằm trong khả năng Trò chuyện."
-      ],
-      "fixes": [
-        {
-          "problem": "Một tác nhân bỏ qua một tệp kiến thức",
-          "solution": "Kiểm tra xem tệp đã nhập có văn bản có thể đọc được hay không, đặt câu hỏi về một phần cụ thể và xác nhận rằng mô hình đã chọn có đủ ngữ cảnh."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Quản lý nhân viên trò chuyện"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "nghiên cứu viết gia sư module kiến thức trợ lý cá nhân"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "Chọn những gì sẽ mở ra khi bạn quay lại",
-      "summary": "Đặt hành vi khởi động Trò chuyện và Mã một cách độc lập.",
-      "location": "Cài đặt → Cài đặt trò chuyện và Cài đặt → Mã hóa.",
-      "before": [
-        "Quyết định xem bạn thích một cuộc trò chuyện mới hay quay lại công việc gần đây của mình."
-      ],
-      "steps": [
-        {
-          "title": "Chọn phần bắt đầu",
-          "body": "Trong cài đặt Trò chuyện, hãy đặt màn hình bắt đầu thành Trò chuyện, Mã hoặc phần được chọn cuối cùng nếu được cung cấp."
-        },
-        {
-          "title": "Chọn Khởi động trò chuyện",
-          "body": "Đặt xem việc nhập Trò chuyện sẽ bắt đầu mới hay tiếp tục Trò chuyện cuối cùng theo lựa chọn có sẵn."
-        },
-        {
-          "title": "Chọn Khởi động mã",
-          "body": "Mở Mã hóa và chọn hành vi mới/tiếp tục của nó. Xem lại dự án hiện tại khi quay lại cuộc trò chuyện về Quy tắc trước đó."
-        },
-        {
-          "title": "Hãy thử lần khởi chạy tiếp theo",
-          "body": "Rời khỏi và mở lại ứng dụng để kiểm tra xem hành vi đã chọn có phù hợp với quy trình làm việc của bạn hay không. Các cuộc trò chuyện hiện có vẫn có sẵn trong danh sách điều hướng."
-        }
-      ],
-      "outcome": "Ứng dụng sẽ mở phần và hành vi hội thoại mà bạn đã chọn khi áp dụng tùy chọn.",
-      "limits": [
-        "Những lựa chọn này không xóa các cuộc hội thoại cũ hoặc tạo bản sao lưu.",
-        "Cuộc trò chuyện hoặc không gian làm việc bị thiếu/xóa có thể yêu cầu lựa chọn mới thay vì khôi phục cuộc trò chuyện cũ."
-      ],
-      "fixes": [
-        {
-          "problem": "Ứng dụng tiếp tục điều gì đó bất ngờ",
-          "solution": "Xem lại cả phần mặc định và lựa chọn khởi động của phần đó, sau đó xác nhận cuộc trò chuyện/dự án nào gần đây vẫn có sẵn."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Chọn Khởi động trò chuyện —"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "Chọn Khởi động mã -"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant trợ lý trợ lý số ứng dụng nguồn trang chủ góc vuốt màn hình ảnh chụp overlay trên ứng dụng khác"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

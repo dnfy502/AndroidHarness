@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "Bertemu Sembang dan Kod",
-      "summary": "Ketahui bahagian mana yang hendak digunakan sebelum anda mula.",
-      "location": "Buka menu navigasi, kemudian pilih Sembang atau Kod.",
-      "before": [
-        "Anda boleh membaca panduan ini tanpa akaun atau sambungan internet."
-      ],
-      "steps": [
-        {
-          "title": "Gunakan Sembang untuk perbualan",
-          "body": "Tanya soalan, tulis, kaji, selidik, bincangkan imej atau minta visual interaktif yang kecil. Sembang boleh menggunakan alat penyelidikan, ingatan, sejarah, pembacaan GitHub dan alat tetapan apl yang dibenarkan."
-        },
-        {
-          "title": "Gunakan Kod untuk kerja projek",
-          "body": "Pilih Kod apabila anda mahu pembantu mengedit fail projek, menjalankan arahan, membina sesuatu atau menggunakan alat pembangunan yang disambungkan. Pilih ruang kerja supaya ia mengetahui fail yang dimiliki oleh tugas itu."
-        },
-        {
-          "title": "Cari skrin sokongan",
-          "body": "Gunakan menu navigasi untuk projek, perbualan, fail, terminal, automasi dan Tetapan. Pada reka letak yang luas, beberapa daripadanya muncul di sebelah perbualan."
-        },
-        {
-          "title": "Ikuti pelajaran, kemudian cuba",
-          "body": "Setiap pelajaran mempunyai kotak Ke mana hendak pergi dan butang yang membuka skrin apl yang berkaitan. Simpan pelajaran dengan penanda halamannya, atau tandai sebagai dipelajari. Anak panah belakang kembali melalui panduan."
-        }
-      ],
-      "outcome": "Anda boleh memilih Sembang untuk penjelasan dan Kod untuk perubahan kepada projek sebenar.",
-      "limits": [
-        "Sembang tidak boleh mengedit ruang kerja anda secara senyap atau menjalankan arahan shell. Permintaan untuk kerja projek mungkin menawarkan pelepasan kepada Kod.",
-        "Model yang anda pilih mempengaruhi kualiti, penggunaan alat, penglihatan, kos dan kelajuan. Memasang AndroidHarness tidak memberikan akses kepada setiap model AI."
-      ],
-      "fixes": [
-        {
-          "problem": "Saya tidak dapat mencari tetapan",
-          "solution": "Buka Tetapan dan cari kawalan atau nama Inggerisnya. Tetapan khusus pengekodan juga hidup di bawah Pengekodan."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "Buka Sembang"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Buka Kod"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "Hantar mesej pertama anda",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "modul mengejek mockup reka bentuk carta rajah graf widget interaktif HTML SVG kalkulator",
       "example": "Tunjukkan saya mockup pemasa pembelajaran interaktif. Biar saya tukar panjang sesi. Pastikan ia serba lengkap dan mudah digunakan."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "Teruskan idea dalam Kod",
-      "summary": "Tukar perbualan menjadi kerja projek dengan konteks yang betul.",
-      "location": "Sembang → Teruskan dalam Kod / kad serahan apabila ditawarkan.",
-      "before": [
-        "Mempunyai idea atau jawapan yang berguna dalam Sembang.",
-        "Pilih ruang kerja untuk kerja Kod."
-      ],
-      "steps": [
-        {
-          "title": "Terangkan apa yang perlu dibina",
-          "body": "Minta untuk meneruskan idea dalam Kod. Sembang juga mungkin menawarkan penyerahan apabila permintaan anda memerlukan perubahan atau arahan fail."
-        },
-        {
-          "title": "Semak semula penyerahan",
-          "body": "Baca tugas/konteks yang dicadangkan dan pilih ruang kerja yang sepatutnya menerima kerja. Sahkan sebarang pilihan yang ditunjukkan oleh aliran lepas tangan."
-        },
-        {
-          "title": "Semak perbualan Kod",
-          "body": "Sebaik sahaja ia dibuka, sahkan ruang kerja dan model yang dipilih. Tambahkan sebarang kekangan yang tiada, seperti bahasa, ujian atau fail untuk dielakkan."
-        },
-        {
-          "title": "Semak dan uji pelaksanaan",
-          "body": "Gunakan aktiviti Kod, perubahan fail dan semakan projek untuk memeriksa perkara yang sebenarnya berubah. Kembali ke Sembang asal apabila anda ingin membincangkan idea dengan lebih lanjut."
-        }
-      ],
-      "outcome": "Bahagian Kod mempunyai konteks tugas yang diperlukan untuk mengerjakan projek yang dipilih.",
-      "limits": [
-        "Handoff tidak membuktikan tugas telah dilaksanakan. Larian Kod masih perlu dilengkapkan dan disemak.",
-        "Sembang itu sendiri tidak mendapat pengeditan ruang kerja atau alat shell selepas menawarkan penyerahan."
-      ],
-      "fixes": [
-        {
-          "problem": "Folder yang salah dipilih",
-          "solution": "Berhenti sebelum pengeditan, pilih ruang kerja yang betul dan nyatakan semula tempat kerja itu."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Buka Kod"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "Buat ejen Sembang peribadi",
-      "summary": "Berikan rakan belajar atau rakan menulis persediaannya sendiri.",
-      "location": "Tetapan Sembang, atau Tetapan → Tetapan sembang → Ejen sembang.",
-      "before": [
-        "Ketahui tujuan ejen dan model yang sepatutnya digunakan."
-      ],
-      "steps": [
-        {
-          "title": "Buat profil",
-          "body": "Pilih Buat ejen. Tetapkan nama, ikon, perihalan, arahan, nada dan pemula perbualan pilihan."
-        },
-        {
-          "title": "Pilih model dan pengetahuan",
-          "body": "Gunakan model Sembang semasa atau pilih model tertentu. Tambahkan teks, Markdown atau PDF boleh dibaca sebagai pengetahuan. Editor menunjukkan had fail dan aksara semasa."
-        },
-        {
-          "title": "Pilih alatan dan ingatan",
-          "body": "Semak web, pemeriksaan imej, GitHub, sejarah, skop ingatan dan kemahiran berasaskan arahan. Pilih memori ejen peribadi, memori peribadi yang dikongsi atau Matikan mengikut matlamat anda."
-        },
-        {
-          "title": "Simpan dan mulakan perbualan",
-          "body": "Simpan ejen, kemudian mulakan perbualan baharu daripada profilnya. Edit atau salin kemudian apabila anda mahu versi lain."
-        }
-      ],
-      "outcome": "Perbualan baharu bermula dengan identiti disimpan, arahan, model dan alatan Sembang yang dibenarkan oleh ejen yang dipilih.",
-      "limits": [
-        "Pengeditan profil digunakan pada perbualan baharu. Perbualan sedia ada mengekalkan persediaan ejen yang mereka simpan semasa mereka bermula.",
-        "Petikan pengetahuan dicari secara tempatan dan teks yang berkaitan boleh dibekalkan kepada model pilihan anda. PDF yang diimbas memerlukan pengecaman teks; Ejen sembang kekal dalam keupayaan Sembang."
-      ],
-      "fixes": [
-        {
-          "problem": "Ejen mengabaikan fail pengetahuan",
-          "solution": "Semak sama ada fail mengimport teks boleh dibaca, tanya soalan tentang bahagian tertentu dan sahkan bahawa model yang dipilih mempunyai konteks yang mencukupi."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Urus ejen Sembang"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "belajar menulis modul tutor pengetahuan pembantu peribadi"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "Pilih perkara yang terbuka apabila anda kembali",
-      "summary": "Tetapkan tingkah laku permulaan Sembang dan Kod secara bebas.",
-      "location": "Tetapan → Tetapan sembang dan Tetapan → Pengekodan.",
-      "before": [
-        "Tentukan sama ada anda lebih suka perbualan baharu atau kembali ke kerja terbaharu anda."
-      ],
-      "steps": [
-        {
-          "title": "Pilih bahagian permulaan",
-          "body": "Dalam tetapan Sembang, tetapkan skrin mula kepada Sembang, Kod atau bahagian terakhir yang dipilih seperti yang ditawarkan."
-        },
-        {
-          "title": "Pilih Permulaan sembang",
-          "body": "Tetapkan sama ada memasuki Sembang bermula baharu atau menyambung Sembang terakhir mengikut pilihan yang tersedia."
-        },
-        {
-          "title": "Pilih Permulaan kod",
-          "body": "Buka Pengekodan dan pilih tingkah laku baharu/sambung semula. Semak projek semasa apabila kembali ke perbualan Kod sebelumnya."
-        },
-        {
-          "title": "Cuba pelancaran seterusnya",
-          "body": "Tinggalkan dan buka semula apl untuk menyemak sama ada gelagat yang dipilih sesuai dengan aliran kerja anda. Sembang sedia ada kekal tersedia dalam senarai navigasi."
-        }
-      ],
-      "outcome": "Apl membuka bahagian dan gelagat perbualan yang anda pilih apabila keutamaan digunakan.",
-      "limits": [
-        "Pilihan ini tidak memadamkan perbualan lama atau membuat sandaran.",
-        "Perbualan atau ruang kerja yang hilang/dialih keluar boleh memerlukan pilihan baharu dan bukannya memulihkan yang lama."
-      ],
-      "fixes": [
-        {
-          "problem": "Apl menyambung semula sesuatu yang tidak dijangka",
-          "solution": "Semak kedua-dua bahagian lalai dan pilihan permulaan bahagian itu, kemudian sahkan sembang/projek terbaru yang masih tersedia."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Pilih permulaan Sembang"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "Pilih Permulaan kod"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant pembantu digital aplikasi kuasa utama sudut leret skrin tangkapan overlay di atas aplikasi lain"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

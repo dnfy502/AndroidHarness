@@ -98,8 +98,6 @@
     <string name="settings_search_tool_iterations_desc">代理行为 · 限制代理的工具调用轮数</string>
     <string name="settings_search_project_instructions_title">项目指令（AGENTS.md）</string>
     <string name="settings_search_project_instructions_desc">代理行为 · 编辑每轮都会注入的工作区指令</string>
-    <string name="settings_search_start_code_title">代码对话启动方式</string>
-    <string name="settings_search_start_code_desc">编程 · 开始新的代码对话或继续最近一次</string>
     <string name="settings_search_show_live_code_title">显示实时代码</string>
     <string name="settings_search_show_live_code_desc">对话与命令 · 预览代码生成与行级改动</string>
     <string name="settings_search_repo_map_title">工作区代码索引（Repo map）</string>
@@ -167,7 +165,6 @@
     <string name="settings_anchor_max_context">最大上下文窗口</string>
     <string name="settings_anchor_tool_iterations">工具调用次数上限</string>
     <string name="settings_anchor_project_instructions">项目指令（AGENTS.md）</string>
-    <string name="settings_anchor_resume_last_chat">启动时恢复上次代码对话</string>
     <string name="settings_anchor_show_live_code">显示实时代码</string>
     <string name="settings_anchor_repo_map">工作区代码索引（Repo map）</string>
     <string name="settings_anchor_slash_commands">斜杠命令</string>
@@ -715,29 +712,9 @@
     </plurals>
 
     <string name="conversation_code">代码</string>
-    <string name="conversation_chat">聊天</string>
-    <string name="conversation_new_code_chat">新建代码聊天</string>
-    <string name="conversation_recent_code_chats">最近的代码聊天</string>
-    <string name="chat_tools_status_on">工具已开启</string>
-    <string name="chat_tools_status_off">工具已关闭</string>
-    <string name="chat_tools_on">聊天工具已开启</string>
-    <string name="chat_tools_off">聊天工具已关闭</string>
-    <string name="chat_tools_title">可选聊天工具</string>
-    <string name="chat_tools_description">选择聊天可以使用的工具。文件、终端和项目操作保留在代码中。</string>
-    <string name="chat_tools_enable">为此聊天启用工具</string>
-    <string name="chat_tool_search">网页搜索</string>
-    <string name="chat_tool_pages">读取网页</string>
-    <string name="chat_tool_artifacts">创建和读取作品</string>
-    <string name="chat_tools_wait">请完成或停止当前任务后再更改工具。</string>
-    <string name="chat_tools_save">保存工具</string>
-    <string name="chat_continue_code">在代码中继续</string>
-    <string name="chat_handoff_description">为新的代码对话选择工作区。原讨论保留在聊天中，上下文将传递过去。发送消息后才会运行。</string>
-    <string name="chat_create_code">创建代码对话</string>
-    <string name="chat_from_chat">来自聊天</string>
     <string name="chat_empty_title">你想聊些什么？</string>
     <string name="chat_empty_description">输入消息即可开始。</string>
     <string name="chat_support_discord">Discord</string>
-    <string name="chat_switch_attachments">请先发送或移除附件，再切换区域。草稿将保留。</string>
     <string name="chat_file_requires_code">请在代码中使用此文件。聊天可以读取图片、文本文件以及可提取文本的 PDF。</string>
     <string name="chat_thinking">正在思考</string>
     <string name="chat_thought">思考过程</string>
@@ -799,7 +776,6 @@
     <string name="chat_zoomed_image">已仔细查看图片</string>
     <string name="chat_reading_text">正在阅读你的文本</string>
     <string name="chat_read_text">已阅读你的文本</string>
-    <string name="chat_preparing_code_option">正在准备代码选项</string>
     <string name="chat_reviewing_sources">正在查看结果</string>
     <string name="chat_reviewed_sources">已查看结果</string>
     <string name="chat_activity_unavailable">%1$s · 暂不可用</string>
@@ -822,21 +798,6 @@
     <string name="settings_group_chat_options">聊天</string>
     <string name="settings_page_chat_options_title">聊天设置</string>
     <string name="settings_page_chat_options_desc">聊天指令、图片和启动设置</string>
-    <string name="settings_start_screen">启动页面</string>
-    <string name="settings_start_code_desc">启动应用时打开代码版块。</string>
-    <string name="settings_start_chat_desc">启动应用时打开聊天版块。</string>
-    <string name="settings_start_last_selected">上次选择</string>
-    <string name="settings_start_last_desc">打开上次使用的版块。</string>
-    <string name="settings_chat_start">打开聊天</string>
-    <string name="settings_chat_start_new">新对话</string>
-    <string name="settings_chat_start_new_desc">每次打开聊天都开始新对话。</string>
-    <string name="settings_chat_start_last">上次对话</string>
-    <string name="settings_chat_start_last_desc">打开聊天时继续最近的对话。</string>
-    <string name="settings_start_code">开始编程</string>
-    <string name="settings_start_code_new">新代码对话</string>
-    <string name="settings_start_code_new_desc">每次打开代码版块都开始新的代码对话。</string>
-    <string name="settings_start_code_last">上次代码对话</string>
-    <string name="settings_start_code_last_desc">打开代码版块时继续最近的代码对话。</string>
     <string name="settings_page_memory_title">记忆</string>
     <string name="settings_page_memory_desc">查看并管理助手记住的内容</string>
     <string name="settings_page_coding_title">编程</string>
@@ -908,7 +869,6 @@
     <string name="chat_attachment_model_unsupported">此模型不接受图片。请选择支持图片的模型或移除图片。</string>
     <string name="chat_attachment_too_large">此文件超过 64 MB 的附件上限。</string>
     <string name="chat_attachment_text_too_large">此文本文件太大，无法在聊天中读取。请附加较小的文件或使用代码。</string>
-    <string name="chat_attachment_pdf_unreadable">此 PDF 没有可读文本。请附加页面图片或使用代码。</string>
     <string name="chat_attachment_reading">正在读取…</string>
     <string name="chat_attachment_too_large_title">文件过大</string>
     <string name="chat_attachment_unsupported">聊天模式不支持</string>
@@ -916,12 +876,6 @@
     <string name="chat_attachment_ready">就绪</string>
     <string name="chat_attachment_image_unconfirmed">就绪 · 此模型的图片支持尚未确认</string>
     <string name="chat_quote_shortened">已引用所选内容的前 1,500 个字符。</string>
-    <string name="chat_handoff_default_title">在项目中继续</string>
-    <string name="chat_handoff_default_reason">使用聊天中的上下文，在工作区内进行修改。</string>
-    <string name="chat_handoff_choose_workspace">选择工作区</string>
-    <string name="chat_handoff_picker_note">选择要使用的工作区。聊天中的计划会一并带入。</string>
-    <string name="chat_handoff_close">关闭工作区选择器</string>
-    <string name="chat_handoff_no_workspace">请先在代码中添加工作区。</string>
     <string name="chat_share_target">AndroidHarness 聊天</string>
     <string name="chat_share_title">分享到聊天</string>
     <string name="chat_share_review">检查分享的内容，选择聊天并添加问题。只有在聊天中点击发送后才会发送。</string>
@@ -1055,8 +1009,6 @@
     <string name="code_search_chat_chats">"允许代码搜索聊天对话"</string>
     <string name="code_search_chat_chats_desc">"当你提到这些内容时，查找并阅读以前的聊天对话。关闭后，代码记录仍可搜索。"</string>
     <string name="chat_history_matches">"过去的对话"</string>
-    <string name="chat_history_kind_chat">"聊天"</string>
-    <string name="chat_history_kind_code">"代码"</string>
     <string name="chat_history_open_message">"打开匹配的消息"</string>
     <string name="chat_history_open_chat">"打开对话"</string>
     <string name="chat_history_unavailable">"此对话已不可用。"</string>

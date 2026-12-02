@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "Sohbet ve Kodla Tanışın",
-      "summary": "Başlamadan önce hangi tarafı kullanacağınızı bilin.",
-      "location": "Gezinme menüsünü açın, ardından Sohbet veya Kod'u seçin.",
-      "before": [
-        "Bu kılavuzu bir hesap veya internet bağlantısı olmadan okuyabilirsiniz."
-      ],
-      "steps": [
-        {
-          "title": "Sohbet için Sohbet'i kullanma",
-          "body": "Sorular sorun, yazın, çalışın, araştırın, görselleri tartışın veya küçük bir etkileşimli görsel talep edin. Sohbet, izin verilen araştırma, hafıza, geçmiş, GitHub okuma ve uygulama ayarları araçlarını kullanabilir."
-        },
-        {
-          "title": "Proje çalışması için Kodu kullanın",
-          "body": "Asistanın proje dosyalarını düzenlemesini, komutları çalıştırmasını, bir şeyler oluşturmasını veya bağlı geliştirme araçlarını kullanmasını istiyorsanız Kod'u seçin. Hangi dosyaların göreve ait olduğunu bilmesi için bir çalışma alanı seçin."
-        },
-        {
-          "title": "Destekleyici ekranları bulun",
-          "body": "Projeler, konuşmalar, dosyalar, terminal, otomasyon ve Ayarlar için gezinme menüsünü kullanın. Geniş düzenlerde bunlardan bazıları konuşmanın yanında görünür."
-        },
-        {
-          "title": "Bir dersi takip edin, sonra deneyin",
-          "body": "Her derste bir Nereye gidilmeli kutusu ve ilgili uygulama ekranını açan düğmeler bulunur. Bir dersi yer işaretiyle kaydedin veya öğrenildi olarak işaretleyin. Geri ok kılavuzun içinden geri döner."
-        }
-      ],
-      "outcome": "Açıklama için Sohbet'i, gerçek bir projede değişiklik yapmak için Kod'u seçebilirsiniz.",
-      "limits": [
-        "Chat, çalışma alanınızı sessizce düzenleyemez veya kabuk komutlarını çalıştıramaz. Proje çalışmasına yönelik bir talep, Kod'a geçiş yapılmasını sağlayabilir.",
-        "Seçtiğiniz model kaliteyi, takım kullanımını, vizyonu, maliyeti ve hızı etkiler. AndroidHarness'nin yüklenmesi her yapay zeka modeline erişim izni vermez."
-      ],
-      "fixes": [
-        {
-          "problem": "Bir ayar bulamıyorum",
-          "solution": "Ayarlar'ı açın ve kontrolü veya İngilizce adını arayın. Kodlamaya özgü ayarlar aynı zamanda Kodlama altında da bulunur."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "Sohbeti Aç"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Kodu Aç"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "İlk mesajınızı gönderin",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "sahte alay modülü maket tasarım şeması grafik diyagramı etkileşimli widget HTML SVG hesap makinesi",
       "example": "Bana etkileşimli bir çalışma zamanlayıcı maketi göster. Seans uzunluğunu değiştireyim. Bağımsız ve kullanımı kolay tutun."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "Kodda bir fikre devam edin",
-      "summary": "Bir konuşmayı doğru bağlamla proje çalışmasına dönüştürün.",
-      "location": "Sohbet → Teklif edildiğinde Kod / aktarım kartıyla devam edin.",
-      "before": [
-        "Sohbet'te bir fikriniz veya faydalı bir cevabınız olsun.",
-        "Kod çalışması için bir çalışma alanı seçin."
-      ],
-      "steps": [
-        {
-          "title": "Neyin inşa edilmesi gerektiğini açıklayın",
-          "body": "Fikrin Kod'da devam etmesini isteyin. Sohbet, isteğiniz dosya değişiklikleri veya komutlara ihtiyaç duyduğunda da bir aktarım sunabilir."
-        },
-        {
-          "title": "Devir işlemini gözden geçirin",
-          "body": "Önerilen görevi/bağlamı okuyun ve işi alması gereken çalışma alanını seçin. Aktarım akışında gösterilen tüm seçenekleri onaylayın."
-        },
-        {
-          "title": "Kod görüşmesini kontrol edin",
-          "body": "Açıldıktan sonra seçilen çalışma alanını ve modeli doğrulayın. Kaçınılması gereken dil, test veya dosyalar gibi eksik olan kısıtlamaları ekleyin."
-        },
-        {
-          "title": "Uygulamayı gözden geçirin ve test edin",
-          "body": "Gerçekte nelerin değiştiğini incelemek için Kod etkinliğini, dosya değişikliklerini ve proje kontrollerini kullanın. Fikri daha ayrıntılı olarak tartışmak istediğinizde orijinal Sohbete dönün."
-        }
-      ],
-      "outcome": "Kod tarafında seçilen proje üzerinde çalışmak için gereken görev bağlamı bulunur.",
-      "limits": [
-        "Devir teslim, görevin yerine getirildiğini kanıtlamaz. Kod çalıştırmasının yine de tamamlanması ve kontrol edilmesi gerekiyor.",
-        "Sohbetin kendisi, bir aktarım sunduktan sonra çalışma alanı düzenleme veya kabuk araçları kazanmaz."
-      ],
-      "fixes": [
-        {
-          "problem": "Yanlış klasör seçildi",
-          "solution": "Düzenlemelerden önce durun, doğru çalışma alanını seçin ve çalışmanın ait olduğu yeri yeniden belirtin."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Kodu Aç"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "Kişisel bir Sohbet temsilcisi oluşturun",
-      "summary": "Bir çalışma ortağına veya yazma arkadaşına kendi düzenini verin.",
-      "location": "A Sohbet ayarları veya Ayarlar → Sohbet ayarları → Sohbet temsilcileri.",
-      "before": [
-        "Aracının amacını ve kullanması gereken modeli bilin."
-      ],
-      "steps": [
-        {
-          "title": "Profili oluştur",
-          "body": "Temsilci oluştur'u seçin. Adını, simgesini, açıklamasını, talimatlarını ve tonunu ayarlayın."
-        },
-        {
-          "title": "Modeli ve bilgiyi seçin",
-          "body": "Mevcut Sohbet modelini kullanın veya belirli bir modeli seçin. Bilgi olarak metin, Markdown veya okunabilir PDF'ler ekleyin. Düzenleyici geçerli dosya ve karakter sınırlarını gösterir."
-        },
-        {
-          "title": "Araçları ve belleği seçin",
-          "body": "Web, görüntü incelemesi, GitHub, geçmiş, bellek kapsamı ve talimat tabanlı becerileri inceleyin. Hedefinize göre özel temsilci hafızasını, paylaşılan kişisel hafızayı veya Kapalı'yı seçin."
-        },
-        {
-          "title": "Kaydet ve bir konuşma başlat",
-          "body": "Temsilciyi kaydedin ve ardından profilinden yeni bir görüşme başlatın. Daha sonra başka bir sürüm istediğinizde düzenleyin veya çoğaltın."
-        }
-      ],
-      "outcome": "Seçilen temsilcinin kayıtlı kimliği, talimatları, modeli ve izin verilen Sohbet araçlarıyla yeni bir görüşme başlar.",
-      "limits": [
-        "Profil düzenlemeleri yeni görüşmelere uygulanır. Mevcut görüşmeler, başlatıldığında kaydettikleri aracı kurulumunu korur.",
-        "Bilgi pasajları yerel olarak aranır ve seçtiğiniz modele ilgili metin sağlanabilir. Taranan PDF'lerin metin tanıması gerekir; Sohbet aracıları, Sohbet özellikleri kapsamında kalır."
-      ],
-      "fixes": [
-        {
-          "problem": "Bir aracı bir bilgi dosyasını yok sayar",
-          "solution": "Dosyanın okunabilir metin içeri aktarıp aktarmadığını kontrol edin, belirli bir bölüm hakkında soru sorun ve seçilen modelin yeterli içeriğe sahip olduğunu doğrulayın."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Sohbet temsilcilerini yönetin"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "çalışma yazma öğretmeni modülleri bilgi kişisel asistan"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "Geri döndüğünüzde neyin açılacağını seçin",
-      "summary": "Sohbet ve Kod başlatma davranışını bağımsız olarak ayarlayın.",
-      "location": "Ayarlar → Sohbet ayarları ve Ayarlar → Kodlama seçeneğine tıklayın.",
-      "before": [
-        "Yeni bir sohbeti mi yoksa son işinize geri dönmeyi mi tercih edeceğinize karar verin."
-      ],
-      "steps": [
-        {
-          "title": "Başlangıç bölümünü seçin",
-          "body": "Sohbet ayarlarında, başlangıç ekranını Sohbet, Kod veya sunulan son seçilen bölüm olarak ayarlayın."
-        },
-        {
-          "title": "Sohbet başlangıcını seçin",
-          "body": "Mevcut seçime göre Sohbete girmenin yeniden mi başlayacağını yoksa son Sohbete devam mı edeceğini ayarlayın."
-        },
-        {
-          "title": "Kod başlangıcını seçin",
-          "body": "Kodlamayı açın ve yeni/devam etme davranışını seçin. Önceki bir Kod görüşmesine dönerken mevcut projeyi gözden geçirin."
-        },
-        {
-          "title": "Bir sonraki lansmanı deneyin",
-          "body": "Seçilen davranışın iş akışınıza uygun olup olmadığını kontrol etmek için uygulamayı bırakın ve yeniden açın. Mevcut sohbetler gezinme listelerinde kullanılabilir durumda kalır."
-        }
-      ],
-      "outcome": "Uygulama, tercih geçerli olduğunda seçtiğiniz bölümü ve konuşma davranışını açar.",
-      "limits": [
-        "Bu seçenekler eski konuşmaları silmez veya yedek oluşturmaz.",
-        "Eksik/kaldırılmış bir konuşma veya çalışma alanı, eskisini geri yüklemek yerine yeni bir seçim gerektirebilir."
-      ],
-      "fixes": [
-        {
-          "problem": "Uygulama beklenmedik bir şeye devam ediyor",
-          "solution": "Hem bölümün varsayılanını hem de o bölümün başlangıç seçimini gözden geçirin, ardından hangi güncel sohbetin/projenin hâlâ kullanılabilir olduğunu doğrulayın."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Sohbet başlangıcını seçin"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "Kod başlangıcını seçin"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant asistan dijital asistan uygulama güç ana ekran köşe kaydır ekran ekran görüntüsü overlay diğer uygulamaların üzerinde"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

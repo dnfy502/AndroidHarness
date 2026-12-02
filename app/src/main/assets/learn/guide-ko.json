@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "채팅과 코드를 만나보세요",
-      "summary": "시작하기 전에 어느 면을 사용할지 알아두십시오.",
-      "location": "탐색 메뉴를 연 다음 채팅 또는 코드를 선택합니다.",
-      "before": [
-        "계정이나 인터넷 연결 없이도 이 가이드를 읽을 수 있습니다."
-      ],
-      "steps": [
-        {
-          "title": "대화에 Chat을 사용하세요",
-          "body": "질문하고, 쓰고, 공부하고, 연구하고, 이미지에 대해 토론하거나, 작은 대화형 시각적 자료를 요청하세요. Chat에서는 허용된 조사, 메모리, 기록, GitHub 읽기 및 앱 설정 도구를 사용할 수 있습니다."
-        },
-        {
-          "title": "프로젝트 작업에 코드 사용",
-          "body": "도우미가 프로젝트 파일을 편집하고, 명령을 실행하고, 무언가를 빌드하거나, 연결된 개발 도구를 사용하도록 하려면 코드를 선택하십시오. 어떤 파일이 작업에 속하는지 알 수 있도록 작업공간을 선택하세요."
-        },
-        {
-          "title": "지원 화면 찾기",
-          "body": "프로젝트, 대화, 파일, 터미널, 자동화 및 설정에 대한 탐색 메뉴를 사용합니다. 넓은 레이아웃에서는 이들 중 일부가 대화 옆에 표시됩니다."
-        },
-        {
-          "title": "강의를 듣고 시도해 보세요.",
-          "body": "모든 레슨에는 어디로 가야할지 상자와 관련 앱 화면을 여는 버튼이 있습니다. 책갈피로 수업을 저장하거나 학습한 것으로 표시하세요. 뒤로 화살표는 가이드를 통해 돌아옵니다."
-        }
-      ],
-      "outcome": "설명을 보려면 채팅을 선택하고 실제 프로젝트에 대한 변경 사항을 보려면 코드를 선택할 수 있습니다.",
-      "limits": [
-        "Chat은 작업 영역을 자동으로 편집하거나 셸 명령을 실행할 수 없습니다. 프로젝트 작업 요청은 코드로의 전달을 제안할 수 있습니다.",
-        "선택한 모델은 품질, 도구 사용, 비전, 비용 및 속도에 영향을 미칩니다. AndroidHarness를 설치한다고 해서 모든 AI 모델에 대한 액세스 권한이 부여되는 것은 아닙니다."
-      ],
-      "fixes": [
-        {
-          "problem": "설정을 찾을 수 없습니다",
-          "solution": "설정을 열고 컨트롤이나 해당 영어 이름을 검색하세요. 코딩 관련 설정도 코딩 아래에 있습니다."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "채팅 열기"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "코드 열기"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "첫 번째 메시지 보내기",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "모의 조롱 모듈 모형 디자인 차트 그래프 다이어그램 대화형 위젯 HTML SVG 계산기",
       "example": "대화형 학습 타이머 모형을 보여주세요. 세션 길이를 변경하겠습니다. 독립적이고 사용하기 쉬운 상태로 유지하세요."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "코드에서 아이디어 이어가기",
-      "summary": "올바른 맥락을 통해 대화를 프로젝트 작업으로 전환하세요.",
-      "location": "채팅 → 계속 코드 제공/카드 전달.",
-      "before": [
-        "Chat에서 아이디어나 유용한 답변을 얻으세요.",
-        "코드 작업을 위한 작업 공간을 선택하세요."
-      ],
-      "steps": [
-        {
-          "title": "무엇을 구축해야 하는지 설명",
-          "body": "코드에서 아이디어를 계속하도록 요청하세요. 요청에 파일 변경이나 명령이 필요한 경우 Chat에서 핸드오프를 제공할 수도 있습니다."
-        },
-        {
-          "title": "핸드오프 검토",
-          "body": "제안된 작업/컨텍스트를 읽고 작업을 받을 작업공간을 선택하세요. 핸드오프 흐름에 표시된 선택 사항을 확인합니다."
-        },
-        {
-          "title": "코드 대화를 확인하세요",
-          "body": "열리면 선택한 작업공간과 모델을 확인하세요. 피해야 할 언어, 테스트, 파일 등 누락된 제약 조건을 추가하세요."
-        },
-        {
-          "title": "구현 검토 및 테스트",
-          "body": "코드 활동, 파일 변경 사항 및 프로젝트 검사를 사용하여 실제로 변경된 사항을 검사합니다. 아이디어에 대해 더 논의하고 싶다면 원래 채팅으로 돌아가세요."
-        }
-      ],
-      "outcome": "코드 측면에는 선택한 프로젝트에서 작업하는 데 필요한 작업 컨텍스트가 있습니다.",
-      "limits": [
-        "핸드오프는 작업이 구현되었음을 증명하지 않습니다. 코드 실행은 여전히 ​​완료하고 확인해야 합니다.",
-        "채팅 자체는 핸드오프를 제공한 후 작업 공간 편집 또는 셸 도구를 얻지 못합니다."
-      ],
-      "fixes": [
-        {
-          "problem": "잘못된 폴더가 선택되었습니다",
-          "solution": "편집하기 전에 멈추고 올바른 작업 공간을 선택한 다음 작업이 속한 위치를 다시 지정하세요."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "코드 열기"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "개인 Chat 에이전트 만들기",
-      "summary": "학습 파트너나 글쓰기 동반자에게 자신만의 설정을 제공하세요.",
-      "location": "채팅 설정 또는 설정 → 채팅 설정 → 채팅 상담원.",
-      "before": [
-        "에이전트의 목적과 사용해야 하는 모델을 파악하세요."
-      ],
-      "steps": [
-        {
-          "title": "프로필 만들기",
-          "body": "에이전트 생성을 선택합니다. 이름, 아이콘, 설명, 지침, 톤 및 선택적 대화 시작 요소를 설정합니다."
-        },
-        {
-          "title": "모델 및 지식 선택",
-          "body": "현재 Chat 모델을 사용하거나 특정 모델을 선택하세요. 텍스트, 마크다운 또는 읽을 수 있는 PDF를 지식으로 추가하세요. 편집기에는 현재 파일 및 문자 제한이 표시됩니다."
-        },
-        {
-          "title": "도구 및 메모리 선택",
-          "body": "웹, 이미지 검사, GitHub, 기록, 메모리 범위 및 지침 기반 기술을 검토합니다. 목표에 따라 개인 에이전트 메모리, 공유 개인 메모리 또는 끄기를 선택하세요."
-        },
-        {
-          "title": "저장하고 대화 시작하기",
-          "body": "상담원을 저장한 다음 해당 프로필에서 새 대화를 시작하세요. 나중에 다른 버전이 필요할 때 편집하거나 복제하세요."
-        }
-      ],
-      "outcome": "선택한 상담원의 저장된 신원, 지침, 모델 및 허용된 채팅 도구로 새로운 대화가 시작됩니다.",
-      "limits": [
-        "프로필 수정 사항은 새 대화에 적용됩니다. 기존 대화는 시작 시 저장한 상담원 설정을 유지합니다.",
-        "지식 구절은 로컬에서 검색되며 선택한 모델에 관련 텍스트가 제공될 수 있습니다. 스캔한 PDF에는 텍스트 인식이 필요합니다. Chat 상담원은 Chat 기능 내에 남아 있습니다."
-      ],
-      "fixes": [
-        {
-          "problem": "상담원이 지식 파일을 무시합니다.",
-          "solution": "파일이 읽을 수 있는 텍스트를 가져왔는지 확인하고, 특정 섹션에 대해 질문하고, 선택한 모델에 충분한 컨텍스트가 있는지 확인하세요."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Chat 상담원 관리"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "학습 쓰기 교사 모듈 지식 개인 비서"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "돌아올 때 열리는 항목을 선택하세요.",
-      "summary": "채팅 및 코드 시작 동작을 독립적으로 설정합니다.",
-      "location": "설정 → 채팅 설정 및 설정 → 코딩.",
-      "before": [
-        "새로운 대화를 선호할지 아니면 최근 작업으로 돌아가기를 선호할지 결정하세요."
-      ],
-      "steps": [
-        {
-          "title": "시작 섹션을 선택하세요",
-          "body": "채팅 설정에서 시작 화면을 채팅, 코드 또는 제공된 마지막 선택 섹션으로 설정하세요."
-        },
-        {
-          "title": "채팅 시작을 선택하세요",
-          "body": "선택 가능한 항목에 따라 채팅에 들어갈 때 새로 시작할지 아니면 마지막 채팅을 다시 시작할지 설정합니다."
-        },
-        {
-          "title": "코드 시작을 선택하세요",
-          "body": "코딩을 열고 새/재개 동작을 선택합니다. 이전 코드 대화로 돌아갈 때 현재 프로젝트를 검토하세요."
-        },
-        {
-          "title": "다음 출시를 시도해 보세요",
-          "body": "앱을 종료했다가 다시 열어 선택한 동작이 작업 흐름에 맞는지 확인하세요. 기존 채팅은 탐색 목록에서 계속 사용할 수 있습니다."
-        }
-      ],
-      "outcome": "기본 설정이 적용되면 앱에서 선택한 섹션과 대화 동작이 열립니다.",
-      "limits": [
-        "이러한 선택은 오래된 대화를 삭제하거나 백업을 생성하지 않습니다.",
-        "누락/제거된 대화 또는 작업 영역에는 이전 항목을 복원하는 대신 새로운 선택이 필요할 수 있습니다."
-      ],
-      "fixes": [
-        {
-          "problem": "앱이 예상치 못한 일을 다시 시작합니다.",
-          "solution": "섹션 기본값과 해당 섹션의 시작 선택을 모두 검토한 다음 아직 사용 가능한 최근 채팅/프로젝트가 무엇인지 확인하세요."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "채팅 시작을 선택하세요."
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "코드 시작 선택"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant 어시스턴트 디지털 어시스턴트 앱 전원 홈 모서리 밀기 화면 스크린샷 overlay 다른 앱"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

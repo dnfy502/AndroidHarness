@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "කතාබස් සහ කේතය හමුවන්න",
-      "summary": "ඔබ ආරම්භ කිරීමට පෙර භාවිතා කළ යුතු පැත්ත දැන ගන්න.",
-      "location": "සංචාලන මෙනුව විවෘත කරන්න, පසුව කතාබස් හෝ කේතය තෝරන්න.",
-      "before": [
-        "ඔබට ගිණුමක් හෝ අන්තර්ජාල සම්බන්ධතාවයක් නොමැතිව මෙම මාර්ගෝපදේශය කියවිය හැක."
-      ],
-      "steps": [
-        {
-          "title": "සංවාදයක් සඳහා Chat භාවිතා කරන්න",
-          "body": "ප්‍රශ්න අසන්න, ලියන්න, අධ්‍යයනය කරන්න, පර්යේෂණ කරන්න, පින්තූර සාකච්ඡා කරන්න, හෝ කුඩා අන්තර්ක්‍රියාකාරී දෘශ්‍යයක් ඉල්ලන්න. Chat හට එහි අවසර ලත් පර්යේෂණ, මතකය, ඉතිහාසය, GitHub-කියවීම, සහ යෙදුම්-සැකසීම් මෙවලම් භාවිතා කළ හැක."
-        },
-        {
-          "title": "ව්යාපෘති වැඩ සඳහා කේතය භාවිතා කරන්න",
-          "body": "ඔබට සහකරුට ව්‍යාපෘති ගොනු සංස්කරණය කිරීමට, විධාන ක්‍රියාත්මක කිරීමට, යමක් තැනීමට, හෝ සම්බන්ධිත සංවර්ධන මෙවලම් භාවිත කිරීමට අවශ්‍ය විට කේතය තෝරන්න. කාර්යයට අයත් ගොනු මොනවාදැයි දැන ගැනීමට වැඩ ඉඩක් තෝරන්න."
-        },
-        {
-          "title": "ආධාරක තිර සොයා ගන්න",
-          "body": "ව්‍යාපෘති, සංවාද, ගොනු, පර්යන්තය, ස්වයංක්‍රීයකරණය සහ සැකසීම් සඳහා සංචාලන මෙනුව භාවිත කරන්න. පුළුල් පිරිසැලසුම් මත, මේවායින් සමහරක් සංවාදය අසල දිස් වේ."
-        },
-        {
-          "title": "පාඩමක් අනුගමනය කරන්න, ඉන්පසු එය උත්සාහ කරන්න",
-          "body": "සෑම පාඩමකටම කොහෙද යන්න කොටුවක් සහ අදාළ යෙදුම් තිරය විවෘත කරන බොත්තම් ඇත. පාඩමක් එහි පිටු සලකුණ සමඟ සුරකින්න, නැතහොත් එය උගත් ලෙස සලකුණු කරන්න. පසුපස ඊතලය මාර්ගෝපදේශය හරහා ආපසු පැමිණේ."
-        }
-      ],
-      "outcome": "ඔබට පැහැදිලි කිරීමක් සඳහා Chat සහ සැබෑ ව්‍යාපෘතියකට වෙනස් කිරීම සඳහා කේතය තෝරාගත හැක.",
-      "limits": [
-        "Chat හට නිශ්ශබ්දව ඔබගේ වැඩබිම සංස්කරණය කිරීමට හෝ shell විධාන ක්‍රියාත්මක කිරීමට නොහැක. ව්‍යාපෘති වැඩ සඳහා ඉල්ලීමක් කේතය වෙත භාර දීමක් ලබා දිය හැක.",
-        "ඔබ තෝරා ගන්නා ආකෘතිය ගුණාත්මකභාවය, මෙවලම් භාවිතය, දැක්ම, පිරිවැය සහ වේගය කෙරෙහි බලපායි. AndroidHarness ස්ථාපනය කිරීම සෑම AI මාදිලියකටම ප්‍රවේශය ලබා නොදේ."
-      ],
-      "fixes": [
-        {
-          "problem": "මට සැකසුම සොයාගත නොහැක",
-          "solution": "සැකසීම් විවෘත කර පාලනය හෝ එහි ඉංග්‍රීසි නම සොයන්න. කේතීකරණ-විශේෂිත සැකසුම් ද කේතීකරණය යටතේ ජීවත් වේ."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "කතාබස් විවෘත කරන්න"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "කේතය විවෘත කරන්න"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "ඔබේ පළමු පණිවිඩය යවන්න",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "mock mocking module mockup design chart graph diagram Interactive widget HTML SVG කැල්කියුලේටරය",
       "example": "මට අන්තර්ක්‍රියාකාරී අධ්‍යයන ටයිමර් මොක්අප් එකක් පෙන්වන්න. මට සැසියේ දිග වෙනස් කිරීමට ඉඩ දෙන්න. එය ස්වයං අන්තර්ගත සහ භාවිතයට පහසු ලෙස තබා ගන්න."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "කේතය තුළ අදහසක් දිගටම කරගෙන යන්න",
-      "summary": "නිවැරදි සන්දර්භය සමඟ සංවාදයක් ව්‍යාපෘති කාර්යයක් බවට පත් කරන්න.",
-      "location": "කතාබස් → පිරිනමන විට කේතය / භාර දීමේ කාඩ්පත දිගටම කරගෙන යන්න.",
-      "before": [
-        "Chat හි අදහසක් හෝ ප්‍රයෝජනවත් පිළිතුරක් ලබා ගන්න.",
-        "කේතය වැඩ සඳහා වැඩ ඉඩක් තෝරන්න."
-      ],
-      "steps": [
-        {
-          "title": "ඉදි කළ යුතු දේ විස්තර කරන්න",
-          "body": "කේතය තුළ අදහස දිගටම කරගෙන යාමට අසන්න. ඔබගේ ඉල්ලීමට ගොනු වෙනස් කිරීම් හෝ විධාන අවශ්‍ය වූ විට Chat විසින් භාර දීමක් ද ලබා දිය හැක."
-        },
-        {
-          "title": "භාරදීම සමාලෝචනය කරන්න",
-          "body": "යෝජිත කාර්යය/සන්දර්භය කියවා කාර්යය ලැබිය යුතු වැඩබිම තෝරන්න. භාර දීමේ ප්‍රවාහය මගින් පෙන්වන ඕනෑම තේරීමක් තහවුරු කරන්න."
-        },
-        {
-          "title": "කේත සංවාදය පරීක්ෂා කරන්න",
-          "body": "එය විවෘත වූ පසු, තෝරාගත් වැඩබිම සහ ආකෘතිය තහවුරු කරන්න. මඟහැරීමට භාෂාව, පරීක්‍ෂා කිරීම හෝ ගොනු වැනි අස්ථානගත වූ යම් සීමාවන් එක් කරන්න."
-        },
-        {
-          "title": "ක්රියාත්මක කිරීම සමාලෝචනය කර පරීක්ෂා කරන්න",
-          "body": "ඇත්ත වශයෙන්ම වෙනස් වූ දේ පරීක්ෂා කිරීමට කේත ක්‍රියාකාරකම්, ගොනු වෙනස් කිරීම් සහ ව්‍යාපෘති චෙක්පත් භාවිතා කරන්න. ඔබට අදහස තවදුරටත් සාකච්ඡා කිරීමට අවශ්‍ය වූ විට මුල් කතාබස් වෙත ආපසු යන්න."
-        }
-      ],
-      "outcome": "තෝරාගත් ව්‍යාපෘතියේ වැඩ කිරීමට අවශ්‍ය කාර්ය සන්දර්භය කේතය පැත්තේ ඇත.",
-      "limits": [
-        "භාරදීමකින් කාර්යය ක්‍රියාත්මක කර ඇති බව ඔප්පු නොවේ. කේතය ධාවනය තවමත් සම්පූර්ණ කිරීමට සහ පරීක්ෂා කිරීමට අවශ්‍යයි.",
-        "භාරදීමක් පිරිනැමීමෙන් පසු Chat විසින්ම වැඩබිම් සංස්කරණය හෝ ෂෙල් මෙවලම් ලබා නොගනී."
-      ],
-      "fixes": [
-        {
-          "problem": "වැරදි ෆෝල්ඩරය තෝරා ඇත",
-          "solution": "සංස්කරණයන්ට පෙර නවත්වන්න, නිවැරදි වැඩබිම තෝරා, කාර්යය අයත් තැන නැවත සඳහන් කරන්න."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "කේතය විවෘත කරන්න"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "පුද්ගලික කතාබස් නියෝජිතයෙකු සාදන්න",
-      "summary": "අධ්‍යයන හවුල්කරුවෙකුට හෝ ලිවීමේ සහකාරියකට තමන්ගේම සැකසුම ලබා දෙන්න.",
-      "location": "කතාබස් සැකසීම්, හෝ සැකසීම් → කතාබස් සිටුවම් → කතාබස් නියෝජිතයන්.",
-      "before": [
-        "නියෝජිතයාගේ අරමුණ සහ එය භාවිතා කළ යුතු ආකෘතිය දැන ගන්න."
-      ],
-      "steps": [
-        {
-          "title": "පැතිකඩ සාදන්න",
-          "body": "සාදන්න නියෝජිතයා තෝරන්න. එහි නම, නිරූපකය, විස්තරය, උපදෙස්, ස්වරය සහ විකල්ප සංවාද ආරම්භකයින් සකසන්න."
-        },
-        {
-          "title": "ආකෘතිය සහ දැනුම තෝරන්න",
-          "body": "වත්මන් කතාබස් ආකෘතිය භාවිතා කරන්න හෝ විශේෂිත එකක් තෝරන්න. දැනුම ලෙස පෙළ, සලකුණු කිරීම හෝ කියවිය හැකි PDF එකතු කරන්න. සංස්කාරකය වත්මන් ගොනු සහ අක්ෂර සීමාවන් පෙන්වයි."
-        },
-        {
-          "title": "මෙවලම් සහ මතකය තෝරන්න",
-          "body": "වෙබ්, රූප පරීක්ෂාව, GitHub, ඉතිහාසය, මතක විෂය පථය සහ උපදෙස් මත පදනම් වූ කුසලතා සමාලෝචනය කරන්න. ඔබේ ඉලක්කයට අනුව පුද්ගලික නියෝජිත මතකය, හවුල් පුද්ගලික මතකය, හෝ අක්‍රිය තෝරන්න."
-        },
-        {
-          "title": "සුරකින්න සහ සංවාදයක් ආරම්භ කරන්න",
-          "body": "නියෝජිතයා සුරකින්න, පසුව එහි පැතිකඩෙන් නව සංවාදයක් ආරම්භ කරන්න. ඔබට වෙනත් අනුවාදයක් අවශ්‍ය වූ විට එය පසුව සංස්කරණය කරන්න හෝ අනුපිටපත් කරන්න."
-        }
-      ],
-      "outcome": "තෝරාගත් නියෝජිතයාගේ සුරකින ලද අනන්‍යතාවය, උපදෙස්, ආකෘතිය සහ අවසර ලත් කතාබස් මෙවලම් සමඟ නව සංවාදයක් ආරම්භ වේ.",
-      "limits": [
-        "පැතිකඩ සංස්කරණ නව සංවාදවලට අදාළ වේ. පවතින සංවාද ඔවුන් ආරම්භ කරන විට සුරකින ලද නියෝජිත සැකසුම තබා ගනී.",
-        "දැනුම ඡේද දේශීයව සොයනු ලබන අතර අදාළ පෙළ ඔබ තෝරාගත් ආකෘතියට සැපයිය හැක. ස්කෑන් කරන ලද PDF සඳහා පෙළ හඳුනාගැනීම අවශ්‍ය වේ; කතාබස් නියෝජිතයන් කතාබස් හැකියාවන් තුළ පවතී."
-      ],
-      "fixes": [
-        {
-          "problem": "නියෝජිතයෙකු දැනුම් ගොනුවක් නොසලකා හරියි",
-          "solution": "ගොනුව කියවිය හැකි පෙළ ආනයනය කර ඇත්දැයි පරීක්ෂා කරන්න, නිශ්චිත කොටසක් ගැන ප්‍රශ්නයක් අසන්න, සහ තෝරාගත් ආකෘතියට ප්‍රමාණවත් සන්දර්භයක් ඇති බව තහවුරු කරන්න."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "කතාබස් නියෝජිතයන් කළමනාකරණය කරන්න"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "අධ්‍යයනය ලිවීමේ උපදේශක මොඩියුල දැනුම පුද්ගලික සහකාර"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "ඔබ ආපසු පැමිණෙන විට විවෘත වන දේ තෝරන්න",
-      "summary": "කතාබස් සහ කේත ආරම්භක හැසිරීම ස්වාධීනව සකසන්න.",
-      "location": "සැකසීම් → කතාබස් සැකසීම් සහ සැකසීම් → කේතීකරණය.",
-      "before": [
-        "ඔබ නව සංවාදයකට කැමතිද නැතහොත් ඔබගේ මෑතකාලීන වැඩකටයුතු වෙත ආපසු යාමට කැමතිද යන්න තීරණය කරන්න."
-      ],
-      "steps": [
-        {
-          "title": "ආරම්භක කොටස තෝරන්න",
-          "body": "කතාබස් සැකසීම් තුළ, ආරම්භක තිරය කතාබස්, කේතය හෝ පිරිනමන පරිදි අවසන් වරට තෝරාගත් කොටස වෙත සකසන්න."
-        },
-        {
-          "title": "කතාබස් ආරම්භය තෝරන්න",
-          "body": "පවතින තේරීමට අනුව Chat ඇතුළු කිරීම අලුතින් ආරම්භ වේද නැතහොත් අවසන් කතාබහ නැවත ආරම්භ කරන්නේද යන්න සකසන්න."
-        },
-        {
-          "title": "කේතය ආරම්භය තෝරන්න",
-          "body": "කේතීකරණය විවෘත කර එහි නව/නැවත ආරම්භ කිරීමේ හැසිරීම තෝරන්න. පෙර කේත සංවාදයකට ආපසු යන විට වත්මන් ව්‍යාපෘතිය සමාලෝචනය කරන්න."
-        },
-        {
-          "title": "ඊළඟ දියත් කිරීම උත්සාහ කරන්න",
-          "body": "තෝරාගත් හැසිරීම ඔබේ කාර්ය ප්‍රවාහයට ගැළපේදැයි පරීක්ෂා කිරීමට යෙදුම හැර ගොස් නැවත විවෘත කරන්න. පවතින කතාබස් සංචාලන ලැයිස්තු තුළ පවතී."
-        }
-      ],
-      "outcome": "යෙදුම මනාපය අදාළ වන විට ඔබ තෝරාගත් කොටස සහ සංවාද හැසිරීම විවෘත කරයි.",
-      "limits": [
-        "මෙම තේරීම් පැරණි සංවාද මකා දැමීම හෝ උපස්ථයක් සාදන්නේ නැත.",
-        "නැතිවූ/ඉවත් කළ සංවාදයකට හෝ වැඩබිමකට පැරණි එක ප්‍රතිසාධන කිරීම වෙනුවට නැවුම් තේරීමක් අවශ්‍ය විය හැක."
-      ],
-      "fixes": [
-        {
-          "problem": "යෙදුම බලාපොරොත්තු නොවූ දෙයක් නැවත ආරම්භ කරයි",
-          "solution": "කොටසේ පෙරනිමි සහ එම කොටසේ ආරම්භක තේරීම යන දෙකම සමාලෝචනය කරන්න, පසුව තවමත් පවතින කතාබස්/ව්‍යාපෘතිය තහවුරු කරන්න."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "කතාබස් ආරම්භය තෝරන්න"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "කේතය ආරම්භය තෝරන්න"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant සහායක ඩිජිටල් සහායක යෙදුම බලය මුල් පිටුව කෙළවර ස්වයිප් තිරය තිර රුව overlay වෙනත් යෙදුම් මත"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

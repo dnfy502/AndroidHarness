@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "Temui Obrolan dan Kode",
-      "summary": "Ketahui sisi mana yang akan digunakan sebelum Anda mulai.",
-      "location": "Buka menu navigasi, lalu pilih Obrolan atau Kode.",
-      "before": [
-        "Anda dapat membaca panduan ini tanpa akun atau koneksi internet."
-      ],
-      "steps": [
-        {
-          "title": "Gunakan Obrolan untuk percakapan",
-          "body": "Ajukan pertanyaan, tulis, pelajari, teliti, diskusikan gambar, atau minta visual interaktif kecil. Obrolan dapat menggunakan alat penelitian, memori, riwayat, pembacaan GitHub, dan pengaturan aplikasi yang diizinkan."
-        },
-        {
-          "title": "Gunakan Kode untuk pekerjaan proyek",
-          "body": "Pilih Kode bila Anda ingin asisten mengedit file proyek, menjalankan perintah, membuat sesuatu, atau menggunakan alat pengembangan yang terhubung. Pilih ruang kerja sehingga ia mengetahui file mana yang termasuk dalam tugas tersebut."
-        },
-        {
-          "title": "Temukan layar pendukung",
-          "body": "Gunakan menu navigasi untuk proyek, percakapan, file, terminal, otomatisasi, dan Pengaturan. Pada tata letak lebar, beberapa di antaranya muncul di samping percakapan."
-        },
-        {
-          "title": "Ikuti pelajarannya, lalu cobalah",
-          "body": "Setiap pelajaran memiliki kotak Ke mana harus pergi dan tombol yang membuka layar aplikasi yang relevan. Simpan pelajaran dengan penandanya, atau tandai sebagai telah dipelajari. Panah kembali kembali melalui panduan."
-        }
-      ],
-      "outcome": "Anda dapat memilih Obrolan untuk penjelasan dan Kode untuk perubahan proyek nyata.",
-      "limits": [
-        "Obrolan tidak dapat mengedit ruang kerja Anda secara diam-diam atau menjalankan perintah shell. Permintaan pekerjaan proyek mungkin menawarkan penyerahan ke Kode.",
-        "Model yang Anda pilih memengaruhi kualitas, penggunaan alat, penglihatan, biaya, dan kecepatan. Menginstal AndroidHarness tidak memberikan akses ke setiap model AI."
-      ],
-      "fixes": [
-        {
-          "problem": "Saya tidak dapat menemukan pengaturannya",
-          "solution": "Buka Pengaturan dan cari kontrol atau nama bahasa Inggrisnya. Pengaturan khusus pengkodean juga ada di bawah Coding."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "Buka Obrolan"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Buka Kode"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "Kirim pesan pertama Anda",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "modul mengejek mockup desain grafik diagram grafik widget interaktif HTML SVG kalkulator",
       "example": "Tunjukkan pada saya maket pengatur waktu belajar interaktif. Biarkan saya mengubah durasi sesi. Jaga agar tetap mandiri dan mudah digunakan."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "Lanjutkan ide dalam Kode",
-      "summary": "Ubah percakapan menjadi pekerjaan proyek dengan konteks yang tepat.",
-      "location": "Chat → Lanjutkan di Kode/kartu serah terima bila ditawarkan.",
-      "before": [
-        "Punya ide atau jawaban berguna di Obrolan.",
-        "Pilih ruang kerja untuk pekerjaan Kode."
-      ],
-      "steps": [
-        {
-          "title": "Jelaskan apa yang harus dibangun",
-          "body": "Minta untuk melanjutkan ide dalam Kode. Obrolan mungkin juga menawarkan handoff ketika permintaan Anda memerlukan perubahan file atau perintah."
-        },
-        {
-          "title": "Tinjau serah terimanya",
-          "body": "Baca tugas/konteks yang diusulkan dan pilih ruang kerja yang akan menerima pekerjaan tersebut. Konfirmasikan pilihan apa pun yang ditunjukkan oleh alur handoff."
-        },
-        {
-          "title": "Periksa percakapan Kode",
-          "body": "Setelah terbuka, verifikasi ruang kerja dan model yang dipilih. Tambahkan batasan apa pun yang tidak ada, seperti bahasa, pengujian, atau file yang harus dihindari."
-        },
-        {
-          "title": "Tinjau dan uji implementasinya",
-          "body": "Gunakan aktivitas Kode, perubahan file, dan pemeriksaan proyek untuk memeriksa apa yang sebenarnya berubah. Kembali ke Obrolan awal ketika Anda ingin mendiskusikan ide lebih lanjut."
-        }
-      ],
-      "outcome": "Sisi Kode memiliki konteks tugas yang diperlukan untuk mengerjakan proyek yang dipilih.",
-      "limits": [
-        "Serah terima tidak membuktikan bahwa tugas telah dilaksanakan. Proses Kode masih perlu diselesaikan dan diperiksa.",
-        "Obrolan itu sendiri tidak mendapatkan pengeditan ruang kerja atau alat shell setelah menawarkan handoff."
-      ],
-      "fixes": [
-        {
-          "problem": "Folder yang salah dipilih",
-          "solution": "Berhentilah sebelum mengedit, pilih ruang kerja yang benar, dan nyatakan kembali di mana karya tersebut berada."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Buka Kode"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "Buat agen Obrolan pribadi",
-      "summary": "Berikan pengaturannya sendiri kepada rekan belajar atau rekan penulis.",
-      "location": "Pengaturan Obrolan, atau Pengaturan → Pengaturan Obrolan → Agen Obrolan.",
-      "before": [
-        "Ketahui tujuan agen dan model yang harus digunakan."
-      ],
-      "steps": [
-        {
-          "title": "Buat profil",
-          "body": "Pilih Buat agen. Tetapkan nama, ikon, deskripsi, instruksi, nada, dan pembuka percakapan opsional."
-        },
-        {
-          "title": "Pilih model dan pengetahuan",
-          "body": "Gunakan model Obrolan saat ini atau pilih model tertentu. Tambahkan teks, penurunan harga, atau PDF yang dapat dibaca sebagai pengetahuan. Editor menunjukkan batas file dan karakter saat ini."
-        },
-        {
-          "title": "Pilih alat dan memori",
-          "body": "Tinjau web, inspeksi gambar, GitHub, sejarah, cakupan memori, dan keterampilan berbasis instruksi. Pilih memori agen pribadi, memori pribadi bersama, atau Mati sesuai tujuan Anda."
-        },
-        {
-          "title": "Simpan dan mulai percakapan",
-          "body": "Simpan agen, lalu mulai percakapan baru dari profilnya. Edit atau duplikat nanti saat Anda menginginkan versi lain."
-        }
-      ],
-      "outcome": "Percakapan baru dimulai dengan identitas tersimpan agen yang dipilih, instruksi, model, dan alat Obrolan yang diizinkan.",
-      "limits": [
-        "Pengeditan profil berlaku untuk percakapan baru. Percakapan yang ada mempertahankan pengaturan agen yang disimpan saat dimulai.",
-        "Bagian pengetahuan dicari secara lokal dan teks yang relevan dapat diberikan ke model pilihan Anda. PDF yang dipindai memerlukan pengenalan teks; Agen obrolan tetap berada dalam kemampuan Obrolan."
-      ],
-      "fixes": [
-        {
-          "problem": "Agen mengabaikan file pengetahuan",
-          "solution": "Periksa apakah file mengimpor teks yang dapat dibaca, ajukan pertanyaan tentang bagian tertentu, dan konfirmasikan bahwa model yang dipilih memiliki konteks yang cukup."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Kelola agen Obrolan"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "belajar menulis modul tutor pengetahuan asisten pribadi"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "Pilih apa yang terbuka saat Anda kembali",
-      "summary": "Atur perilaku startup Obrolan dan Kode secara mandiri.",
-      "location": "Pengaturan → Pengaturan obrolan dan Pengaturan → Pengkodean.",
-      "before": [
-        "Putuskan apakah Anda lebih suka percakapan baru atau kembali ke pekerjaan terbaru Anda."
-      ],
-      "steps": [
-        {
-          "title": "Pilih bagian awal",
-          "body": "Di pengaturan Obrolan, atur layar awal ke Obrolan, Kode, atau bagian yang terakhir dipilih seperti yang ditawarkan."
-        },
-        {
-          "title": "Pilih Memulai obrolan",
-          "body": "Atur apakah memasuki Obrolan dimulai dari awal atau melanjutkan Obrolan terakhir sesuai dengan pilihan yang tersedia."
-        },
-        {
-          "title": "Pilih Memulai kode",
-          "body": "Buka Coding dan pilih perilaku baru/resumenya. Tinjau proyek saat ini ketika kembali ke percakapan Kode sebelumnya."
-        },
-        {
-          "title": "Coba peluncuran berikutnya",
-          "body": "Keluar dan buka kembali aplikasi untuk memeriksa apakah perilaku yang dipilih sesuai dengan alur kerja Anda. Obrolan yang ada tetap tersedia di daftar navigasi."
-        }
-      ],
-      "outcome": "Aplikasi ini membuka bagian dan perilaku percakapan yang Anda pilih ketika preferensi berlaku.",
-      "limits": [
-        "Pilihan ini tidak menghapus percakapan lama atau membuat cadangan.",
-        "Percakapan atau ruang kerja yang hilang/dihapus memerlukan pilihan baru daripada memulihkan yang lama."
-      ],
-      "fixes": [
-        {
-          "problem": "Aplikasi ini melanjutkan sesuatu yang tidak terduga",
-          "solution": "Tinjau default bagian dan pilihan permulaan bagian tersebut, lalu konfirmasikan obrolan/proyek terbaru mana yang masih tersedia."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Pilih Startup obrolan"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "Pilih Startup kode"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant asisten digital aplikasi daya beranda sudut geser layar tangkapan overlay di atas aplikasi lain"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

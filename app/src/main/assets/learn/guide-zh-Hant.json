@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "見面聊天和代碼",
-      "summary": "在開始之前知道要使用哪一側。",
-      "location": "開啟導覽選單，然後選擇“聊天”或“代碼”。",
-      "before": [
-        "您無需帳戶或網路連線即可閱讀本指南。"
-      ],
-      "steps": [
-        {
-          "title": "使用聊天功能進行對話",
-          "body": "提出問題、寫作、學習、研究、討論圖像或請求小型互動視覺效果。聊天可以使用其允許的研究、記憶、歷史、GitHub 閱讀和應用程式設定工具。"
-        },
-        {
-          "title": "使用程式碼進行專案工作",
-          "body": "當您希望助手編輯專案檔案、執行命令、建置某些內容或使用連接的開發工具時，請選擇「程式碼」。選擇一個工作區，以便它知道哪些文件屬於該任務。"
-        },
-        {
-          "title": "找到支援的螢幕",
-          "body": "使用項目、對話、文件、終端、自動化和設定的導航選單。在寬佈局上，其中一些顯示在對話旁邊。"
-        },
-        {
-          "title": "遵循教程，然後嘗試一下",
-          "body": "每節課都有一個“去哪裡”框和用於打開相關應用程式螢幕的按鈕。使用書籤儲存課程，或將其標記為已學。後退箭頭經由導軌返回。"
-        }
-      ],
-      "outcome": "您可以選擇“聊天”來獲取解釋，選擇“代碼”來更改真實項目。",
-      "limits": [
-        "Chat 無法靜默編輯您的工作區或執行 shell 指令。專案工作請求可能會移交給程式碼。",
-        "您選擇的模型會影響品質、工具使用、願景、成本和速度。安裝 AndroidHarness 並不授予對每個 AI 模型的存取權。"
-      ],
-      "fixes": [
-        {
-          "problem": "我找不到設定",
-          "solution": "開啟「設定」並蒐索該控制項或其英文名稱。特定於編碼的設定也位於“編碼”下。"
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "開啟聊天"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "打開代碼"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "發送您的第一則訊息",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "模擬模擬模組樣機設計圖表圖形圖表互動式小工具HTML SVG計算器",
       "example": "向我展示一個互動式學習計時器模型。讓我更改會話長度。保持其獨立且易於使用。"
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "在代码中继续一个想法",
-      "summary": "在正確的背景下將對話轉化為專案工作。",
-      "location": "聊天 → 在提供代码/移交卡时继续。",
-      "before": [
-        "在聊天中有想法或有用的答案。",
-        "選擇一個用於程式碼工作的工作區。"
-      ],
-      "steps": [
-        {
-          "title": "描述應該要建構什麼",
-          "body": "要求在程式碼中繼續這個想法。當您的請求需要文件更改或命令時，聊天還可以提供切換。"
-        },
-        {
-          "title": "檢查交接情況",
-          "body": "阅读建议的任务/上下文并选择应接收工作的工作区。確認切換流程中顯示的任何選擇。"
-        },
-        {
-          "title": "檢查代碼對話",
-          "body": "打開後，驗證所選的工作區和模型。添加任何缺少的约束，例如要避免的语言、测试或文件。"
-        },
-        {
-          "title": "審查並測試實施情況",
-          "body": "使用代码活动、文件更改和项目检查来检查实际更改的内容。当您想进一步讨论该想法时，请返回原始聊天。"
-        }
-      ],
-      "outcome": "程式碼端具有處理所選項目所需的任務上下文。",
-      "limits": [
-        "交接並不能證明任務已經執行。程式碼運行仍需要完成並進行檢查。",
-        "在提供切换后，聊天本身不会获得工作区编辑或 shell 工具。"
-      ],
-      "fixes": [
-        {
-          "problem": "選擇了錯誤的資料夾",
-          "solution": "在编辑之前停止，选择正确的工作空间，并重申工作所属的位置。"
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "打開代碼"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "建立個人聊天代理",
-      "summary": "為學習夥伴或寫作夥伴提供自己的設定。",
-      "location": "聊天的設置，或設定 → 聊天設定 → 聊天代理。",
-      "before": [
-        "了解代理人的目的及其應使用的模型。"
-      ],
-      "steps": [
-        {
-          "title": "建立個人資料",
-          "body": "選擇建立代理。設定其名稱、圖示、描述、說明、語氣和可選的對話開頭。"
-        },
-        {
-          "title": "選擇模型和知識",
-          "body": "使用目前的聊天模型或選擇特定的模型。加入文字、Markdown 或可讀的 PDF 作為知識。編輯器顯示目前文件和字元限制。"
-        },
-        {
-          "title": "選擇工具和記憶體",
-          "body": "回顧網路、影像檢查、GitHub、歷史、記憶體範圍和基於指令的技能。根據您的目標選擇私人代理記憶體、共享個人記憶體或關閉。"
-        },
-        {
-          "title": "儲存並開始對話",
-          "body": "儲存代理，然後從其設定檔開始新對話。稍後當您需要另一個版本時編輯或複製它。"
-        }
-      ],
-      "outcome": "新對話將從所選客服人員保存的身份、說明、模型和允許的聊天工具開始。",
-      "limits": [
-        "個人資料編輯適用於新對話。現有對話保留開始時儲存的代理設定。",
-        "在本地搜尋知識段落，並且可以將相關文字提供給您選擇的模型。掃描的PDF需要文字辨識；聊天代理保留在聊天功能內。"
-      ],
-      "fixes": [
-        {
-          "problem": "代理忽略知識文件",
-          "solution": "檢查文件是否導入了可讀文本，詢問有關特定部分的問題，並確認所選模型具有足夠的上下文。"
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "管理聊天代理程式"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "學習寫作導師模組知識個人助理"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "選擇返回時開啟的內容",
-      "summary": "獨立設定聊天和程式碼啟動行為。",
-      "location": "設定→聊天設定和設定→編碼。",
-      "before": [
-        "決定您是喜歡新的對話還是回到最近的工作。"
-      ],
-      "steps": [
-        {
-          "title": "選擇起始部分",
-          "body": "在聊天設定中，將開始畫面設定為聊天、代碼或提供的最後選擇的部分。"
-        },
-        {
-          "title": "選擇聊天啟動",
-          "body": "根據可用選項設定輸入聊天是重新開始還是恢復上次聊天。"
-        },
-        {
-          "title": "選擇代碼啟動",
-          "body": "開啟編碼並選擇其新/恢復行為。返回到先前的程式碼對話時查看目前項目。"
-        },
-        {
-          "title": "嘗試下一次啟動",
-          "body": "離開並重新開啟應用程式以檢查所選行為是否適合您的工作流程。現有聊天在導航清單中仍然可用。"
-        }
-      ],
-      "outcome": "應用程式會在應用程式首選項時開啟您選擇的部分和對話行為。",
-      "limits": [
-        "這些選擇不會刪除舊對話或建立備份。",
-        "遺失/刪除的對話或工作空間可能需要一個新的選擇，而不是恢復舊的選擇。"
-      ],
-      "fixes": [
-        {
-          "problem": "應用程式恢復出乎意料的事情",
-          "solution": "查看部分預設值和該部分的啟動選擇，然後確認哪個最近的聊天/專案仍然可用。"
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "選擇聊天啟動"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "選擇代碼啟動"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant 助理 數位助理 應用程式 電源 主畫面 角落 滑動 畫面 截圖 overlay 跨應用程式"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

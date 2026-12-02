@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "تعرف على الدردشة والرمز",
-      "summary": "تعرف على الجانب الذي يجب استخدامه قبل البدء.",
-      "location": "افتح قائمة التنقل، ثم اختر الدردشة أو الرمز.",
-      "before": [
-        "يمكنك قراءة هذا الدليل بدون حساب أو اتصال بالإنترنت."
-      ],
-      "steps": [
-        {
-          "title": "استخدم الدردشة لإجراء محادثة",
-          "body": "اطرح أسئلة أو اكتب أو ادرس أو ابحث أو ناقش الصور أو اطلب صورة تفاعلية صغيرة. يمكن للدردشة استخدام أدوات البحث والذاكرة والتاريخ وقراءة GitHub وإعدادات التطبيق المسموح بها."
-        },
-        {
-          "title": "استخدم الكود لعمل المشروع",
-          "body": "اختر Code عندما تريد من المساعد تحرير ملفات المشروع، أو تشغيل الأوامر، أو إنشاء شيء ما، أو استخدام أدوات التطوير المتصلة. اختر مساحة عمل حتى تعرف الملفات التي تنتمي إلى المهمة."
-        },
-        {
-          "title": "ابحث عن الشاشات الداعمة",
-          "body": "استخدم قائمة التنقل للمشاريع والمحادثات والملفات والمحطة والأتمتة والإعدادات. في التخطيطات العريضة، يظهر بعضها بجانب المحادثة."
-        },
-        {
-          "title": "اتبع الدرس ثم جربه",
-          "body": "يحتوي كل درس على مربع \"إلى أين تذهب\" وأزرار تفتح شاشة التطبيق ذات الصلة. احفظ الدرس باستخدام الإشارة المرجعية الخاصة به، أو ضع علامة عليه كمتعلم. يعود السهم الخلفي من خلال الدليل."
-        }
-      ],
-      "outcome": "يمكنك اختيار الدردشة للحصول على شرح ورمز للتغيير إلى مشروع حقيقي.",
-      "limits": [
-        "لا يمكن للدردشة تحرير مساحة العمل الخاصة بك أو تشغيل أوامر shell بصمت. قد يعرض طلب عمل المشروع تسليمًا إلى Code.",
-        "يؤثر النموذج الذي تختاره على الجودة واستخدام الأداة والرؤية والتكلفة والسرعة. لا يمنح تثبيت AndroidHarness إمكانية الوصول إلى كل نموذج من نماذج الذكاء الاصطناعي."
-      ],
-      "fixes": [
-        {
-          "problem": "لا أستطيع العثور على الإعداد",
-          "solution": "افتح الإعدادات وابحث عن عنصر التحكم أو اسمه باللغة الإنجليزية. توجد أيضًا الإعدادات الخاصة بالترميز ضمن الترميز."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "فتح الدردشة"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "فتح الكود"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "أرسل رسالتك الأولى",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "وحدة محاكاة وهمية نموذج بالحجم الطبيعي تصميم مخطط الرسم البياني الرسم البياني القطعة التفاعلية HTML SVG آلة حاسبة",
       "example": "أرني نموذجًا تفاعليًا لمؤقت الدراسة. اسمحوا لي أن أغير مدة الجلسة. اجعلها قائمة بذاتها وسهلة الاستخدام."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "متابعة فكرة في الكود",
-      "summary": "تحويل المحادثة إلى عمل المشروع مع السياق الصحيح.",
-      "location": "الدردشة ← الاستمرار في الرمز / بطاقة التسليم عند عرضها.",
-      "before": [
-        "لديك فكرة أو إجابة مفيدة في الدردشة.",
-        "اختر مساحة عمل لعمل الكود."
-      ],
-      "steps": [
-        {
-          "title": "وصف ما ينبغي بناؤه",
-          "body": "اطلب مواصلة الفكرة في الكود. قد تقدم الدردشة أيضًا عملية تسليم عندما يحتاج طلبك إلى تغييرات في الملف أو أوامر."
-        },
-        {
-          "title": "قم بمراجعة عملية التسليم",
-          "body": "اقرأ المهمة/السياق المقترح واختر مساحة العمل التي يجب أن تتلقى العمل. قم بتأكيد أي اختيارات يظهرها تدفق التسليم."
-        },
-        {
-          "title": "تحقق من محادثة الرمز",
-          "body": "بمجرد فتحه، تحقق من مساحة العمل والنموذج المحددين. أضف أي قيود مفقودة، مثل اللغة أو الاختبار أو الملفات التي يجب تجنبها."
-        },
-        {
-          "title": "مراجعة واختبار التنفيذ",
-          "body": "استخدم نشاط التعليمات البرمجية وتغييرات الملفات وعمليات فحص المشروع لفحص ما تم تغييره بالفعل. ارجع إلى الدردشة الأصلية عندما تريد مناقشة الفكرة بشكل أكبر."
-        }
-      ],
-      "outcome": "يحتوي جانب التعليمات البرمجية على سياق المهمة اللازمة للعمل في المشروع المختار.",
-      "limits": [
-        "لا تثبت عملية التسليم أن المهمة قد تم تنفيذها. لا يزال تشغيل التعليمات البرمجية بحاجة إلى إكماله والتحقق منه.",
-        "لا تحصل الدردشة نفسها على أدوات تحرير مساحة العمل أو أدوات الصدفة بعد تقديم عملية التسليم."
-      ],
-      "fixes": [
-        {
-          "problem": "تم تحديد المجلد الخطأ",
-          "solution": "توقف قبل إجراء التعديلات، واختر مساحة العمل الصحيحة، وأعد تحديد المكان الذي ينتمي إليه العمل."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "فتح الكود"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "إنشاء وكيل دردشة شخصي",
-      "summary": "امنح شريك الدراسة أو رفيق الكتابة الإعداد الخاص به.",
-      "location": "إعدادات الدردشة، أو الإعدادات ← إعدادات الدردشة ← وكلاء الدردشة.",
-      "before": [
-        "معرفة غرض الوكيل والنموذج الذي يجب أن يستخدمه."
-      ],
-      "steps": [
-        {
-          "title": "قم بإنشاء الملف الشخصي",
-          "body": "اختر إنشاء وكيل. قم بتعيين الاسم والرمز والوصف والتعليمات والنغمة وبدايات المحادثة الاختيارية."
-        },
-        {
-          "title": "اختر النموذج والمعرفة",
-          "body": "استخدم نموذج الدردشة الحالي أو حدد نموذجًا محددًا. أضف نصًا أو Markdown أو ملفات PDF قابلة للقراءة كمعرفة. يعرض المحرر حدود الملف والأحرف الحالية."
-        },
-        {
-          "title": "اختر الأدوات والذاكرة",
-          "body": "قم بمراجعة الويب وفحص الصور وGitHub والتاريخ ونطاق الذاكرة والمهارات القائمة على التعليمات. اختر ذاكرة الوكيل الخاص، أو الذاكرة الشخصية المشتركة، أو إيقاف التشغيل وفقًا لهدفك."
-        },
-        {
-          "title": "احفظ وابدأ المحادثة",
-          "body": "احفظ الوكيل، ثم ابدأ محادثة جديدة من ملفه الشخصي. قم بتحريره أو تكراره لاحقًا عندما تريد إصدارًا آخر."
-        }
-      ],
-      "outcome": "تبدأ المحادثة الجديدة بالهوية المحفوظة للوكيل المحدد والتعليمات والنموذج وأدوات الدردشة المسموح بها.",
-      "limits": [
-        "تنطبق تعديلات الملف الشخصي على المحادثات الجديدة. تحتفظ المحادثات الحالية بإعداد الوكيل الذي حفظته عند بدئها.",
-        "يتم البحث في المقاطع المعرفية محليًا ويمكن توفير النص ذي الصلة للنموذج الذي اخترته. تحتاج ملفات PDF الممسوحة ضوئيًا إلى التعرف على النص؛ يظل وكلاء الدردشة ضمن إمكانيات الدردشة."
-      ],
-      "fixes": [
-        {
-          "problem": "يتجاهل الوكيل ملف المعرفة",
-          "solution": "تأكد من أن الملف قد استورد نصًا قابلاً للقراءة، واطرح سؤالاً حول قسم معين، وتأكد من أن النموذج المختار يحتوي على سياق كافٍ."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "إدارة وكلاء الدردشة"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "دراسة وحدات المعلم الكتابة المعرفة مساعد شخصي"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "اختر ما يفتح عند العودة",
-      "summary": "قم بتعيين سلوك بدء تشغيل الدردشة والتعليمات البرمجية بشكل مستقل.",
-      "location": "الإعدادات ← إعدادات الدردشة وإعداداتها ← الترميز.",
-      "before": [
-        "قرر ما إذا كنت تفضل إجراء محادثة جديدة أو العودة إلى عملك الأخير."
-      ],
-      "steps": [
-        {
-          "title": "اختر قسم البداية",
-          "body": "في إعدادات الدردشة، قم بتعيين شاشة البداية على الدردشة أو الرمز أو القسم الأخير المحدد كما هو معروض."
-        },
-        {
-          "title": "اختر بدء الدردشة",
-          "body": "قم بتعيين ما إذا كان الدخول إلى الدردشة يبدأ من جديد أو يستأنف آخر محادثة وفقًا للاختيار المتاح."
-        },
-        {
-          "title": "اختر رمز بدء التشغيل",
-          "body": "افتح Coding واختر سلوكه الجديد/السيرة الذاتية. قم بمراجعة المشروع الحالي عند العودة إلى محادثة التعليمات البرمجية السابقة."
-        },
-        {
-          "title": "جرب الإطلاق التالي",
-          "body": "اترك التطبيق وأعد فتحه للتأكد من أن السلوك المحدد يناسب سير عملك. تظل الدردشات الموجودة متاحة في قوائم التنقل."
-        }
-      ],
-      "outcome": "يفتح التطبيق القسم وسلوك المحادثة الذي حددته عند تطبيق التفضيل.",
-      "limits": [
-        "لا تؤدي هذه الاختيارات إلى حذف المحادثات القديمة أو إنشاء نسخة احتياطية.",
-        "يمكن أن تتطلب المحادثة أو مساحة العمل المفقودة/المحذوفة اختيارًا جديدًا بدلاً من استعادة الخيار القديم."
-      ],
-      "fixes": [
-        {
-          "problem": "يستأنف التطبيق شيئًا غير متوقع",
-          "solution": "راجع كلاً من القسم الافتراضي واختيار بدء التشغيل لهذا القسم، ثم تأكد من الدردشة/المشروع الأخير الذي لا يزال متاحًا."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "اختر بدء الدردشة"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "اختر رمز بدء التشغيل"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant مساعد رقمي تطبيق طاقة رئيسية زاوية سحب شاشة لقطة overlay فوق تطبيقات أخرى"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

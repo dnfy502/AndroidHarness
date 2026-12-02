@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "Meet Chat and Code",
-      "summary": "Know which side to use before you start.",
-      "location": "Open the navigation menu, then choose Chat or Code.",
-      "before": [
-        "You can read this guide without an account or an internet connection."
-      ],
-      "steps": [
-        {
-          "title": "Use Chat for a conversation",
-          "body": "Ask questions, write, study, research, discuss images, or request a small interactive visual. Chat can use its allowed research, memory, history, GitHub-reading, and app-settings tools."
-        },
-        {
-          "title": "Use Code for project work",
-          "body": "Choose Code when you want the assistant to edit project files, run commands, build something, or use connected development tools. Choose a workspace so it knows which files belong to the task."
-        },
-        {
-          "title": "Find the supporting screens",
-          "body": "Use the navigation menu for projects, conversations, files, terminal, automation, and Settings. On wide layouts, some of these appear beside the conversation."
-        },
-        {
-          "title": "Follow a lesson, then try it",
-          "body": "Every lesson has a Where to go box and buttons that open the relevant app screen. Save a lesson with its bookmark, or mark it as learned. The back arrow returns through the guide."
-        }
-      ],
-      "outcome": "You can choose Chat for an explanation and Code for a change to a real project.",
-      "limits": [
-        "Chat cannot silently edit your workspace or run shell commands. A request for project work may offer a handoff to Code.",
-        "The model you choose affects quality, tool use, vision, cost, and speed. Installing AndroidHarness does not grant access to every AI model."
-      ],
-      "fixes": [
-        {
-          "problem": "I cannot find a setting",
-          "solution": "Open Settings and search for the control or its English name. Coding-specific settings also live under Coding."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "Open Chat"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Open Code"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "Send your first message",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "mock mocking module mockup design chart graph diagram interactive widget HTML SVG calculator",
       "example": "Show me an interactive study timer mockup. Let me change the session length. Keep it self-contained and easy to use."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "Continue an idea in Code",
-      "summary": "Turn a conversation into project work with the right context.",
-      "location": "Chat → Continue in Code / handoff card when offered.",
-      "before": [
-        "Have an idea or useful answer in Chat.",
-        "Choose a workspace for the Code work."
-      ],
-      "steps": [
-        {
-          "title": "Describe what should be built",
-          "body": "Ask to continue the idea in Code. Chat may also offer a handoff when your request needs file changes or commands."
-        },
-        {
-          "title": "Review the handoff",
-          "body": "Read the proposed task/context and choose the workspace that should receive the work. Confirm any choices shown by the handoff flow."
-        },
-        {
-          "title": "Check the Code conversation",
-          "body": "Once it opens, verify the selected workspace and model. Add any constraints that were missing, such as language, testing, or files to avoid."
-        },
-        {
-          "title": "Review and test the implementation",
-          "body": "Use the Code activity, file changes, and project checks to inspect what actually changed. Return to the original Chat when you want to discuss the idea further."
-        }
-      ],
-      "outcome": "The Code side has the task context needed to work on the chosen project.",
-      "limits": [
-        "A handoff does not prove the task has been implemented. The Code run still needs to complete and be checked.",
-        "Chat itself does not gain workspace editing or shell tools after offering a handoff."
-      ],
-      "fixes": [
-        {
-          "problem": "The wrong folder is selected",
-          "solution": "Stop before edits, choose the correct workspace, and restate where the work belongs."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Open Code"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "Create a personal Chat agent",
-      "summary": "Give a study partner or writing companion its own setup.",
-      "location": "A Chat’s settings, or Settings → Chat settings → Chat agents.",
-      "before": [
-        "Know the agent’s purpose and the model it should use."
-      ],
-      "steps": [
-        {
-          "title": "Create the profile",
-          "body": "Choose Create agent. Set its name, icon, description, instructions, and tone."
-        },
-        {
-          "title": "Choose model and knowledge",
-          "body": "Use the current Chat model or select a specific one. Add text, Markdown, or readable PDFs as knowledge. The editor shows the current file and character limits."
-        },
-        {
-          "title": "Choose tools and memory",
-          "body": "Review web, image inspection, GitHub, history, memory scope, and instruction-based skills. Pick private agent memory, shared personal memory, or Off according to your goal."
-        },
-        {
-          "title": "Save and start a conversation",
-          "body": "Save the agent, then start a new conversation from its profile. Edit or duplicate it later when you want another version."
-        }
-      ],
-      "outcome": "A new conversation starts with the selected agent’s saved identity, instructions, model, and permitted Chat tools.",
-      "limits": [
-        "Profile edits apply to new conversations. Existing conversations keep the agent setup they saved when they started.",
-        "Knowledge passages are searched locally and relevant text can be supplied to your chosen model. Scanned PDFs need text recognition; Chat agents remain within Chat capabilities."
-      ],
-      "fixes": [
-        {
-          "problem": "An agent ignores a knowledge file",
-          "solution": "Check that the file imported readable text, ask a question about a specific section, and confirm that the chosen model has enough context."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Manage Chat agents"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "study writing tutor modules knowledge personal assistant"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "Choose what opens when you return",
-      "summary": "Set Chat and Code startup behavior independently.",
-      "location": "Settings → Chat settings and Settings → Coding.",
-      "before": [
-        "Decide whether you prefer a new conversation or returning to your recent work."
-      ],
-      "steps": [
-        {
-          "title": "Choose the starting section",
-          "body": "In Chat settings, set the start screen to Chat, Code, or the last selected section as offered."
-        },
-        {
-          "title": "Choose Chat startup",
-          "body": "Set whether entering Chat starts fresh or resumes the last Chat according to the available choice."
-        },
-        {
-          "title": "Choose Code startup",
-          "body": "Open Coding and choose its new/resume behavior. Review the current project when returning to a previous Code conversation."
-        },
-        {
-          "title": "Try the next launch",
-          "body": "Leave and reopen the app to check that the selected behavior fits your workflow. Existing chats remain available in the navigation lists."
-        }
-      ],
-      "outcome": "The app opens the section and conversation behavior you selected when the preference applies.",
-      "limits": [
-        "These choices do not delete old conversations or create a backup.",
-        "A missing/removed conversation or workspace can require a fresh choice instead of restoring the old one."
-      ],
-      "fixes": [
-        {
-          "problem": "The app resumes something unexpected",
-          "solution": "Review both the section default and that section’s startup choice, then confirm which recent chat/project is still available."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Choose Chat startup"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "Choose Code startup"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant digital assistant app power button home button corner swipe screen screenshot overlay over other apps floating"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

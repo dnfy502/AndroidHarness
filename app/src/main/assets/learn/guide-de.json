@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "Lernen Sie Chat und Code kennen",
-      "summary": "Bevor Sie beginnen, wissen Sie, welche Seite Sie verwenden müssen.",
-      "location": "Öffnen Sie das Navigationsmenü und wählen Sie dann Chat oder Code.",
-      "before": [
-        "Sie können diesen Leitfaden ohne Konto oder Internetverbindung lesen."
-      ],
-      "steps": [
-        {
-          "title": "Verwenden Sie den Chat für ein Gespräch",
-          "body": "Stellen Sie Fragen, schreiben Sie, studieren Sie, recherchieren Sie, diskutieren Sie Bilder oder fordern Sie ein kleines interaktives Bild an. Chat kann seine erlaubten Recherche-, Speicher-, Verlaufs-, GitHub-Lese- und App-Einstellungstools nutzen."
-        },
-        {
-          "title": "Verwenden Sie Code für die Projektarbeit",
-          "body": "Wählen Sie „Code“, wenn der Assistent Projektdateien bearbeiten, Befehle ausführen, etwas erstellen oder verbundene Entwicklungstools verwenden soll. Wählen Sie einen Arbeitsbereich aus, damit dieser weiß, welche Dateien zur Aufgabe gehören."
-        },
-        {
-          "title": "Finden Sie die unterstützenden Bildschirme",
-          "body": "Verwenden Sie das Navigationsmenü für Projekte, Konversationen, Dateien, Terminal, Automatisierung und Einstellungen. Bei breiten Layouts erscheinen einige davon neben der Konversation."
-        },
-        {
-          "title": "Folgen Sie einer Lektion und probieren Sie es dann aus",
-          "body": "Jede Lektion verfügt über ein Feld „Wohin gehen“ und Schaltflächen, die den entsprechenden App-Bildschirm öffnen. Speichern Sie eine Lektion mit ihrem Lesezeichen oder markieren Sie sie als gelernt. Der Zurück-Pfeil kehrt durch die Führung zurück."
-        }
-      ],
-      "outcome": "Sie können „Chat“ für eine Erklärung und „Code“ für eine Änderung an einem echten Projekt wählen.",
-      "limits": [
-        "Chat kann Ihren Arbeitsbereich nicht stillschweigend bearbeiten oder Shell-Befehle ausführen. Eine Anfrage für Projektarbeit kann eine Übergabe an Code beinhalten.",
-        "Das von Ihnen gewählte Modell wirkt sich auf Qualität, Werkzeugnutzung, Sicht, Kosten und Geschwindigkeit aus. Durch die Installation von AndroidHarness wird nicht auf jedes KI-Modell Zugriff gewährt."
-      ],
-      "fixes": [
-        {
-          "problem": "Ich kann keine Einstellung finden",
-          "solution": "Öffnen Sie „Einstellungen“ und suchen Sie nach dem Steuerelement oder seinem englischen Namen. Codierungsspezifische Einstellungen finden Sie auch unter Codierung."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "Chat öffnen"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Code öffnen"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "Senden Sie Ihre erste Nachricht",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "Mock-Mocking-Modul, Mockup-Design, Diagramm, Diagramm, interaktives Widget, HTML SVG-Rechner",
       "example": "Zeigen Sie mir ein interaktives Lern-Timer-Modell. Lassen Sie mich die Sitzungslänge ändern. Halten Sie es in sich geschlossen und einfach zu bedienen."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "Setzen Sie eine Idee im Code fort",
-      "summary": "Verwandeln Sie ein Gespräch mit dem richtigen Kontext in eine Projektarbeit.",
-      "location": "Chat → Weiter im Code/Übergabekarte, sofern angeboten.",
-      "before": [
-        "Haben Sie eine Idee oder eine nützliche Antwort im Chat.",
-        "Wählen Sie einen Arbeitsbereich für die Codearbeit."
-      ],
-      "steps": [
-        {
-          "title": "Beschreiben Sie, was gebaut werden soll",
-          "body": "Bitten Sie darum, die Idee im Code fortzusetzen. Chat bietet möglicherweise auch eine Übergabe an, wenn für Ihre Anfrage Dateiänderungen oder Befehle erforderlich sind."
-        },
-        {
-          "title": "Überprüfen Sie die Übergabe",
-          "body": "Lesen Sie die vorgeschlagene Aufgabe/den vorgeschlagenen Kontext und wählen Sie den Arbeitsbereich aus, der die Arbeit aufnehmen soll. Bestätigen Sie alle im Übergabeablauf angezeigten Auswahlmöglichkeiten."
-        },
-        {
-          "title": "Überprüfen Sie die Code-Konversation",
-          "body": "Überprüfen Sie nach dem Öffnen den ausgewählten Arbeitsbereich und das ausgewählte Modell. Fügen Sie alle fehlenden Einschränkungen hinzu, z. B. Sprache, Tests oder zu vermeidende Dateien."
-        },
-        {
-          "title": "Überprüfen und testen Sie die Implementierung",
-          "body": "Verwenden Sie die Codeaktivität, Dateiänderungen und Projektprüfungen, um zu überprüfen, was sich tatsächlich geändert hat. Kehren Sie zum ursprünglichen Chat zurück, wenn Sie die Idee weiter besprechen möchten."
-        }
-      ],
-      "outcome": "Die Codeseite verfügt über den Aufgabenkontext, der für die Arbeit am ausgewählten Projekt erforderlich ist.",
-      "limits": [
-        "Eine Übergabe ist kein Beweis dafür, dass die Aufgabe implementiert wurde. Der Codelauf muss noch abgeschlossen und überprüft werden.",
-        "Der Chat selbst erhält keine Arbeitsbereichsbearbeitungs- oder Shell-Tools, nachdem er eine Übergabe angeboten hat."
-      ],
-      "fixes": [
-        {
-          "problem": "Der falsche Ordner ist ausgewählt",
-          "solution": "Halten Sie an, bevor Sie Änderungen vornehmen, wählen Sie den richtigen Arbeitsbereich und geben Sie erneut an, wo die Arbeit hingehört."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Code öffnen"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "Erstellen Sie einen persönlichen Chat-Agenten",
-      "summary": "Geben Sie einem Lernpartner oder Schreibbegleiter ein eigenes Setup.",
-      "location": "Die Einstellungen eines Chats oder Einstellungen → Chat-Einstellungen → Chat-Agenten.",
-      "before": [
-        "Kennen Sie den Zweck des Agenten und das Modell, das er verwenden sollte."
-      ],
-      "steps": [
-        {
-          "title": "Erstellen Sie das Profil",
-          "body": "Wählen Sie Agent erstellen. Legen Sie Namen, Symbol, Beschreibung, Anweisungen und Ton fest."
-        },
-        {
-          "title": "Wählen Sie Modell und Wissen",
-          "body": "Nutzen Sie das aktuelle Chat-Modell oder wählen Sie ein bestimmtes aus. Fügen Sie Text, Markdown oder lesbare PDFs als Wissen hinzu. Der Editor zeigt die aktuellen Datei- und Zeichenbeschränkungen an."
-        },
-        {
-          "title": "Wählen Sie Werkzeuge und Speicher",
-          "body": "Überprüfen Sie Web, Bildinspektion, GitHub, Verlauf, Speicherumfang und anweisungsbasierte Fähigkeiten. Wählen Sie je nach Ziel den privaten Agentenspeicher, den gemeinsamen persönlichen Speicher oder die Option „Aus“."
-        },
-        {
-          "title": "Speichern und ein Gespräch beginnen",
-          "body": "Speichern Sie den Agenten und starten Sie dann eine neue Konversation über sein Profil. Bearbeiten oder duplizieren Sie es später, wenn Sie eine andere Version wünschen."
-        }
-      ],
-      "outcome": "Eine neue Konversation beginnt mit der gespeicherten Identität, den Anweisungen, dem Modell und den zulässigen Chat-Tools des ausgewählten Agenten.",
-      "limits": [
-        "Profiländerungen gelten für neue Konversationen. Bestehende Konversationen behalten die Agentenkonfiguration bei, die sie zu Beginn gespeichert haben.",
-        "Wissenspassagen werden lokal durchsucht und relevanter Text kann für das von Ihnen gewählte Modell bereitgestellt werden. Gescannte PDFs benötigen eine Texterkennung; Chat-Agenten bleiben innerhalb der Chat-Funktionen."
-      ],
-      "fixes": [
-        {
-          "problem": "Ein Agent ignoriert eine Wissensdatei",
-          "solution": "Überprüfen Sie, ob in der Datei lesbarer Text importiert wurde, stellen Sie eine Frage zu einem bestimmten Abschnitt und bestätigen Sie, dass das ausgewählte Modell über ausreichend Kontext verfügt."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Chat-Agenten verwalten"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "Lernen, Schreiben, Tutor, Module, Wissen, persönlicher Assistent"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "Wählen Sie aus, was bei Ihrer Rückkehr geöffnet wird",
-      "summary": "Legen Sie das Startverhalten von Chat und Code unabhängig voneinander fest.",
-      "location": "Einstellungen → Chat-Einstellungen und Einstellungen → Codierung.",
-      "before": [
-        "Entscheiden Sie, ob Sie lieber ein neues Gespräch führen oder zu Ihrer letzten Arbeit zurückkehren möchten."
-      ],
-      "steps": [
-        {
-          "title": "Wählen Sie den Startabschnitt",
-          "body": "Stellen Sie in den Chat-Einstellungen den Startbildschirm auf „Chat“, „Code“ oder den zuletzt ausgewählten Abschnitt ein, je nach Angebot."
-        },
-        {
-          "title": "Wählen Sie Chat-Start",
-          "body": "Legen Sie fest, ob der Chat neu beginnt oder je nach verfügbarer Auswahl den letzten Chat fortsetzt."
-        },
-        {
-          "title": "Wählen Sie Code-Start",
-          "body": "Öffnen Sie Coding und wählen Sie das neue/fortsetzende Verhalten aus. Überprüfen Sie das aktuelle Projekt, wenn Sie zu einer früheren Code-Konversation zurückkehren."
-        },
-        {
-          "title": "Versuchen Sie es mit dem nächsten Start",
-          "body": "Verlassen Sie die App und öffnen Sie sie erneut, um zu überprüfen, ob das ausgewählte Verhalten zu Ihrem Arbeitsablauf passt. Bestehende Chats bleiben in den Navigationslisten verfügbar."
-        }
-      ],
-      "outcome": "Die App öffnet den von Ihnen ausgewählten Abschnitt und das Konversationsverhalten, wenn die Einstellung gilt.",
-      "limits": [
-        "Durch diese Auswahl werden weder alte Konversationen gelöscht noch ein Backup erstellt.",
-        "Eine fehlende/entfernte Konversation oder ein Arbeitsbereich kann eine neue Auswahl erfordern, anstatt die alte wiederherzustellen."
-      ],
-      "fixes": [
-        {
-          "problem": "Die App setzt etwas Unerwartetes fort",
-          "solution": "Überprüfen Sie sowohl die Standardeinstellung des Abschnitts als auch die Startauswahl dieses Abschnitts und bestätigen Sie dann, welcher aktuelle Chat/welches aktuelle Projekt noch verfügbar ist."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Wählen Sie Chat-Start"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "Wählen Sie Code-Startup"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant assistenz digitaler assistent app power home ecke wischen bildschirm screenshot overlay über anderen apps"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

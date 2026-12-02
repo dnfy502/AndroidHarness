@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "พบกับแชทและโค้ด",
-      "summary": "รู้ว่าควรใช้ด้านไหนก่อนที่จะเริ่ม",
-      "location": "เปิดเมนูการนำทาง จากนั้นเลือกแชทหรือรหัส",
-      "before": [
-        "คุณสามารถอ่านคู่มือนี้ได้โดยไม่ต้องมีบัญชีหรือการเชื่อมต่ออินเทอร์เน็ต"
-      ],
-      "steps": [
-        {
-          "title": "ใช้แชทเพื่อสนทนา",
-          "body": "ถามคำถาม เขียน ศึกษา ค้นคว้า อภิปรายเกี่ยวกับรูปภาพ หรือขอภาพเชิงโต้ตอบขนาดเล็ก Chat สามารถใช้การวิจัย หน่วยความจำ ประวัติ การอ่าน GitHub และการตั้งค่าแอปที่ได้รับอนุญาต"
-        },
-        {
-          "title": "ใช้โค้ดสำหรับงานโครงการ",
-          "body": "เลือกรหัสเมื่อคุณต้องการให้ผู้ช่วยแก้ไขไฟล์โปรเจ็กต์ รันคำสั่ง สร้างบางอย่าง หรือใช้เครื่องมือการพัฒนาที่เชื่อมต่อ เลือกพื้นที่ทำงานเพื่อให้รู้ว่าไฟล์ใดเป็นของงาน"
-        },
-        {
-          "title": "ค้นหาหน้าจอที่รองรับ",
-          "body": "ใช้เมนูการนำทางสำหรับโปรเจ็กต์ การสนทนา ไฟล์ เทอร์มินัล ระบบอัตโนมัติ และการตั้งค่า บนเค้าโครงแบบกว้าง บางส่วนจะปรากฏข้างการสนทนา"
-        },
-        {
-          "title": "ทำตามบทเรียนแล้วลองทำดู",
-          "body": "ทุกบทเรียนจะมีกล่อง ไปที่ไหน และปุ่มสำหรับเปิดหน้าจอแอพที่เกี่ยวข้อง บันทึกบทเรียนพร้อมบุ๊กมาร์กหรือทำเครื่องหมายว่าเรียนรู้แล้ว ลูกศรย้อนกลับจะย้อนกลับตามคำแนะนำ"
-        }
-      ],
-      "outcome": "คุณสามารถเลือก Chat เพื่อดูคำอธิบายและ Code เพื่อเปลี่ยนแปลงโปรเจ็กต์จริงได้",
-      "limits": [
-        "แชทไม่สามารถแก้ไขพื้นที่ทำงานของคุณหรือรันคำสั่งเชลล์โดยไม่ต้องแจ้งให้ทราบ คำขอสำหรับงานโครงการอาจเสนอแฮนด์ออฟให้กับโค้ด",
-        "แบบจำลองที่คุณเลือกจะส่งผลต่อคุณภาพ การใช้เครื่องมือ การมองเห็น ต้นทุน และความเร็ว การติดตั้ง AndroidHarness ไม่ได้ให้สิทธิ์การเข้าถึง AI ทุกรุ่น"
-      ],
-      "fixes": [
-        {
-          "problem": "ฉันไม่พบการตั้งค่า",
-          "solution": "เปิดการตั้งค่าและค้นหาตัวควบคุมหรือชื่อภาษาอังกฤษ การตั้งค่าเฉพาะการเข้ารหัสยังอยู่ภายใต้การเข้ารหัสด้วย"
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "เปิดแชท"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "เปิดรหัส"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "ส่งข้อความแรกของคุณ",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "จำลอง mocking โมดูล mockup การออกแบบแผนภูมิ แผนภาพกราฟ วิดเจ็ตแบบโต้ตอบ HTML SVG เครื่องคิดเลข",
       "example": "แสดงแบบจำลองตัวจับเวลาการเรียนเชิงโต้ตอบให้ฉันดู ให้ฉันเปลี่ยนระยะเวลาเซสชั่น Keep it self-contained และใช้งานง่าย"
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "สานต่อแนวคิดใน Code",
-      "summary": "เปลี่ยนการสนทนาให้เป็นงานโครงการด้วยบริบทที่เหมาะสม",
-      "location": "แชท → ดำเนินการต่อในรหัส / การ์ดแฮนด์ออฟเมื่อมีการเสนอ",
-      "before": [
-        "มีไอเดียหรือคำตอบที่เป็นประโยชน์ในการ Chat",
-        "เลือกพื้นที่ทำงานสำหรับงานโค้ด"
-      ],
-      "steps": [
-        {
-          "title": "อธิบายว่าควรสร้างอะไร",
-          "body": "ขอให้ต่อยอดแนวคิดใน Code นอกจากนี้ Chat ยังอาจเสนอการแฮนด์ออฟเมื่อคำขอของคุณต้องการการเปลี่ยนแปลงไฟล์หรือคำสั่ง"
-        },
-        {
-          "title": "ตรวจสอบการแฮนด์ออฟ",
-          "body": "อ่านงาน/บริบทที่เสนอ และเลือกพื้นที่ทำงานที่ควรรับงาน ยืนยันตัวเลือกใดๆ ที่แสดงโดยขั้นตอนแฮนด์ออฟ"
-        },
-        {
-          "title": "ตรวจสอบการสนทนารหัส",
-          "body": "เมื่อเปิดขึ้น ให้ตรวจสอบพื้นที่ทำงานและรุ่นที่เลือก เพิ่มข้อจำกัดใดๆ ที่ขาดหายไป เช่น ภาษา การทดสอบ หรือไฟล์ที่ควรหลีกเลี่ยง"
-        },
-        {
-          "title": "ทบทวนและทดสอบการใช้งาน",
-          "body": "ใช้กิจกรรมโค้ด การเปลี่ยนแปลงไฟล์ และการตรวจสอบโปรเจ็กต์เพื่อตรวจสอบสิ่งที่เปลี่ยนแปลงจริง กลับไปที่แชทเดิมเมื่อคุณต้องการหารือเกี่ยวกับแนวคิดนี้เพิ่มเติม"
-        }
-      ],
-      "outcome": "ด้านรหัสมีบริบทงานที่จำเป็นในการทำงานในโครงการที่เลือก",
-      "limits": [
-        "แฮนด์ออฟไม่ได้พิสูจน์ว่างานได้รับการปฏิบัติแล้ว การเรียกใช้โค้ดยังคงต้องดำเนินการให้เสร็จสิ้นและได้รับการตรวจสอบ",
-        "ตัว Chat จะไม่ได้รับการแก้ไขพื้นที่ทำงานหรือเครื่องมือเชลล์หลังจากเสนอแฮนด์ออฟ"
-      ],
-      "fixes": [
-        {
-          "problem": "เลือกโฟลเดอร์ผิด",
-          "solution": "หยุดก่อนแก้ไข เลือกพื้นที่ทำงานที่ถูกต้อง และระบุตำแหน่งของงานอีกครั้ง"
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "เปิดรหัส"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "สร้างตัวแทนแชทส่วนตัว",
-      "summary": "ตั้งค่าให้คู่อ่านหนังสือหรือผู้ร่วมเขียนเป็นของตัวเอง",
-      "location": "การตั้งค่าแชท หรือ การตั้งค่า → การตั้งค่าแชท → ตัวแทนแชท",
-      "before": [
-        "รู้วัตถุประสงค์ของตัวแทนและรูปแบบที่ตัวแทนควรใช้"
-      ],
-      "steps": [
-        {
-          "title": "สร้างโปรไฟล์",
-          "body": "เลือกสร้างตัวแทน ตั้งชื่อ ไอคอน คำอธิบาย คำแนะนำ น้ำเสียง และตัวเลือกเริ่มต้นการสนทนา"
-        },
-        {
-          "title": "เลือกแบบและความรู้",
-          "body": "ใช้รูปแบบการแชทปัจจุบันหรือเลือกรูปแบบเฉพาะ เพิ่มข้อความ Markdown หรือ PDF ที่อ่านได้เป็นความรู้ โปรแกรมแก้ไขจะแสดงไฟล์ปัจจุบันและขีดจำกัดอักขระ"
-        },
-        {
-          "title": "เลือกเครื่องมือและหน่วยความจำ",
-          "body": "ตรวจสอบเว็บ การตรวจสอบรูปภาพ GitHub ประวัติ ขอบเขตหน่วยความจำ และทักษะตามคำแนะนำ เลือกหน่วยความจำตัวแทนส่วนตัว หน่วยความจำส่วนตัวที่ใช้ร่วมกัน หรือปิดตามเป้าหมายของคุณ"
-        },
-        {
-          "title": "บันทึกและเริ่มการสนทนา",
-          "body": "บันทึกตัวแทน จากนั้นเริ่มการสนทนาใหม่จากโปรไฟล์ แก้ไขหรือทำซ้ำในภายหลังเมื่อคุณต้องการเวอร์ชันอื่น"
-        }
-      ],
-      "outcome": "การสนทนาใหม่เริ่มต้นด้วยข้อมูลประจำตัวที่บันทึกไว้ คำแนะนำ โมเดล และเครื่องมือแชทที่อนุญาตของตัวแทนที่เลือก",
-      "limits": [
-        "การแก้ไขโปรไฟล์จะมีผลกับการสนทนาใหม่ การสนทนาที่มีอยู่จะเก็บการตั้งค่าตัวแทนที่บันทึกไว้เมื่อเริ่มต้น",
-        "ข้อความความรู้จะถูกค้นหาในเครื่องและสามารถระบุข้อความที่เกี่ยวข้องให้กับโมเดลที่คุณเลือกได้ PDF ที่สแกนต้องมีการจดจำข้อความ ตัวแทนการแชทยังคงอยู่ในความสามารถในการแชท"
-      ],
-      "fixes": [
-        {
-          "problem": "ตัวแทนละเว้นไฟล์ความรู้",
-          "solution": "ตรวจสอบว่าไฟล์นำเข้าข้อความที่อ่านได้ ถามคำถามเกี่ยวกับส่วนเฉพาะ และยืนยันว่าโมเดลที่เลือกมีบริบทเพียงพอ"
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "จัดการตัวแทนแชท"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "เรียนเขียน ติวเตอร์ ความรู้ ผู้ช่วยส่วนตัว"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "เลือกสิ่งที่จะเปิดเมื่อคุณกลับมา",
-      "summary": "ตั้งค่าพฤติกรรมการเริ่มต้น Chat และ Code ได้อย่างอิสระ",
-      "location": "การตั้งค่า → การตั้งค่าการแชท และ การตั้งค่า → การเข้ารหัส",
-      "before": [
-        "ตัดสินใจว่าคุณต้องการบทสนทนาใหม่หรือกลับไปทำงานล่าสุดของคุณ"
-      ],
-      "steps": [
-        {
-          "title": "เลือกส่วนเริ่มต้น",
-          "body": "ในการตั้งค่าแชท ให้ตั้งค่าหน้าจอเริ่มต้นเป็นแชท รหัส หรือส่วนที่เลือกล่าสุดตามที่นำเสนอ"
-        },
-        {
-          "title": "เลือกการเริ่มต้นการแชท",
-          "body": "ตั้งค่าว่าจะเข้าสู่การแชทโดยเริ่มต้นใหม่หรือเริ่มการแชทครั้งล่าสุดต่อตามตัวเลือกที่มี"
-        },
-        {
-          "title": "เลือกการเริ่มต้นรหัส",
-          "body": "เปิดการเขียนโค้ดและเลือกลักษณะการทำงานใหม่/ดำเนินการต่อ ตรวจสอบโปรเจ็กต์ปัจจุบันเมื่อกลับไปยังการสนทนา Code ก่อนหน้า"
-        },
-        {
-          "title": "ลองเปิดตัวครั้งต่อไป",
-          "body": "ออกและเปิดแอปอีกครั้งเพื่อตรวจสอบว่าลักษณะการทำงานที่เลือกเหมาะสมกับเวิร์กโฟลว์ของคุณ การแชทที่มีอยู่จะยังคงอยู่ในรายการนำทาง"
-        }
-      ],
-      "outcome": "แอปจะเปิดส่วนและลักษณะการสนทนาที่คุณเลือกเมื่อใช้การตั้งค่า",
-      "limits": [
-        "ตัวเลือกเหล่านี้จะไม่ลบการสนทนาเก่าหรือสร้างข้อมูลสำรอง",
-        "การสนทนาหรือพื้นที่ทำงานที่หายไป/ถูกลบอาจจำเป็นต้องมีตัวเลือกใหม่ แทนที่จะกู้คืนการสนทนาเก่า"
-      ],
-      "fixes": [
-        {
-          "problem": "แอปดำเนินการบางอย่างต่อโดยไม่คาดคิด",
-          "solution": "ตรวจสอบทั้งค่าเริ่มต้นของส่วนและตัวเลือกการเริ่มต้นของส่วนนั้น จากนั้นยืนยันว่าแชท/โปรเจ็กต์ล่าสุดใดที่ยังคงพร้อมใช้งาน"
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "เลือกการเริ่มต้นการแชท"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "เลือกรหัสเริ่มต้น"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant ผู้ช่วย ผู้ช่วยดิจิทัล แอป เปิดปิด โฮม มุม ปัด หน้าจอ ภาพหน้าจอ overlay เหนือแอปอื่น"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }

@@ -63,68 +63,6 @@
   ],
   "lessons": [
     {
-      "id": "your-way-around",
-      "category": "start",
-      "title": "Kilalanin ang Chat at Code",
-      "summary": "Alamin kung aling panig ang gagamitin bago ka magsimula.",
-      "location": "Buksan ang menu ng nabigasyon, pagkatapos ay piliin ang Chat o Code.",
-      "before": [
-        "Mababasa mo ang gabay na ito nang walang account o koneksyon sa internet."
-      ],
-      "steps": [
-        {
-          "title": "Gamitin ang Chat para sa isang pag-uusap",
-          "body": "Magtanong, magsulat, mag-aral, magsaliksik, talakayin ang mga larawan, o humiling ng isang maliit na interactive na visual. Maaaring gamitin ng chat ang pinapayagan nitong pananaliksik, memorya, kasaysayan, GitHub-reading, at mga tool sa setting ng app."
-        },
-        {
-          "title": "Gamitin ang Code para sa paggawa ng proyekto",
-          "body": "Piliin ang Code kapag gusto mong i-edit ng assistant ang mga file ng proyekto, magpatakbo ng mga command, bumuo ng isang bagay, o gumamit ng mga konektadong tool sa pag-develop. Pumili ng workspace para malaman nito kung aling mga file ang nabibilang sa gawain."
-        },
-        {
-          "title": "Hanapin ang mga sumusuportang screen",
-          "body": "Gamitin ang menu ng nabigasyon para sa mga proyekto, pag-uusap, file, terminal, automation, at Mga Setting. Sa malawak na mga layout, ang ilan sa mga ito ay lilitaw sa tabi ng pag-uusap."
-        },
-        {
-          "title": "Sundin ang isang aralin, pagkatapos ay subukan ito",
-          "body": "Ang bawat aralin ay may kahon na Kung saan pupunta at mga button na nagbubukas sa may-katuturang screen ng app. I-save ang isang aralin gamit ang bookmark nito, o markahan ito bilang natutunan. Ang pabalik na arrow ay bumalik sa pamamagitan ng gabay."
-        }
-      ],
-      "outcome": "Maaari mong piliin ang Chat para sa isang paliwanag at Code para sa isang pagbabago sa isang tunay na proyekto.",
-      "limits": [
-        "Hindi maaaring tahimik na i-edit ng chat ang iyong workspace o magpatakbo ng mga shell command. Ang isang kahilingan para sa trabaho sa proyekto ay maaaring mag-alok ng handoff sa Code.",
-        "Ang modelong pipiliin mo ay nakakaapekto sa kalidad, paggamit ng tool, paningin, gastos, at bilis. Ang pag-install ng AndroidHarness ay hindi nagbibigay ng access sa bawat modelo ng AI."
-      ],
-      "fixes": [
-        {
-          "problem": "Wala akong mahanap na setting",
-          "solution": "Buksan ang Mga Setting at hanapin ang control o ang English na pangalan nito. Ang mga setting na partikular sa coding ay nakatira din sa ilalim ng Coding."
-        }
-      ],
-      "related": [
-        "first-chat",
-        "first-code",
-        "honest-limits"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CHAT",
-          "label": "Buksan ang Chat"
-        },
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Buksan ang Code"
-        }
-      ],
-      "sources": [
-        "ui/AppNav.kt",
-        "core/ChatExperience.kt",
-        "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
       "id": "first-chat",
       "category": "start",
       "title": "Ipadala ang iyong unang mensahe",
@@ -1256,7 +1194,6 @@
         }
       ],
       "related": [
-        "chat-handoff",
         "browser-preview",
         "artifacts"
       ],
@@ -1275,64 +1212,6 @@
       ],
       "keywords": "mock mocking module mockup design chart graph diagram interactive widget HTML SVG calculator",
       "example": "Ipakita sa akin ang isang interactive na mockup ng timer ng pag-aaral. Hayaan akong baguhin ang haba ng session. Panatilihin itong self-contained at madaling gamitin."
-    },
-    {
-      "id": "chat-handoff",
-      "category": "chat",
-      "title": "Ipagpatuloy ang isang ideya sa Code",
-      "summary": "Gawing proyekto ang isang pag-uusap na may tamang konteksto.",
-      "location": "Makipag-chat → Magpatuloy sa Code / handoff card kapag inaalok.",
-      "before": [
-        "Magkaroon ng ideya o kapaki-pakinabang na sagot sa Chat.",
-        "Pumili ng workspace para sa Code work."
-      ],
-      "steps": [
-        {
-          "title": "Ilarawan kung ano ang dapat itayo",
-          "body": "Hilingin na ipagpatuloy ang ideya sa Code. Ang chat ay maaari ding mag-alok ng handoff kapag ang iyong kahilingan ay nangangailangan ng mga pagbabago sa file o mga utos."
-        },
-        {
-          "title": "Suriin ang handoff",
-          "body": "Basahin ang iminungkahing gawain/konteksto at piliin ang workspace na dapat tumanggap ng gawain. Kumpirmahin ang anumang mga pagpipiliang ipinapakita ng daloy ng handoff."
-        },
-        {
-          "title": "Suriin ang pag-uusap sa Code",
-          "body": "Kapag nagbukas na ito, i-verify ang napiling workspace at modelo. Magdagdag ng anumang mga hadlang na nawawala, gaya ng wika, pagsubok, o mga file na dapat iwasan."
-        },
-        {
-          "title": "Suriin at subukan ang pagpapatupad",
-          "body": "Gamitin ang aktibidad ng Code, mga pagbabago sa file, at mga pagsusuri sa proyekto upang suriin kung ano ang aktwal na nagbago. Bumalik sa orihinal na Chat kapag gusto mong pag-usapan pa ang ideya."
-        }
-      ],
-      "outcome": "Ang panig ng Code ay may konteksto ng gawain na kailangan para magtrabaho sa napiling proyekto.",
-      "limits": [
-        "Ang isang handoff ay hindi nagpapatunay na ang gawain ay ipinatupad. Kailangan pa ring kumpletuhin at suriin ang Code run.",
-        "Ang chat mismo ay hindi nakakakuha ng workspace editing o shell tools pagkatapos mag-alok ng handoff."
-      ],
-      "fixes": [
-        {
-          "problem": "Maling folder ang napili",
-          "solution": "Huminto bago mag-edit, piliin ang tamang workspace, at muling sabihin kung saan nabibilang ang gawa."
-        }
-      ],
-      "related": [
-        "first-code",
-        "workspaces",
-        "chat-visuals"
-      ],
-      "actions": [
-        {
-          "kind": "screen",
-          "target": "CODE",
-          "label": "Buksan ang Code"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatCodeHandoff.kt",
-        "core/ChatExperience.kt",
-        "ui/chat/ChatViewModel.kt"
-      ],
-      "keywords": ""
     },
     {
       "id": "messages-and-retries",
@@ -1485,8 +1364,7 @@
         }
       ],
       "related": [
-        "chat-research",
-        "chat-agents"
+        "chat-research"
       ],
       "actions": [
         {
@@ -1500,63 +1378,6 @@
         "core/GenerationMetadata.kt"
       ],
       "keywords": ""
-    },
-    {
-      "id": "chat-agents",
-      "category": "chat",
-      "title": "Gumawa ng personal na ahente ng Chat",
-      "summary": "Bigyan ang isang study partner o writing companion ng sarili nitong setup.",
-      "location": "Mga setting ng Chat, o Mga Setting → Mga setting ng chat → Mga ahente ng chat.",
-      "before": [
-        "Alamin ang layunin ng ahente at ang modelong dapat nitong gamitin."
-      ],
-      "steps": [
-        {
-          "title": "Lumikha ng profile",
-          "body": "Piliin ang Lumikha ng ahente. Itakda ang pangalan nito, icon, paglalarawan, mga tagubilin, tono, at mga opsyonal na pagsisimula ng pag-uusap."
-        },
-        {
-          "title": "Pumili ng modelo at kaalaman",
-          "body": "Gamitin ang kasalukuyang modelo ng Chat o pumili ng partikular. Magdagdag ng text, Markdown, o mga nababasang PDF bilang kaalaman. Ipinapakita ng editor ang kasalukuyang mga limitasyon ng file at character."
-        },
-        {
-          "title": "Pumili ng mga tool at memorya",
-          "body": "Suriin ang web, inspeksyon ng imahe, GitHub, kasaysayan, saklaw ng memorya, at mga kasanayang nakabatay sa pagtuturo. Pumili ng memorya ng pribadong ahente, nakabahaging personal na memorya, o Naka-off ayon sa iyong layunin."
-        },
-        {
-          "title": "I-save at simulan ang isang pag-uusap",
-          "body": "I-save ang ahente, pagkatapos ay magsimula ng bagong pag-uusap mula sa profile nito. I-edit o i-duplicate ito sa ibang pagkakataon kapag gusto mo ng isa pang bersyon."
-        }
-      ],
-      "outcome": "Magsisimula ang isang bagong pag-uusap sa naka-save na pagkakakilanlan, mga tagubilin, modelo, at mga pinahihintulutang tool sa Chat ng napiling ahente.",
-      "limits": [
-        "Nalalapat ang mga pag-edit sa profile sa mga bagong pag-uusap. Pinapanatili ng mga kasalukuyang pag-uusap ang setup ng ahente na na-save nila noong nagsimula sila.",
-        "Ang mga sipi ng kaalaman ay hinanap nang lokal at maaaring maibigay ang nauugnay na teksto sa iyong napiling modelo. Ang mga na-scan na PDF ay nangangailangan ng pagkilala sa teksto; Ang mga ahente ng chat ay nananatili sa loob ng mga kakayahan sa Chat."
-      ],
-      "fixes": [
-        {
-          "problem": "Binabalewala ng isang ahente ang isang file ng kaalaman",
-          "solution": "Tingnan kung ang file ay nag-import ng nababasang teksto, magtanong tungkol sa isang partikular na seksyon, at kumpirmahin na ang napiling modelo ay may sapat na konteksto."
-        }
-      ],
-      "related": [
-        "memory",
-        "chat-personalization",
-        "skills"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Pamahalaan ang mga ahente ng Chat"
-        }
-      ],
-      "sources": [
-        "ui/chat/components/ChatAgentsSheet.kt",
-        "data/ChatAgents.kt",
-        "tools/ChatAgentTools.kt"
-      ],
-      "keywords": "pag-aaral sa pagsulat ng mga module ng tutor kaalaman personal assistant"
     },
     {
       "id": "chat-personalization",
@@ -1597,9 +1418,7 @@
         }
       ],
       "related": [
-        "chat-agents",
-        "memory",
-        "startup"
+        "memory"
       ],
       "actions": [
         {
@@ -4851,8 +4670,7 @@
       ],
       "related": [
         "rumble",
-        "language",
-        "startup"
+        "language"
       ],
       "actions": [
         {
@@ -5025,8 +4843,7 @@
         }
       ],
       "related": [
-        "chat-personalization",
-        "startup"
+        "chat-personalization"
       ],
       "actions": [
         {
@@ -5038,69 +4855,6 @@
       "sources": [
         "ui/settings/LanguageSection.kt",
         "ui/settings/SettingsNavigation.kt"
-      ],
-      "keywords": ""
-    },
-    {
-      "id": "startup",
-      "category": "personal",
-      "title": "Piliin kung ano ang magbubukas kapag bumalik ka",
-      "summary": "Mag-isa na magtakda ng gawi sa pagsisimula ng Chat at Code.",
-      "location": "Mga Setting → Mga setting ng chat at Mga Setting → Coding.",
-      "before": [
-        "Magpasya kung mas gusto mo ang isang bagong pag-uusap o bumalik sa iyong kamakailang trabaho."
-      ],
-      "steps": [
-        {
-          "title": "Piliin ang panimulang seksyon",
-          "body": "Sa mga setting ng Chat, itakda ang panimulang screen sa Chat, Code, o ang huling napiling seksyon bilang inaalok."
-        },
-        {
-          "title": "Piliin ang Chat startup",
-          "body": "Itakda kung bago ang pagpasok sa Chat o ipagpapatuloy ang huling Chat ayon sa available na pagpipilian."
-        },
-        {
-          "title": "Piliin ang Code startup",
-          "body": "Buksan ang Coding at piliin ang bago/pagpatuloy na gawi nito. Suriin ang kasalukuyang proyekto kapag bumabalik sa nakaraang pag-uusap sa Code."
-        },
-        {
-          "title": "Subukan ang susunod na paglulunsad",
-          "body": "Umalis at muling buksan ang app para tingnan kung ang napiling gawi ay akma sa iyong workflow. Nananatiling available ang mga kasalukuyang chat sa mga listahan ng nabigasyon."
-        }
-      ],
-      "outcome": "Binubuksan ng app ang seksyon at gawi sa pag-uusap na iyong pinili kapag nalalapat ang kagustuhan.",
-      "limits": [
-        "Ang mga pagpipiliang ito ay hindi nagtatanggal ng mga lumang pag-uusap o gumagawa ng backup.",
-        "Ang nawawala/naalis na pag-uusap o workspace ay maaaring mangailangan ng bagong pagpipilian sa halip na i-restore ang luma."
-      ],
-      "fixes": [
-        {
-          "problem": "Ipinagpapatuloy ng app ang isang bagay na hindi inaasahan",
-          "solution": "Suriin ang default na seksyon at pagpipilian sa pagsisimula ng seksyong iyon, pagkatapos ay kumpirmahin kung aling kamakailang chat/proyekto ang available pa rin."
-        }
-      ],
-      "related": [
-        "chat-collections",
-        "first-chat",
-        "projects"
-      ],
-      "actions": [
-        {
-          "kind": "settings",
-          "target": "CHAT_OPTIONS",
-          "label": "Piliin ang Chat startup"
-        },
-        {
-          "kind": "settings",
-          "target": "CODING",
-          "label": "Piliin ang Code startup"
-        }
-      ],
-      "sources": [
-        "ui/settings/ChatOptionsSection.kt",
-        "ui/settings/SettingsScreen.kt",
-        "data/ConversationStartup.kt",
-        "ui/AppNav.kt"
       ],
       "keywords": ""
     },
@@ -5743,7 +5497,6 @@
         }
       ],
       "related": [
-        "your-way-around",
         "permissions",
         "troubleshooting",
         "api-billing"
@@ -6002,7 +5755,6 @@
       ],
       "related": [
         "chat-attachments",
-        "chat-handoff",
         "chat-research"
       ],
       "actions": [
@@ -6088,6 +5840,69 @@
         "ui/settings/AssistantSetupSection.kt"
       ],
       "keywords": "assistant digital assistant app power home sulok swipe screen screenshot overlay ibabaw ng ibang apps"
+    },
+    {
+      "id": "startup",
+      "category": "personal",
+      "title": "Return to your last conversation",
+      "summary": "Harness reopens the conversation you used last.",
+      "location": "App launch and the Chats list.",
+      "before": [
+        "Use at least one conversation so there is something to return to."
+      ],
+      "steps": [
+        {
+          "title": "Open the app",
+          "body": "Harness resumes the last conversation unless it was archived. There is no separate Chat or Code start choice."
+        },
+        {
+          "title": "Start something new",
+          "body": "Use New chat in the Chats list whenever you want a fresh conversation. The current workspace and model choices still apply."
+        },
+        {
+          "title": "Find older work",
+          "body": "Every saved conversation is in the same list. Pin, archive, search, or open saved answers from the sidebar."
+        },
+        {
+          "title": "Check on the next launch",
+          "body": "Leave and reopen the app to confirm the conversation you expect comes back. Archived conversations are skipped."
+        }
+      ],
+      "outcome": "The app opens the conversation you used last, with one shared history and tool set.",
+      "limits": [
+        "These choices do not delete conversations or create a backup.",
+        "A deleted conversation falls back to a new conversation."
+      ],
+      "fixes": [
+        {
+          "problem": "The app opens a different conversation",
+          "solution": "Check whether the last conversation was archived or deleted, then open the one you want from the Chats list."
+        }
+      ],
+      "related": [
+        "chat-collections",
+        "first-chat",
+        "projects"
+      ],
+      "actions": [
+        {
+          "kind": "settings",
+          "target": "CHAT_OPTIONS",
+          "label": "Conversation settings"
+        },
+        {
+          "kind": "settings",
+          "target": "CODING",
+          "label": "Coding settings"
+        }
+      ],
+      "sources": [
+        "ui/settings/ChatOptionsSection.kt",
+        "ui/settings/SettingsScreen.kt",
+        "data/ConversationStartup.kt",
+        "ui/AppNav.kt"
+      ],
+      "keywords": "resume last conversation startup launch return"
     }
   ]
 }
