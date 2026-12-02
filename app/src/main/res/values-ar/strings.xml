@@ -1396,4 +1396,9 @@
     <string name="goal_set">"تم تعيين الهدف. يستمر الوكيل حتى تقول مراجعة إنه انتهى، حتى %1$d جولة. اضغط شريط الهدف فوق مربع الرسالة لمتابعته."</string>
     <string name="goal_cleared">"تم مسح الهدف."</string>
     <string name="goal_none">"لا هدف في هذه الدردشة. اكتب /goal وما يعنيه الانتهاء، مثل /goal نجاح كل الاختبارات."</string>
+
+    <!-- Per-project default approval mode (2026-12-02). -->
+    <string name="wp_editor_permission">Approval mode for new chats</string>
+    <string name="wp_editor_permission_hint">App default: %1$s. Chats in this project start with this mode; a chat can still change its own.</string>
+    <string name="wp_editor_permission_app_default">App default</string>
 </resources>

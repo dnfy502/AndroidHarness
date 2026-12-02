@@ -1622,6 +1622,12 @@ private fun ChatScreenContent(
                 onSetCustomThinking = { name -> currentProvider?.let { viewModel.setCustomThinking(it.copy(model = currentModel.orEmpty()), name) } },
                 thinkingLevels = thinkingLevels,
                 permissionMode = state.permissionMode,
+                globalPermissionMode = globalSettings.permissionMode,
+                onOpenPermissionSettings = {
+                    viewModel.container.pendingSettingsScroll.value = com.androidharness.app.ui.settings.settingsTarget(
+                        com.androidharness.app.ui.settings.SettingsPage.AGENT, R.string.settings_permissions_title)
+                    onOpenSettings()
+                },
                 canUndo = state.turnsWithCheckpoints.isNotEmpty(),
                 onOpenDrawer = onOpenDrawer,
                 onPickModel = {
@@ -2663,6 +2669,10 @@ private fun ChatScreenContent(
                                     approval = approval,
                                     onApprove = viewModel::approve,
                                     onDeny = viewModel::deny,
+                                    onLoosen = { mode ->
+                                        viewModel.setGlobalPermissionMode(mode)
+                                        viewModel.approve(com.androidharness.app.agent.ApprovalChoice.ONCE)
+                                    },
                                 )
                             }
                         }
@@ -2911,14 +2921,7 @@ private fun ChatScreenContent(
                         onOpenLimits = { showContext = true },
                         onCompact = { viewModel.send("/compact") },
                     ),
-                    permissionControl = if (state.conversation.isChat) null else {
-                        {
-                            com.androidharness.app.ui.chat.components.PermissionModeButton(
-                                mode = state.permissionMode,
-                                onSetMode = viewModel::setPermissionMode,
-                            )
-                        }
-                    },
+                    permissionControl = null,
                     modifier = Modifier.onSizeChanged { glassComposerHeight = it.height },
                     chatOnly = state.conversation.isChat,
                     sendAllowed = viewModel.attachmentBlockReason() == null,

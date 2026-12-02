@@ -7,7 +7,9 @@ import android.graphics.Bitmap
 import com.androidharness.app.AppContainer
 import com.androidharness.app.R
 import com.androidharness.app.agent.AgentMode
+import com.androidharness.app.agent.ApprovalChoice
 import com.androidharness.app.agent.ApprovalRequest
+import com.androidharness.app.agent.PermissionMode
 import com.androidharness.app.agent.QuestionRequest
 import com.androidharness.app.agent.RunManager
 import com.androidharness.app.agent.ThinkingLevel
@@ -86,6 +88,7 @@ internal data class AssistantUiState(
     val modelLabel: String? = null,
     /** The assistant's thinking setting as this model understands it. */
     val thinking: ThinkingSpecs.ResolvedThinking? = null,
+    val permissionMode: PermissionMode = PermissionMode.CONFIRM_RISKY,
 ) {
     val hasConversation: Boolean get() = messages.isNotEmpty() || sending != null || busy || error != null
 }
@@ -117,6 +120,8 @@ internal class AssistantController(private val context: Context, private val c: 
     private var lastAsked: String? = null
     /** Counts assistant calls, so a screen still loading is never taken from a later call. */
     private var generation = 0
+    /** Chosen before the first question; the new chat saves it as its own mode. */
+    private var pendingPermissionMode: PermissionMode? = null
 
     private class Held(val messageId: String, val text: String?, val thinking: String?)
 
@@ -133,6 +138,15 @@ internal class AssistantController(private val context: Context, private val c: 
             combine(session.flatMapLatest { c.chatModels.observe(it) }, c.providers.catalogs, ModelsDev.revision) { models, catalogs, _ ->
                 describeModel(models, catalogs)
             }.collect { (label, thinking) -> mutable.update { it.copy(modelLabel = label, thinking = thinking) } }
+        }
+        scope.launch {
+            combine(session, c.settings.settings, c.sessions.sessions) { sid, settings, all ->
+                val saved = all.firstOrNull { it.id == sid }
+                val conversation = ConversationConfig.decode(saved?.conversationJson)
+                conversation.permissionMode
+                    ?: saved?.workProjectId?.let { settings.projectPermissionModes[it] }
+                    ?: settings.permissionMode
+            }.collect { mode -> mutable.update { it.copy(permissionMode = mode) } }
         }
     }
 
@@ -283,7 +297,24 @@ internal class AssistantController(private val context: Context, private val c: 
         scope.launch { runCatching { c.runManager.stopAndJoin(sid) } }
     }
 
+    fun approve(choice: ApprovalChoice) { session.value?.let { c.runManager.approve(it, choice) } }
+
     fun approve(remember: Boolean) { session.value?.let { c.runManager.approve(it, remember) } }
+
+    /** The panel's chat owns this mode; the app default changes only from the sheet's Settings link. */
+    fun setPermissionMode(mode: PermissionMode) {
+        pendingPermissionMode = mode
+        mutable.update { it.copy(permissionMode = mode) }
+        val sid = session.value ?: return
+        scope.launch {
+            val current = ConversationConfig.decode(c.sessions.session(sid)?.conversationJson)
+            runCatching { c.sessions.saveConversation(sid, current.copy(permissionMode = mode)) }
+        }
+    }
+
+    fun setGlobalPermissionMode(mode: PermissionMode) {
+        scope.launch { c.settings.setPermissionMode(mode) }
+    }
 
     fun deny() { session.value?.let(c.runManager::deny) }
 
@@ -359,7 +390,8 @@ internal class AssistantController(private val context: Context, private val c: 
 
         val first = session.value == null
         val sid = session.value ?: withContext(Dispatchers.IO) {
-            c.sessions.createSession(text.take(48), c.workspace.currentProjectOnce().id, ConversationConfig(ConversationKind.CHAT))
+            c.sessions.createSession(text.take(48), c.workspace.currentProjectOnce().id,
+                ConversationConfig(ConversationKind.CHAT, permissionMode = pendingPermissionMode))
                 .also { c.chatModels.initialize(it) }
                 .also { sid ->
                     // With a model per chat, the chat opened from "Continue in app" keeps the assistant's model.
@@ -421,7 +453,7 @@ internal class AssistantController(private val context: Context, private val c: 
         } else null
         return c.runManager.startRun(
             sessionId = sid, text = payload, imageRefs = images, config = config, apiKey = apiKey,
-            permissionMode = prefs.permissionMode, mode = AgentMode.ACT,
+            permissionMode = c.runManager.effectivePermissionMode(sid), mode = AgentMode.ACT,
             maxOutputTokens = local?.output ?: prefs.maxOutputTokens,
             maxContextTokens = local?.context ?: prefs.maxContextTokens,
             thinking = c.settings.settings.first().assistantThinking, maxIterations = prefs.maxIterations,

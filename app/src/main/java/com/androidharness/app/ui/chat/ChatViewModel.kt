@@ -597,12 +597,29 @@ class ChatViewModel(
                 list.firstOrNull { it.id == sid }
             }.collect { s ->
                 if (s != null) {
+                    val conversation = if (_state.value.conversationSaving) _state.value.conversation else
+                        com.androidharness.app.data.ConversationConfig.decode(s.conversationJson)
                     _state.update {
                         it.copy(sessionTitle = s.title, usage = s.toUsageStats(),
-                            conversation = if (it.conversationSaving) it.conversation else
-                                com.androidharness.app.data.ConversationConfig.decode(s.conversationJson), conversationReady = true)
+                            conversation = conversation, conversationReady = true)
+                    }
+                    viewModelScope.launch {
+                        val settings = c.settings.settings.firstOrNull() ?: return@launch
+                        val mode = effectivePermissionMode(conversation, settings, s.workProjectId)
+                        if (_state.value.permissionMode != mode) _state.update { it.copy(permissionMode = mode) }
                     }
                 }
+            }
+        }
+
+        // A project default or app default changed elsewhere should reach this chat.
+        viewModelScope.launch {
+            c.settings.settings.collect { settings ->
+                val current = _state.value
+                if (!current.conversationReady) return@collect
+                val projectId = sessionId?.let { c.sessions.session(it)?.workProjectId }
+                val mode = effectivePermissionMode(current.conversation, settings, projectId)
+                if (current.permissionMode != mode) _state.update { it.copy(permissionMode = mode) }
             }
         }
 
@@ -772,7 +789,7 @@ class ChatViewModel(
         val settings = models.settings
         val selection = models.selection
         _state.update { it.copy(
-            permissionMode = settings.permissionMode,
+            permissionMode = _state.value.conversation.permissionMode ?: settings.permissionMode,
             thinkingLevel = selection.thinking,
             searchDepth = settings.searchDepth,
             reasoningConfigs = settings.reasoningConfigs,
@@ -2021,7 +2038,8 @@ class ChatViewModel(
                     imageRefs = imageRefs,
                     config = effectiveConfig,
                     apiKey = apiKey,
-                    permissionMode = s0.permissionMode,
+                    permissionMode = effectivePermissionMode(s0.conversation, c.settings.settings.first(),
+                        boundSession?.let { c.sessions.session(it)?.workProjectId }),
                     mode = if (s0.conversation.isChat) AgentMode.ACT else s0.mode,
                     maxOutputTokens = localLimits?.output ?: s0.maxOutputTokens,
                     maxContextTokens = localLimits?.context ?: s0.maxContextTokens,
@@ -2055,6 +2073,11 @@ class ChatViewModel(
     // ------------------------------------------------------------------
     // User actions (delegated to RunManager)
     // ------------------------------------------------------------------
+
+    fun approve(choice: com.androidharness.app.agent.ApprovalChoice) {
+        val sid = sessionId ?: return
+        c.runManager.approve(sid, choice)
+    }
 
     fun approve(rememberForSession: Boolean) {
         val sid = sessionId ?: return
@@ -2659,10 +2682,35 @@ class ChatViewModel(
         }
     }
 
+    /** This conversation only. The sheet links to Settings for the app-wide default. */
     fun setPermissionMode(mode: PermissionMode) {
-        _state.update { it.copy(permissionMode = mode) }
+        val current = _state.value.conversation
+        val updated = current.copy(permissionMode = mode)
+        _state.update { it.copy(conversation = updated, permissionMode = mode) }
+        viewModelScope.launch {
+            try {
+                c.sessions.saveConversation(ensureSession(), updated)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(conversation = current, error = e.message) }
+            }
+        }
+    }
+
+    /** One-tap "stop asking" from an approval card; never offers Full access. */
+    fun setGlobalPermissionMode(mode: PermissionMode) {
         viewModelScope.launch { c.settings.setPermissionMode(mode) }
     }
+
+    private fun effectivePermissionMode(
+        conversation: com.androidharness.app.data.ConversationConfig,
+        settings: AppSettings,
+        projectId: String?,
+    ): PermissionMode =
+        conversation.permissionMode
+            ?: projectId?.let { settings.projectPermissionModes[it] }
+            ?: settings.permissionMode
 
     fun setSearchDepth(depth: com.androidharness.app.data.SearchDepth) {
         _state.update { it.copy(searchDepth = depth) }

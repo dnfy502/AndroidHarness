@@ -1370,4 +1370,9 @@
     <string name="stream_writes_title">Stream file writes as text</string>
     <string name="stream_writes_desc">Some servers, including several NVIDIA models, only send a file write once it is finished. For those models the agent writes the file into its reply instead, so you can watch it being written.</string>
     <string name="stream_writes_detected">Models detected so far: %1$d</string>
+
+    <!-- Per-project default approval mode (2026-12-02). -->
+    <string name="wp_editor_permission">Approval mode for new chats</string>
+    <string name="wp_editor_permission_hint">App default: %1$s. Chats in this project start with this mode; a chat can still change its own.</string>
+    <string name="wp_editor_permission_app_default">App default</string>
 </resources>

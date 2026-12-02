@@ -140,6 +140,8 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.AppContainer
 import com.androidharness.app.R
+import com.androidharness.app.agent.ApprovalChoice
+import com.androidharness.app.agent.PermissionMode
 import com.androidharness.app.agent.ThinkingLevel
 import com.androidharness.app.agent.ThinkingSpecs
 import com.androidharness.app.core.ChatActivityPresentation
@@ -169,6 +171,8 @@ import com.androidharness.app.ui.chat.components.ChatActivity
 import com.androidharness.app.ui.chat.components.LiveSourceChips
 import com.androidharness.app.ui.chat.components.LocalChatImageOpen
 import com.androidharness.app.ui.chat.components.LocalChatImageSources
+import com.androidharness.app.ui.chat.components.PermissionModeBadge
+import com.androidharness.app.ui.chat.components.PermissionModeSheet
 import com.androidharness.app.ui.chat.components.QuestionCard
 import com.androidharness.app.ui.chat.keepLiveHeight
 import com.androidharness.app.ui.chat.rememberPacedText
@@ -199,6 +203,7 @@ internal fun AssistantPanelRoot(
     onDismiss: () -> Unit,
     onContinue: () -> Unit,
     onOpenUrl: (String) -> Unit,
+    onOpenSettings: () -> Unit = {},
 ) {
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
     val s = settings ?: return
@@ -214,7 +219,7 @@ internal fun AssistantPanelRoot(
         val state by controller.state.collectAsStateWithLifecycle()
         val tts by container.tts.state.collectAsStateWithLifecycle()
         val voice = rememberVoiceInputController(container)
-        AssistantPanel(state, s, tts, voice, controller, showKey, visible, onDismiss, onContinue, onOpenUrl)
+        AssistantPanel(state, s, tts, voice, controller, showKey, visible, onDismiss, onContinue, onOpenUrl, onOpenSettings)
     }
 }
 
@@ -300,6 +305,7 @@ private fun AssistantPanel(
     onDismiss: () -> Unit,
     onContinue: () -> Unit,
     onOpenUrl: (String) -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val density = LocalDensity.current
@@ -588,12 +594,14 @@ private fun AssistantPanel(
                                         onAsk = { send(it) },
                                         onOpenUrl = onOpenUrl,
                                         onContinue = onContinue,
+                                        onOpenSettings = onOpenSettings,
                                         onNewQuestion = { voice.cancel(); controller.newQuestion() },
                                     )
                                 } else {
                                     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 4.dp),
                                         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                        ModelLine(state, controller::setThinking)
+                                        ModelLine(state, controller::setThinking, controller::setPermissionMode,
+                                            settings.permissionMode, onOpenSettings)
                                         ScreenPreview(state, Modifier.weight(1f).fillMaxWidth())
                                     }
                                 }
@@ -750,8 +758,15 @@ private fun VoiceLine(voice: PanelVoice) {
 /** The model that answers here, and how hard it thinks, which the user can change in place. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
-private fun ModelLine(state: AssistantUiState, onThinking: (ThinkingLevel) -> Unit) {
+private fun ModelLine(
+    state: AssistantUiState,
+    onThinking: (ThinkingLevel) -> Unit,
+    onPermission: (PermissionMode) -> Unit,
+    globalPermission: PermissionMode,
+    onOpenSettings: () -> Unit,
+) {
     val scheme = MaterialTheme.colorScheme
+    var permissionSheet by remember { mutableStateOf(false) }
     val thinking = state.thinking
     val levels = thinking?.spec?.levels.orEmpty()
     val pickable = thinking != null && thinking.customLevel == null && levels.size > 1
@@ -764,11 +779,19 @@ private fun ModelLine(state: AssistantUiState, onThinking: (ThinkingLevel) -> Un
         else -> stringResource(R.string.assistant_thinking_level, thinking.label)
     }
     if (state.modelLabel == null && chip == null) return
+    if (permissionSheet) PermissionModeSheet(
+        mode = state.permissionMode,
+        globalMode = globalPermission,
+        onSetMode = onPermission,
+        onOpenSettings = onOpenSettings,
+        onDismiss = { permissionSheet = false },
+    )
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 32.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(state.modelLabel.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
                 color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            PermissionModeBadge(state.permissionMode, onClick = { permissionSheet = true })
             if (chip != null) {
                 val turn by animateFloatAsState(if (picking) 180f else 0f, spring(dampingRatio = 0.6f, stiffness = 420f), label = "thinkingChevron")
                 val pickLabel = stringResource(R.string.assistant_thinking_pick)
@@ -879,6 +902,7 @@ private fun PanelBody(
     onAsk: (String) -> Unit,
     onOpenUrl: (String) -> Unit,
     onContinue: () -> Unit,
+    onOpenSettings: () -> Unit,
     onNewQuestion: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -937,7 +961,8 @@ private fun PanelBody(
                 .padding(horizontal = 16.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ModelLine(state, controller::setThinking)
+            ModelLine(state, controller::setThinking, controller::setPermissionMode,
+                settings.permissionMode, onOpenSettings)
 
             turns.forEach { (turnId, items) ->
                 key(turnId ?: "none") {
@@ -987,7 +1012,11 @@ private fun PanelBody(
 
             state.approval?.let { approval ->
                 key("approval-${approval.call.id}") {
-                    ApprovalCard(approval, onApprove = controller::approve, onDeny = controller::deny)
+                    ApprovalCard(approval, onApprove = controller::approve, onDeny = controller::deny,
+                        onLoosen = { mode ->
+                            controller.setGlobalPermissionMode(mode)
+                            controller.approve(ApprovalChoice.ONCE)
+                        })
                 }
             }
             state.question?.let { question ->

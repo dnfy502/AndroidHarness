@@ -25,6 +25,8 @@ enum class ProgressBarStyle { FLAT, SQUIGGLY }
 @kotlinx.serialization.Serializable
 data class AppSettings(
     val permissionMode: PermissionMode = PermissionMode.CONFIRM_RISKY,
+    /** Approval mode a project's new conversations start with, keyed by work project id. */
+    val projectPermissionModes: Map<String, PermissionMode> = emptyMap(),
     val subagentFullAccess: Boolean = false,
     val backgroundSubagents: Boolean = false,
     val subagentCompletionNotifications: Boolean = true,
@@ -335,6 +337,7 @@ class SettingsRepository(private val context: Context) {
 
     private object Keys {
         val PERMISSION_MODE = stringPreferencesKey("permission_mode")
+        val PROJECT_PERMISSION_MODES = stringSetPreferencesKey("project_permission_modes")
         val SUBAGENT_FULL_ACCESS = booleanPreferencesKey("subagent_full_access")
         val BACKGROUND_SUBAGENTS = booleanPreferencesKey("background_subagents")
         val SUBAGENT_COMPLETION_NOTIFICATIONS = booleanPreferencesKey("subagent_completion_notifications")
@@ -491,6 +494,12 @@ class SettingsRepository(private val context: Context) {
             permissionMode = prefs[Keys.PERMISSION_MODE]
                 ?.let { runCatching { PermissionMode.valueOf(it) }.getOrNull() }
                 ?: PermissionMode.CONFIRM_RISKY,
+            projectPermissionModes = prefs[Keys.PROJECT_PERMISSION_MODES].orEmpty().mapNotNull { entry ->
+                val id = entry.substringBefore('=')
+                val mode = entry.substringAfter('=', "")
+                    .let { runCatching { PermissionMode.valueOf(it) }.getOrNull() }
+                if (id.isNotBlank() && mode != null) id to mode else null
+            }.toMap(),
             subagentFullAccess = prefs[Keys.SUBAGENT_FULL_ACCESS] ?: false,
             backgroundSubagents = prefs[Keys.BACKGROUND_SUBAGENTS] ?: false,
             subagentCompletionNotifications = prefs[Keys.SUBAGENT_COMPLETION_NOTIFICATIONS] ?: true,
@@ -814,6 +823,16 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setPermissionMode(mode: PermissionMode) {
         context.settingsStore.edit { it[Keys.PERMISSION_MODE] = mode.name }
+    }
+
+    /** Sets or clears one project's default approval mode. */
+    suspend fun setProjectPermissionMode(projectId: String, mode: PermissionMode?) {
+        context.settingsStore.edit { prefs ->
+            val next = prefs[Keys.PROJECT_PERMISSION_MODES].orEmpty()
+                .filterNot { it.substringBefore('=') == projectId }.toMutableSet()
+            if (mode != null) next += "$projectId=${mode.name}"
+            prefs[Keys.PROJECT_PERMISSION_MODES] = next
+        }
     }
 
     suspend fun setSubagentFullAccess(enabled: Boolean) {

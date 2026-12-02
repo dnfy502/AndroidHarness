@@ -1331,4 +1331,9 @@
     <string name="goal_set">"Matlamat ditetapkan. Ejen terus berjalan sehingga semakan menyatakan siap, sehingga %1$d pusingan. Ketik bar matlamat di atas kotak mesej untuk mengikutinya."</string>
     <string name="goal_cleared">"Matlamat dikosongkan."</string>
     <string name="goal_none">"Tiada matlamat dalam sembang ini. Taip /goal dan rupa selesainya, cth. /goal semua ujian lulus."</string>
+
+    <!-- Per-project default approval mode (2026-12-02). -->
+    <string name="wp_editor_permission">Approval mode for new chats</string>
+    <string name="wp_editor_permission_hint">App default: %1$s. Chats in this project start with this mode; a chat can still change its own.</string>
+    <string name="wp_editor_permission_app_default">App default</string>
 </resources>

@@ -33,6 +33,8 @@ data class ConversationConfig(
     /** Old nonempty per-chat instructions remain overrides; other chats inherit the app setting. */
     val useGlobalInstructions: Boolean = instructions.isBlank(),
     val agent: ChatAgentProfile? = null,
+    /** Approval mode for this conversation; null inherits the project, then the app default. */
+    val permissionMode: com.androidharness.app.agent.PermissionMode? = null,
 ) {
     val isChat: Boolean get() = kind == ConversationKind.CHAT
 

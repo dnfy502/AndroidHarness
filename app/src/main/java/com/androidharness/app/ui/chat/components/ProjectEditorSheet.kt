@@ -9,6 +9,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +37,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +52,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.AppContainer
 import com.androidharness.app.R
+import com.androidharness.app.agent.PermissionMode
+import com.androidharness.app.data.AppSettings
 import com.androidharness.app.data.db.WorkProjectEntity
 import com.androidharness.app.ui.common.AddWorkspaceDialog
 import com.androidharness.app.ui.common.Button
@@ -73,7 +78,7 @@ import kotlinx.serialization.json.Json
  * This is the only place where several workspaces are put together, where one is made
  * read only, and where the primary workspace is chosen.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun ProjectEditorSheet(
     container: AppContainer,
@@ -88,6 +93,12 @@ fun ProjectEditorSheet(
     val workspaces by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     var name by rememberSaveable(project?.id) { mutableStateOf(project?.name.orEmpty()) }
     var chatNames by rememberSaveable(project?.id) { mutableStateOf(project?.chatNamePattern.orEmpty()) }
+    val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+    var permissionMode by rememberSaveable(project?.id) { mutableStateOf<PermissionMode?>(null) }
+    var permissionTouched by rememberSaveable(project?.id) { mutableStateOf(false) }
+    LaunchedEffect(project?.id, settings.projectPermissionModes) {
+        if (!permissionTouched) permissionMode = project?.id?.let { settings.projectPermissionModes[it] }
+    }
     // Kept as raw JSON so an empty draft survives while the user is still choosing.
     var draftJson by rememberSaveable(project?.id) {
         val start = project?.let { runCatching { ChatWorkspaceSelection.decode(it.selectionJson) }.getOrNull() }
@@ -141,6 +152,25 @@ fun ProjectEditorSheet(
                                 disabledIndicatorColor = Color.Transparent, focusedContainerColor = scheme.surfaceContainerHigh,
                                 unfocusedContainerColor = scheme.surfaceContainerHigh),
                             modifier = Modifier.fillMaxWidth())
+                    }
+                    item(key = "permission") {
+                        Column(Modifier.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            ExpressiveSectionLabel(context.getString(R.string.wp_editor_permission))
+                            Text(context.getString(R.string.wp_editor_permission_hint, settings.permissionMode.label),
+                                style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                ToggleButton(checked = permissionMode == null, enabled = !saving,
+                                    onCheckedChange = { permissionTouched = true; permissionMode = null }) {
+                                    Text(context.getString(R.string.wp_editor_permission_app_default))
+                                }
+                                PermissionMode.entries.forEach { mode ->
+                                    ToggleButton(checked = permissionMode == mode, enabled = !saving,
+                                        onCheckedChange = { permissionTouched = true; permissionMode = mode }) {
+                                        Text(mode.shortLabel())
+                                    }
+                                }
+                            }
+                        }
                     }
                     item(key = "label") { ExpressiveSectionLabel(context.getString(R.string.wp_editor_workspaces), Modifier.padding(top = 0.dp)) }
                     items(workspaces, key = { it.id }) { workspace ->
@@ -203,6 +233,7 @@ fun ProjectEditorSheet(
                                     container.workspace.setWorkProjectChatNames(project.id, chatNames)
                                     requireNotNull(container.workspace.workProject(project.id))
                                 }
+                                container.settings.setProjectPermissionMode(saved.id, permissionMode)
                                 onSaved(saved)
                             } catch (e: CancellationException) { throw e }
                             catch (e: Exception) { error = e.message ?: context.getString(R.string.wp_editor_error) }

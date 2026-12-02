@@ -102,6 +102,8 @@ internal fun MainHeader(
     /** Choices for this provider; an empty list means no configurable effort. */
     thinkingLevels: List<ThinkingLevel>,
     permissionMode: PermissionMode,
+    globalPermissionMode: PermissionMode = permissionMode,
+    onOpenPermissionSettings: () -> Unit = {},
     canUndo: Boolean,
     onOpenDrawer: () -> Unit,
     onPickModel: () -> Unit,
@@ -137,7 +139,7 @@ internal fun MainHeader(
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     var menu by remember { mutableStateOf(false) }
     var thinkingMenu by remember { mutableStateOf(false) }
-    var permissionMenu by remember { mutableStateOf(false) }
+    var permissionSheet by remember { mutableStateOf(false) }
     val scheme = MaterialTheme.colorScheme
     val thinkingOn = thinkingLevel != ThinkingLevel.OFF
     val glass = LocalHarnessGlass.current.mode != HarnessGlassMode.OFF
@@ -146,7 +148,7 @@ internal fun MainHeader(
         Column(if (glass) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .padding(8.dp) else Modifier) {
             DesktopConversationHeader(sessionTitle, busy, pickerLabel, thinkingLevel, thinkingLevels, mode,
-            permissionMode, onPickModel, onSetThinking, onSetMode, onSetPermission,
+            permissionMode, onPickModel, onSetThinking, onSetMode, { permissionSheet = true },
             onOpenContext, onOpenUndo, canUndo, onOpenGitHub, canOpenGitHub, onOpenWebPreview, thinkingResolved, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel,
             showPreviewShortcut = showWebPreviewShortcut, conversation = conversation,
             workspaceName = workspaceName, onOpenDrawer = onOpenDrawer,
@@ -154,6 +156,13 @@ internal fun MainHeader(
             onOpenChatSettings = onOpenChatSettings, onOpenSources = onOpenSources,
             chatPinned = chatPinned, chatArchived = chatArchived, onToggleChatPin = onToggleChatPin, onToggleChatArchive = onToggleChatArchive)
         }
+        if (permissionSheet) PermissionModeSheet(
+            mode = permissionMode,
+            globalMode = globalPermissionMode,
+            onSetMode = onSetPermission,
+            onOpenSettings = onOpenPermissionSettings,
+            onDismiss = { permissionSheet = false },
+        )
         return
     }
 
@@ -175,6 +184,8 @@ internal fun MainHeader(
                         Icon(painterResource(R.drawable.ic_chat_menu), contentDescription = uiContext.getString(R.string.ui_open_navigation), modifier = Modifier.size(18.dp))
                     }
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                        PermissionModeBadge(permissionMode, onClick = { permissionSheet = true })
+                        Spacer(Modifier.width(4.dp))
                         HeaderModelPicker(pickerLabel, onPickModel, Modifier.weight(1f, fill = false), scopeLabel = modelScopeLabel,
                             compact = conversation.isChat)
                         if (thinkingResolved?.customConfig != null || thinkingLevels.isNotEmpty() || thinkingResolved?.spec?.style == com.androidharness.app.agent.ThinkingSpecs.Style.AUTOMATIC) {
@@ -272,29 +283,6 @@ internal fun MainHeader(
                                 },
                                 onClick = { menu = false; thinkingMenu = true },
                             )
-                            if (!conversation.isChat) DropdownMenuItem(
-                                text = { Text(uiContext.getString(R.string.ui_permission, (localizedOption(permissionMode.label)).toString())) },
-                                leadingIcon = {
-                                    Icon(
-                                        Icons.Outlined.Shield,
-                                        contentDescription = null,
-                                        tint = when (permissionMode) {
-                                            PermissionMode.FULL_ACCESS -> FullAccessOrange
-                                            PermissionMode.FULL_AUTO -> scheme.error
-                                            PermissionMode.CONFIRM_RISKY -> scheme.primary
-                                            PermissionMode.CONFIRM_ALL -> scheme.onSurfaceVariant
-                                        },
-                                    )
-                                },
-                                trailingIcon = {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                        contentDescription = null,
-                                        tint = scheme.onSurfaceVariant,
-                                    )
-                                },
-                                onClick = { menu = false; permissionMenu = true },
-                            )
                             if (conversation.isChat) {
                                 ChatOrganizationMenuItems(chatPinned, chatArchived, onToggleChatPin, onToggleChatArchive) { menu = false }
                                 DropdownMenuItem(
@@ -343,46 +331,19 @@ internal fun MainHeader(
                                 )
                             }
                         }
-                        DropdownMenu(expanded = permissionMenu, onDismissRequest = { permissionMenu = false }) {
-                            PermissionMode.entries.forEach { entry ->
-                                DropdownMenuItem(text = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            localizedOption(entry.label),
-                                            Modifier.weight(1f),
-                                            color = if (entry == PermissionMode.FULL_ACCESS) FullAccessOrange
-                                            else Color.Unspecified,
-                                        )
-                                        if (entry == permissionMode) {
-                                            Icon(
-                                                Icons.Filled.Check,
-                                                contentDescription = uiContext.getString(R.string.settings_selected),
-                                                tint = if (entry == PermissionMode.FULL_ACCESS) FullAccessOrange
-                                                else scheme.primary,
-                                            )
-                                        }
-                                    }
-                                }, onClick = {
-                                    permissionMenu = false
-                                    if (entry == PermissionMode.FULL_ACCESS) {
-                                        BiometricAuth.requireFullAccessApproval(
-                                            uiContext,
-                                            uiContext.getString(R.string.settings_full_access_auth_title),
-                                            uiContext.getString(R.string.settings_full_access_auth_subtitle),
-                                            onApproved = { onSetPermission(entry) },
-                                        )
-                                    } else {
-                                        onSetPermission(entry)
-                                    }
-                                })
-                            }
-                        }
                     }
                 }
             }
         }
         if (!glass) HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.5f))
     }
+    if (permissionSheet) PermissionModeSheet(
+        mode = permissionMode,
+        globalMode = globalPermissionMode,
+        onSetMode = onSetPermission,
+        onOpenSettings = onOpenPermissionSettings,
+        onDismiss = { permissionSheet = false },
+    )
 }
 
 @Composable
@@ -427,6 +388,7 @@ private fun DesktopConversationHeader(
                     fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 ConversationModeLabel(conversation, workspaceName)
             }
+            PermissionModeBadge(permission, onClick = onPermission)
             if (busy) androidx.compose.material3.CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp)
             HeaderModelPicker(model, onModel, Modifier.widthIn(max = 180.dp), compact = chatOnly)
             if (thinkingResolved?.customConfig != null || levels.isNotEmpty() || thinkingResolved?.spec?.style == com.androidharness.app.agent.ThinkingSpecs.Style.AUTOMATIC)
@@ -473,23 +435,6 @@ private fun DesktopConversationHeader(
                     if (!chatOnly) DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_web_preview)) }, onClick = { menu = false; onPreview() })
                     if (!chatOnly) DropdownMenuItem(text = { Text("GitHub") }, enabled = canGitHub, onClick = { menu = false; onGitHub() })
                     if (!chatOnly) DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_undo_file_changes_165)) }, enabled = canUndo, onClick = { menu = false; onUndo() })
-                    HorizontalDivider()
-                    if (!chatOnly) PermissionMode.entries.forEach { option ->
-                        DropdownMenuItem(text = { Text(localizedOption(option.label)) }, onClick = {
-                            menu = false
-                            if (option == PermissionMode.FULL_ACCESS) {
-                                BiometricAuth.requireFullAccessApproval(
-                                    uiContext,
-                                    uiContext.getString(R.string.settings_full_access_auth_title),
-                                    uiContext.getString(R.string.settings_full_access_auth_subtitle),
-                                    onApproved = { onPermission(option) },
-                                )
-                            } else {
-                                onPermission(option)
-                            }
-                        },
-                            trailingIcon = { if (permission == option) Icon(Icons.Filled.Check, uiContext.getString(R.string.settings_selected), Modifier.size(16.dp)) })
-                    }
                 }
             }
         }

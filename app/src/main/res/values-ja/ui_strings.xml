@@ -1845,4 +1845,17 @@
     <string name="lms_field_prompt_threads">"読み取り速度"</string>
     <string name="lms_field_prompt_threads_help">"メッセージを読むときに使う CPU コア数。"</string>
     <string name="lms_unit_cores">"コア"</string>
+
+    <!-- Permission tiers and approval-card extras (2026-12-02). -->
+    <string name="permission_short_confirm_all">Ask</string>
+    <string name="permission_short_confirm_risky">Risky</string>
+    <string name="permission_short_full_auto">Auto</string>
+    <string name="permission_short_full_access">Full</string>
+    <string name="permission_sheet_note">This conversation only. Read-only actions never ask unless you choose Ask every time.</string>
+    <string name="permission_default_for_new">Default for new conversations: %1$s</string>
+    <string name="approval_always_folder">Always allow edits in %1$s</string>
+    <string name="approval_always_mcp_server">Always allow this server (%1$s)</string>
+    <string name="approval_always_tool">Always allow this tool</string>
+    <string name="approval_always_command">Always allow this command</string>
+    <string name="approval_stop_asking">Stop asking for this kind of thing: switch default to %1$s</string>
 </resources>

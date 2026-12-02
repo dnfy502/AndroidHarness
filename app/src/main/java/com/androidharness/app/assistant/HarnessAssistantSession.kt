@@ -120,7 +120,16 @@ internal class HarnessAssistantSession(context: Context) : VoiceInteractionSessi
         setContent {
             CompositionLocalProvider(LocalDialogHost provides dialogs) {
                 AssistantPanelRoot(container, controller, showCount.intValue, visible.value, onDismiss = ::hide,
-                    onContinue = ::continueInApp, onOpenUrl = ::openUrl)
+                    onContinue = ::continueInApp, onOpenUrl = ::openUrl,
+                    onOpenSettings = {
+                        container.pendingSettingsScroll.value = com.androidharness.app.ui.settings.settingsTarget(
+                            com.androidharness.app.ui.settings.SettingsPage.AGENT,
+                            R.string.settings_permissions_title,
+                        )
+                        context.startActivity(Intent(context, MainActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        hide()
+                    })
             }
         }
     }
