@@ -77,42 +77,6 @@ class ResearchOffDeviceTest {
         } finally { c.sessions.session(session)?.let { c.sessions.deleteSession(it) }; root.deleteRecursively() }
     }
 
-    @Test fun headerSelectsOffPersistsAndCanRestoreAuto(): Unit = runBlocking {
-        val saved = c.settings.settings.first()
-        val session = c.sessions.createSession("Research menu fixture", conversation = ConversationConfig(ConversationKind.CHAT))
-        val store = ViewModelStore()
-        fun display(scenario: ActivityScenario<ChatListTestActivity>) {
-            scenario.onActivity { host ->
-                store.clear()
-                val vm = ChatViewModel(c, session)
-                store.put("chat", vm)
-                host.setContent { HarnessTheme { ChatScreen(vm, {}, { _, _ -> }, {}, {}, onOpenSubagent = {}) } }
-            }
-        }
-        try {
-            c.settings.setSearchDepth(SearchDepth.AUTO)
-            ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
-                display(scenario)
-                tap("Search depth: Auto")
-                await("Search disabled · links can still be read")
-                tap("Off")
-                await("Search depth: Off")
-                waitFor { runBlocking { c.settings.settings.first().searchDepth == SearchDepth.OFF } }
-                display(scenario)
-                await("Search depth: Off")
-                tap("Search depth: Off")
-                tap("Auto")
-                await("Search depth: Auto")
-                waitFor { runBlocking { c.settings.settings.first().searchDepth == SearchDepth.AUTO } }
-            }
-        } finally {
-            instrumentation.runOnMainSync { store.clear() }
-            c.sessions.session(session)?.let { c.sessions.deleteSession(it) }
-            c.settings.setSearchDepth(saved.searchDepth)
-            c.settings.setLastActiveSessionId(saved.lastActiveSessionId)
-        }
-    }
-
     private fun find(label: String): AccessibilityNodeInfo? {
         fun walk(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
             node ?: return null

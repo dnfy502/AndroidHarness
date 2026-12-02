@@ -2545,11 +2545,6 @@ class ChatViewModel(
             ?: projectId?.let { settings.projectPermissionModes[it] }
             ?: settings.permissionMode
 
-    fun setSearchDepth(depth: com.androidharness.app.data.SearchDepth) {
-        _state.update { it.copy(searchDepth = depth) }
-        viewModelScope.launch { c.settings.setSearchDepth(depth) }
-    }
-
     fun saveReasoningConfig(config: ProviderConfig, custom: com.androidharness.app.agent.CustomReasoningConfig?) {
         editModelSelection { c.settings.setReasoningConfig(com.androidharness.app.agent.CustomReasoning.key(config), custom) }
     }

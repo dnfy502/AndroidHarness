@@ -106,7 +106,7 @@ class ReasoningDeviceTest {
         }
     }
 
-    @Test fun longChatModelKeepsThinkingAndSearchVisibleAtLargeText() {
+    @Test fun longChatModelKeepsPickerAndActionsVisibleAtLargeText() {
         val label = "A long provider / dots-3-note-preview-2026-10-28"
         val scale = mutableStateOf(1f)
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
@@ -117,7 +117,7 @@ class ReasoningDeviceTest {
                 ) {
                     Surface(Modifier.fillMaxSize()) {
                         Column {
-                            MainHeader("Long model", false, label,                                 thinkingLevel = ThinkingLevel.MAX,
+                            MainHeader("Long model", false, label, thinkingLevel = ThinkingLevel.MAX,
                                 thinkingLevels = listOf(ThinkingLevel.LOW, ThinkingLevel.HIGH, ThinkingLevel.MAX),
                                 permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                                 conversation = ConversationConfig(ConversationKind.CHAT),
@@ -131,30 +131,28 @@ class ReasoningDeviceTest {
             for (font in listOf(1f, 1.5f)) {
                 scenario.onActivity { scale.value = font }
                 val model = Rect().also(await(label)::getBoundsInScreen)
-                val thinking = Rect().also(await("Thinking level")::getBoundsInScreen)
-                val search = Rect().also(await("Auto")::getBoundsInScreen)
+                val more = Rect().also(await("More options")::getBoundsInScreen)
                 assertTrue("Model retains visible space", model.width() > 40)
-                assertTrue("Thinking stays after the model", thinking.centerX() > model.centerX())
-                assertTrue("Search stays after thinking", search.centerX() > thinking.centerX())
-                assertTrue("Header stays on one row", kotlin.math.abs(model.centerY() - search.centerY()) < 24)
+                assertTrue("Actions stay after the model", more.centerX() > model.centerX())
+                assertTrue("Header stays on one row", kotlin.math.abs(model.centerY() - more.centerY()) < 24)
                 screenshot("long-chat-header-$font")
             }
         }
     }
 
-    @Test fun thinkingPopupStaysCenteredOnItsButtonAndInsetFromWindowEdges() {
+    @Test fun thinkingPopupStaysInsetFromWindowEdgesFromTheOverflowMenu() {
         val label = mutableStateOf("deepseek-v4-1-flash")
         val direction = mutableStateOf(androidx.compose.ui.unit.LayoutDirection.Ltr)
+        val desktop = InstrumentationRegistry.getArguments().getString("desktop") == "true"
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { it.setContent { HarnessTheme {
                 androidx.compose.runtime.CompositionLocalProvider(
                     androidx.compose.ui.platform.LocalLayoutDirection provides direction.value,
-                    com.androidharness.app.ui.LocalDesktopLayout provides
-                        (InstrumentationRegistry.getArguments().getString("desktop") == "true"),
+                    com.androidharness.app.ui.LocalDesktopLayout provides desktop,
                 ) {
                     Surface(Modifier.fillMaxSize()) {
                         Column {
-                            MainHeader("Popup position", false, label.value,                                 thinkingLevel = ThinkingLevel.MAX,
+                            MainHeader("Popup position", false, label.value, thinkingLevel = ThinkingLevel.MAX,
                                 thinkingLevels = listOf(ThinkingLevel.LOW, ThinkingLevel.HIGH, ThinkingLevel.MAX),
                                 permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                                 onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {}, onSetThinking = {},
@@ -166,6 +164,7 @@ class ReasoningDeviceTest {
             } } }
             val margin = (12 * context.resources.displayMetrics.density).toInt()
             val screenWidth = context.resources.displayMetrics.widthPixels
+            val actionLabel = if (desktop) "Conversation actions" else "More options"
             for (rtl in listOf(false, true)) {
                 for ((index, model) in listOf("deepseek-v4-1-flash", "M", "A very long model name with a dated version").withIndex()) {
                     scenario.onActivity {
@@ -175,23 +174,15 @@ class ReasoningDeviceTest {
                     await(model)
                     instrumentation.waitForIdleSync()
                     SystemClock.sleep(100)
-                    var anchor = await("Thinking level")
-                    while (!anchor.isClickable) anchor = requireNotNull(anchor.parent)
-                    val anchorBounds = Rect().also { anchor.getBoundsInScreen(it) }
+                    tap(actionLabel)
                     tap("Thinking level")
                     await("Thinking options")
                     instrumentation.waitForIdleSync()
                     SystemClock.sleep(300)
                     val popup = Rect().also { await("Thinking options").getBoundsInScreen(it) }
                     screenshot("popup-position-${if (rtl) "rtl" else "ltr"}-$index")
-                    val expectedLeft = (anchorBounds.centerX() - popup.width() / 2)
-                        .coerceIn(margin, screenWidth - margin - popup.width())
                     assertTrue("Popup must keep its left inset: $popup", popup.left >= margin - 1)
                     assertTrue("Popup must keep its right inset: $popup", popup.right <= screenWidth - margin + 1)
-                    assertEquals("Popup should center on $model (RTL=$rtl): $popup / $anchorBounds", expectedLeft.toDouble(), popup.left.toDouble(), 2.0)
-                    // Accessibility expands the badge's 36dp layout to a 48dp touch target.
-                    assertTrue("Popup must open below the visible badge: $popup / $anchorBounds",
-                        popup.top >= anchorBounds.bottom - margin)
                     tap("High")
                     awaitHidden("Switch model…")
                 }
@@ -259,10 +250,10 @@ class ReasoningDeviceTest {
                             onDetectLevels = { model.detectReasoningLevels(config) })
                     } }
                 } } }
-                tap("Thinking level"); await("Low"); await("High"); tap("Max")
+                openThinkingMenu(); await("Low"); await("High"); tap("Max")
                 withTimeout(10000) { model.state.first { it.thinkingLevel == ThinkingLevel.MAX } }
                 awaitHidden("Switch model…")
-                tap("Thinking level"); tap("Customize thinking")
+                openThinkingMenu(); tap("Customize thinking")
                 await("Detected from provider"); await("Low"); await("High"); await("Max")
                 screenshot("detected-levels-editor")
                 responseDelay.set(800)
@@ -415,9 +406,8 @@ class ReasoningDeviceTest {
                         ThinkingBlock("Short summary")
                     } }
                 } } }
-                await("Thinking")
                 assertNull(find(instrumentation.uiAutomation.rootInActiveWindow, "5K reasoning tokens"))
-                tap("Thinking level")
+                openThinkingMenu()
                 await("Low"); await("High"); await("Max")
                 await("Applies to your next message")
                 assertNull(find(instrumentation.uiAutomation.rootInActiveWindow, "Ultra"))
@@ -429,11 +419,9 @@ class ReasoningDeviceTest {
                 while (find(instrumentation.uiAutomation.rootInActiveWindow, "Switch model…") != null && SystemClock.uptimeMillis() < dismissedBy)
                     SystemClock.sleep(50)
                 assertNull(find(instrumentation.uiAutomation.rootInActiveWindow, "Switch model…"))
-                await("High")
                 screenshot("native-levels")
                 scenario.onActivity { provider.value = provider.value.copy(baseUrl = "https://custom.example/v1", model = "custom-model") }
-                await("Thinking")
-                tap("Thinking level")
+                openThinkingMenu()
                 await("Levels aren't reported for this model.")
                 assertNull(find(instrumentation.uiAutomation.rootInActiveWindow, "Low"))
                 screenshot("automatic")
@@ -476,17 +464,12 @@ class ReasoningDeviceTest {
                             onDismiss = { editing.value = false }, onSave = { custom.value = it; saved.value = true; editing.value = false })
                     } }
                 } } }
-                await("Max")
                 val actionLabel = if (InstrumentationRegistry.getArguments().getString("desktop") == "true") "Conversation actions" else "More options"
-                val menuBounds = Rect().also { await(actionLabel).getBoundsInScreen(it) }
-                val thinkingBounds = Rect().also { await("Thinking level").getBoundsInScreen(it) }
-                assertEquals(thinkingBounds.centerY().toDouble(), menuBounds.centerY().toDouble(), 12.0)
-                assertTrue(menuBounds.left > thinkingBounds.right)
                 screenshot("custom-header")
                 tap(actionLabel); tap("GitHub")
                 instrumentation.waitForIdleSync()
                 assertEquals(1, githubOpens.value)
-                tap("Thinking level")
+                openThinkingMenu()
                 val addBounds = Rect().also { await("Add thinking level").getBoundsInScreen(it) }
                 val switchBounds = Rect().also { await("Switch model…").getBoundsInScreen(it) }
                 assertTrue("Add thinking level must sit directly above Switch model", addBounds.bottom <= switchBounds.top)
@@ -512,16 +495,16 @@ class ReasoningDeviceTest {
                 assertEquals("", custom.value!!.mapping)
                 prefs.setReasoningConfig(key, custom.value)
                 assertEquals(custom.value, prefs.settings.first().reasoningConfigs[key])
-                tap("Thinking level"); tap("High")
+                openThinkingMenu(); tap("High")
                 awaitHidden("Switch model…")
                 val chosen = RequestOptions(customReasoning = mapOf(key to custom.value!!), customThinkingLevels = mapOf(key to selected.value))
                 val request = OpenAiCompatProvider(okhttp3.OkHttpClient(), ProviderFactory.json)
                     .buildRequestBody(config, "fixture", emptyList(), emptyList(), chosen)
                 assertEquals("high", request["reasoning_effort"]!!.jsonPrimitive.content)
-                tap("Thinking level"); tap("Customize thinking"); tap("Use defaults")
+                openThinkingMenu(); tap("Customize thinking"); tap("Use defaults")
                 assertNull(custom.value)
                 saved.value = false
-                tap("Thinking level"); tap("Add thinking level")
+                openThinkingMenu(); tap("Add thinking level")
                 fun editable(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
                     if (node == null) return null
                     if (node.isEditable) return node
@@ -538,7 +521,7 @@ class ReasoningDeviceTest {
                 val addUntil = SystemClock.uptimeMillis() + 10000
                 while (!saved.value && SystemClock.uptimeMillis() < addUntil) SystemClock.sleep(100)
                 assertEquals(listOf("On", "Max"), custom.value!!.levels)
-                tap("Thinking level"); tap("Customize thinking")
+                openThinkingMenu(); tap("Customize thinking")
                 tap("Level 1 actions"); tap("Move down")
                 tap("Level 2 actions"); tap("Remove")
                 tap("Save")
@@ -578,6 +561,13 @@ class ReasoningDeviceTest {
             db = Room.databaseBuilder(context, AppDatabase::class.java, name).build()
             assertEquals("max", ChatModelSelection.decode(SessionRepository(db).session(a)!!.modelSelectionJson)!!.customThinkingLevels[key])
         } finally { db.close(); context.deleteDatabase(name); prefs.restorePortable(original) }
+    }
+
+    /** Thinking now lives in the overflow menu instead of a header chip. */
+    private fun openThinkingMenu() {
+        val actionLabel = if (InstrumentationRegistry.getArguments().getString("desktop") == "true") "Conversation actions" else "More options"
+        tap(actionLabel)
+        tap("Thinking level")
     }
 
     private fun reveal(text: String, contains: Boolean = false, backwards: Boolean = false): AccessibilityNodeInfo {

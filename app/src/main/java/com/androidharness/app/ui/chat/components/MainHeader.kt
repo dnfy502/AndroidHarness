@@ -46,7 +46,6 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -88,7 +87,7 @@ import com.androidharness.app.ui.common.ExpressiveIconButton
 import com.androidharness.app.ui.common.TextButton
 
 /**
- * Phones keep the model and thinking controls together in one row.
+ * Phones keep the model picker and conversation actions in one row.
  * Desktop uses its own compact header.
  * Labels and touch targets grow with the system font size.
  */
@@ -126,8 +125,6 @@ internal fun MainHeader(
     onAddThinkingLevel: (() -> Unit)? = null,
     onSetCustomThinking: (String) -> Unit = {},
     conversation: com.androidharness.app.data.ConversationConfig = com.androidharness.app.data.ConversationConfig(),
-    searchDepth: com.androidharness.app.data.SearchDepth = com.androidharness.app.data.SearchDepth.AUTO,
-    onSetSearchDepth: (com.androidharness.app.data.SearchDepth) -> Unit = {},
     onOpenChatSettings: (() -> Unit)? = null,
     onOpenSources: (() -> Unit)? = null,
     chatPinned: Boolean = false,
@@ -151,7 +148,7 @@ internal fun MainHeader(
             onOpenContext, onOpenUndo, canUndo, onOpenGitHub, canOpenGitHub, onOpenWebPreview, thinkingResolved, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel,
             showPreviewShortcut = showWebPreviewShortcut,
             workspaceName = workspaceName, onOpenDrawer = onOpenDrawer,
-            searchDepth = searchDepth, onSetSearchDepth = onSetSearchDepth, onFind = onFind,
+            onFind = onFind,
             onOpenChatSettings = onOpenChatSettings, onOpenSources = onOpenSources,
             chatPinned = chatPinned, chatArchived = chatArchived, onToggleChatPin = onToggleChatPin, onToggleChatArchive = onToggleChatArchive,
             onOpenFiles = onOpenFiles, onAttachWorkspace = onAttachWorkspace)
@@ -188,20 +185,17 @@ internal fun MainHeader(
                         Spacer(Modifier.width(4.dp))
                         HeaderModelPicker(pickerLabel, onPickModel, Modifier.weight(1f, fill = false), scopeLabel = modelScopeLabel,
                             compact = false)
-                        if (thinkingResolved?.customConfig != null || thinkingLevels.isNotEmpty() || thinkingResolved?.spec?.style == com.androidharness.app.agent.ThinkingSpecs.Style.AUTOMATIC) {
-                            Spacer(Modifier.width(4.dp))
-                            HeaderThinkingControl(thinkingLevel, thinkingLevels, thinkingMenu,
-                                { thinkingMenu = it }, onSetThinking, onPickModel, thinkingResolved, busy, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel)
-                        }
                     }
 
                     if (glass) Spacer(Modifier.width(4.dp))
-                    SearchDepthControl(searchDepth, onSetSearchDepth)
                     Spacer(Modifier.width(2.dp))
                     Box {
                         ExpressiveIconButton(glassChrome = true, onClick = { menu = true }) {
                             Icon(painterResource(R.drawable.ic_chat_ellipsis_vertical), contentDescription = uiContext.getString(R.string.ui_more_options), modifier = Modifier.size(18.dp))
                         }
+                        HeaderThinkingControl(thinkingLevel, thinkingLevels, thinkingMenu,
+                            { thinkingMenu = it }, onSetThinking, onPickModel, thinkingResolved, busy, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel,
+                            modifier = Modifier.matchParentSize(), showBadge = false)
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             // Workspaces stay optional: one entry opens the picker,
                             // and file/GitHub panes live here instead of the header.
@@ -217,6 +211,7 @@ internal fun MainHeader(
                             )
                             HorizontalDivider(Modifier.padding(vertical = 6.dp))
                             DropdownMenuItem(
+                                modifier = Modifier.semantics { contentDescription = uiContext.getString(R.string.ui_thinking_level) },
                                 text = { Text(uiContext.getString(R.string.ui_thinking_152, (localizedThinkingOption(thinkingResolved?.label ?: thinkingLevel.label)).toString())) },
                                 leadingIcon = {
                                     Icon(
@@ -320,8 +315,6 @@ private fun DesktopConversationHeader(
     showPreviewShortcut: Boolean,
     workspaceName: String?,
     onOpenDrawer: () -> Unit,
-    searchDepth: com.androidharness.app.data.SearchDepth,
-    onSetSearchDepth: (com.androidharness.app.data.SearchDepth) -> Unit,
     onFind: (() -> Unit)? = null,
     onOpenChatSettings: (() -> Unit)? = null,
     onOpenSources: (() -> Unit)? = null,
@@ -336,6 +329,7 @@ private fun DesktopConversationHeader(
     val scheme = MaterialTheme.colorScheme
     var menu by remember { mutableStateOf(false) }
     var thinkingMenu by remember { mutableStateOf(false) }
+    val thinkingOn = thinkingResolved?.active ?: (thinking != ThinkingLevel.OFF)
     val workspaceTools = com.androidharness.app.ui.LocalWorkspaceHeaderTools.current
     Column {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
@@ -352,8 +346,6 @@ private fun DesktopConversationHeader(
             PermissionModeBadge(permission, onClick = onPermission)
             if (busy) androidx.compose.material3.CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp)
             HeaderModelPicker(model, onModel, Modifier.widthIn(max = 180.dp), compact = false)
-            if (thinkingResolved?.customConfig != null || levels.isNotEmpty() || thinkingResolved?.spec?.style == com.androidharness.app.agent.ThinkingSpecs.Style.AUTOMATIC)
-                HeaderThinkingControl(thinking, levels, thinkingMenu, { thinkingMenu = it }, onThinking, onModel, thinkingResolved, busy, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel)
             if (workspaceTools != null) {
                 androidx.compose.material3.VerticalDivider(Modifier.size(width = 1.dp, height = 24.dp).padding(horizontal = 4.dp),
                     color = scheme.outlineVariant.copy(alpha = .6f))
@@ -363,11 +355,13 @@ private fun DesktopConversationHeader(
                 Icon(Icons.Outlined.Language, uiContext.getString(R.string.ui_open_web_browser), Modifier.size(18.dp))
             }
             Spacer(Modifier.width(6.dp))
-            SearchDepthControl(searchDepth, onSetSearchDepth)
             Box {
                 ExpressiveIconButton(glassChrome = true, onClick = { menu = true }, modifier = Modifier.size(36.dp)) {
                     Icon(Icons.Filled.MoreVert, uiContext.getString(R.string.ui_conversation_actions), Modifier.size(18.dp))
                 }
+                HeaderThinkingControl(thinking, levels, thinkingMenu, { thinkingMenu = it }, onThinking, onModel, thinkingResolved, busy,
+                    onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel,
+                    modifier = Modifier.matchParentSize(), showBadge = false)
                 DropdownMenu(menu, { menu = false }) {
                     DropdownMenuItem(
                         text = { Text(uiContext.getString(R.string.ui_attach_folder_project)) },
@@ -380,6 +374,17 @@ private fun DesktopConversationHeader(
                         onClick = { menu = false; onOpenFiles() },
                     )
                     WorkspaceMenuEntries { menu = false }
+                    HorizontalDivider(Modifier.padding(vertical = 6.dp))
+                    DropdownMenuItem(
+                        modifier = Modifier.semantics { contentDescription = uiContext.getString(R.string.ui_thinking_level) },
+                        text = { Text(uiContext.getString(R.string.ui_thinking_152, localizedThinkingOption(thinkingResolved?.label ?: thinking.label).toString())) },
+                        leadingIcon = {
+                            Icon(painterResource(R.drawable.ic_brain), contentDescription = null,
+                                tint = if (thinkingOn) scheme.primary else scheme.onSurfaceVariant)
+                        },
+                        trailingIcon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = scheme.onSurfaceVariant) },
+                        onClick = { menu = false; thinkingMenu = true },
+                    )
                     ChatOrganizationMenuItems(chatPinned, chatArchived, onToggleChatPin, onToggleChatArchive) { menu = false }
                     DropdownMenuItem(
                         text = { Text(uiContext.getString(R.string.ui_find_in_chat)) },
@@ -451,89 +456,6 @@ private fun ChatOrganizationMenuItems(
     if (onTogglePin != null || onToggleArchive != null) HorizontalDivider()
 }
 
-/** Compact badge for Chat's research depth, next to the conversation menu. */
-@Composable
-private fun SearchDepthControl(
-    depth: com.androidharness.app.data.SearchDepth,
-    onSet: (com.androidharness.app.data.SearchDepth) -> Unit,
-) {
-    val uiContext = androidx.compose.ui.platform.LocalContext.current
-    val scheme = MaterialTheme.colorScheme
-    var menu by remember { mutableStateOf(false) }
-    val neutral = depth == com.androidharness.app.data.SearchDepth.AUTO || depth == com.androidharness.app.data.SearchDepth.OFF
-    val label = uiContext.getString(searchDepthShort(depth))
-    Box {
-        Surface(
-            chrome = true,
-            shape = RoundedCornerShape(50),
-            color = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) Color.Transparent else if (neutral) scheme.surfaceContainerHigh else scheme.primaryContainer,
-            contentColor = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) scheme.onSurface else if (neutral) scheme.onSurfaceVariant else scheme.primary,
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .clickable { menu = true }
-                .semantics { contentDescription = uiContext.getString(R.string.ui_search_depth_current, label) },
-        ) {
-            Row(
-                Modifier.heightIn(min = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 40.dp else 32.dp).padding(horizontal = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Outlined.TravelExplore, contentDescription = null, modifier = Modifier.size(if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 18.dp else 15.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(label, style = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelSmall, maxLines = 1)
-            }
-        }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            com.androidharness.app.data.SearchDepth.entries.forEach { option ->
-                DropdownMenuItem(
-                    text = {
-                        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                            Text(uiContext.getString(searchDepthLabel(option)), style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                uiContext.getString(searchDepthHint(option)),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = scheme.onSurfaceVariant,
-                            )
-                        }
-                    },
-                    trailingIcon = {
-                        if (option == depth) {
-                            Icon(Icons.Filled.Check, uiContext.getString(R.string.settings_selected), Modifier.size(16.dp))
-                        }
-                    },
-                    onClick = { menu = false; onSet(option) },
-                )
-            }
-        }
-    }
-}
-
-private fun searchDepthShort(depth: com.androidharness.app.data.SearchDepth): Int = when (depth) {
-    com.androidharness.app.data.SearchDepth.OFF -> R.string.ui_search_depth_off_short
-    com.androidharness.app.data.SearchDepth.INSTANT -> R.string.ui_search_depth_instant_short
-    com.androidharness.app.data.SearchDepth.DEEP -> R.string.ui_search_depth_deep_short
-    com.androidharness.app.data.SearchDepth.AUTO -> R.string.ui_search_depth_auto_short
-    com.androidharness.app.data.SearchDepth.DEEP_RESEARCH -> R.string.ui_search_depth_research_short
-    com.androidharness.app.data.SearchDepth.MAX_RESEARCH -> R.string.ui_search_depth_max_short
-}
-
-private fun searchDepthLabel(depth: com.androidharness.app.data.SearchDepth): Int = when (depth) {
-    com.androidharness.app.data.SearchDepth.OFF -> R.string.ui_search_depth_off
-    com.androidharness.app.data.SearchDepth.INSTANT -> R.string.ui_search_depth_instant
-    com.androidharness.app.data.SearchDepth.DEEP -> R.string.ui_search_depth_deep
-    com.androidharness.app.data.SearchDepth.AUTO -> R.string.ui_search_depth_auto
-    com.androidharness.app.data.SearchDepth.DEEP_RESEARCH -> R.string.ui_search_depth_research
-    com.androidharness.app.data.SearchDepth.MAX_RESEARCH -> R.string.ui_search_depth_max
-}
-
-private fun searchDepthHint(depth: com.androidharness.app.data.SearchDepth): Int = when (depth) {
-    com.androidharness.app.data.SearchDepth.OFF -> R.string.ui_search_depth_off_hint
-    com.androidharness.app.data.SearchDepth.INSTANT -> R.string.ui_search_depth_instant_hint
-    com.androidharness.app.data.SearchDepth.DEEP -> R.string.ui_search_depth_deep_hint
-    com.androidharness.app.data.SearchDepth.AUTO -> R.string.ui_search_depth_auto_hint
-    com.androidharness.app.data.SearchDepth.DEEP_RESEARCH -> R.string.ui_search_depth_research_hint
-    com.androidharness.app.data.SearchDepth.MAX_RESEARCH -> R.string.ui_search_depth_max_hint
-}
-
 @Composable
 internal fun HeaderThinkingControl(
     thinkingLevel: ThinkingLevel,
@@ -547,6 +469,9 @@ internal fun HeaderThinkingControl(
     onCustomize: (() -> Unit)? = null,
     onCustomLevel: (String) -> Unit = {},
     onAddLevel: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
+    /** False when the menu is opened from the overflow instead of a header badge. */
+    showBadge: Boolean = true,
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val scheme = MaterialTheme.colorScheme
@@ -564,25 +489,27 @@ internal fun HeaderThinkingControl(
         .coerceIn(edgeMargin.toFloat(), (windowWidth - edgeMargin - menuWidth).coerceAtLeast(edgeMargin).toFloat())
     val horizontalOffset = if (layoutDirection == LayoutDirection.Ltr) menuLeft - anchorBounds.left
         else anchorBounds.right - menuLeft - menuWidth
-    Box(Modifier.onGloballyPositioned { anchorBounds = it.boundsInWindow() }) {
-        // The visible badge stays small; clickable expands its touch target as needed.
-        Box(
-            Modifier.widthIn(max = 148.dp).heightIn(min = 36.dp).clip(RoundedCornerShape(if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 100.dp else 8.dp)).clickable { onMenuChange(true) },
-            contentAlignment = Alignment.Center,
-        ) {
-            Surface(
-                chrome = true,
-                shape = RoundedCornerShape(if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 100.dp else 8.dp),
-                color = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) Color.Transparent else if (thinkingOn) scheme.primaryContainer else scheme.surfaceContainerHigh,
-                contentColor = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) scheme.onSurface else if (thinkingOn) scheme.primary else scheme.onSurfaceVariant,
+    Box(modifier.onGloballyPositioned { anchorBounds = it.boundsInWindow() }) {
+        if (showBadge) {
+            // The visible badge stays small; clickable expands its touch target as needed.
+            Box(
+                Modifier.widthIn(max = 148.dp).heightIn(min = 36.dp).clip(RoundedCornerShape(if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 100.dp else 8.dp)).clickable { onMenuChange(true) },
+                contentAlignment = Alignment.Center,
             ) {
-                Row(Modifier.heightIn(min = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 40.dp else 28.dp).padding(horizontal = 8.dp, vertical = 3.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.ic_brain), contentDescription = uiContext.getString(R.string.ui_thinking_level), modifier = Modifier.size(if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 18.dp else 14.dp),
-                        tint = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) scheme.onSurface else if (thinkingOn) scheme.primary else scheme.onSurfaceVariant)
-                    Spacer(Modifier.width(4.dp))
-                    Text(resolved?.label ?: localizedOption(thinkingLevel.label), maxLines = 1, overflow = TextOverflow.Ellipsis, style = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Medium)
+                Surface(
+                    chrome = true,
+                    shape = RoundedCornerShape(if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 100.dp else 8.dp),
+                    color = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) Color.Transparent else if (thinkingOn) scheme.primaryContainer else scheme.surfaceContainerHigh,
+                    contentColor = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) scheme.onSurface else if (thinkingOn) scheme.primary else scheme.onSurfaceVariant,
+                ) {
+                    Row(Modifier.heightIn(min = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 40.dp else 28.dp).padding(horizontal = 8.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.ic_brain), contentDescription = uiContext.getString(R.string.ui_thinking_level), modifier = Modifier.size(if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) 18.dp else 14.dp),
+                            tint = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) scheme.onSurface else if (thinkingOn) scheme.primary else scheme.onSurfaceVariant)
+                        Spacer(Modifier.width(4.dp))
+                        Text(resolved?.label ?: localizedOption(thinkingLevel.label), maxLines = 1, overflow = TextOverflow.Ellipsis, style = if (LocalHarnessGlass.current.mode != HarnessGlassMode.OFF) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Medium)
+                    }
                 }
             }
         }

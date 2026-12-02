@@ -96,15 +96,9 @@ class ChatGptDeviceTest {
                     onSetPermission = {}, onOpenContext = {}, onOpenUndo = {}, onOpenFiles = {},
                     onOpenGitHub = {})
             } } }
-            val level = waitForText("Max")
-            val levelBounds = android.graphics.Rect().also(level::getBoundsInScreen)
-            val modelBounds = android.graphics.Rect().also(waitForText(model.id)::getBoundsInScreen)
-            assertTrue("Selected thinking level must be visible before opening the menu", level.isVisibleToUser && !levelBounds.isEmpty)
-            assertFalse("Model and thinking text must not overlap", android.graphics.Rect.intersects(levelBounds, modelBounds))
             waitForText("More options")
             clickText("More options")
-            waitForText("GitHub")
-            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+            waitForText("Thinking level")
             clickText("Thinking level")
             waitForText("Low")
             waitForText("High")
@@ -119,11 +113,11 @@ class ChatGptDeviceTest {
             var closed = false
             while (SystemClock.uptimeMillis() < closeDeadline) {
                 val window = instrumentation.uiAutomation.rootInActiveWindow
-                closed = window != null && find(window, "Max") == null && find(window, "High") != null
+                closed = window != null && find(window, "Max") == null && find(window, "Switch model…") == null
                 if (closed) break
                 SystemClock.sleep(100)
             }
-            assertTrue("The menu should close and the header should show High", closed)
+            assertTrue("The thinking menu should close after picking a level", closed)
             instrumentation.uiAutomation.takeScreenshot()?.let { bitmap ->
                 val folder = File(instrumentation.targetContext.getExternalFilesDir(null), "github-test-screenshots").apply { mkdirs() }
                 File(folder, "header-thinking.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }

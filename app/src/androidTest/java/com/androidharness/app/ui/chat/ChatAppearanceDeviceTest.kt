@@ -124,7 +124,7 @@ class ChatAppearanceDeviceTest {
                     assertTrue("Answer precedes file receipt", answer.top < file.top)
                     assertTrue("File receipt precedes work summary", file.top < activity.top)
                 }
-                await("Thinking level"); await("Message actions"); await(voiceLabel)
+                await("Message actions"); await(voiceLabel)
                 reveal("50 tk/s"); reveal("Cache hit · 40%")
                 if (find(instrumentation.uiAutomation.rootInActiveWindow, "Scroll to latest", false) != null) {
                     tap("Scroll to latest")
@@ -151,7 +151,7 @@ class ChatAppearanceDeviceTest {
                 scenario.onActivity { theme.value = ThemeMode.DARK }
                 SystemClock.sleep(350)
                 screenshot("workspace-dark")
-                tap("Thinking level"); await("Thinking options")
+                tap("More options"); tap("Thinking level"); await("Thinking options")
                 instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
             }
         } finally {
