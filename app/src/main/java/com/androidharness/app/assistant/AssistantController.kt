@@ -392,7 +392,7 @@ internal class AssistantController(private val context: Context, private val c: 
         val first = session.value == null
         val sid = session.value ?: withContext(Dispatchers.IO) {
             c.sessions.createSession(text.take(48), c.workspace.currentProjectOnce().id,
-                ConversationConfig(ConversationKind.CHAT, permissionMode = pendingPermissionMode))
+                ConversationConfig(permissionMode = pendingPermissionMode))
                 .also { c.chatModels.initialize(it) }
                 .also { sid ->
                     // With a model per chat, the chat opened from "Continue in app" keeps the assistant's model.

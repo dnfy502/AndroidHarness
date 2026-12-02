@@ -526,17 +526,14 @@ class RunManager(
         val catalogContext = providers.catalogs.first()[runConfig.id]?.firstOrNull { it.id == runConfig.model }?.contextTokens
         // A gateway can serve a model with less than its own window; its rejection told us how much.
         val learnedContext = reasoningPrefs.learnedContextLimits[TextFileWrites.modelKey(runConfig.id, runConfig.model)]
-        val contextLimit = if (conversation.isChat) ChatContextPolicy.limit(maxContextTokens,
-            serverContext ?: ChatContextPolicy.modelLimit(catalogContext, learnedContext),
-            com.androidharness.app.local.LocalModelCatalog.isLocal(runConfig.id))
-            else ChatContextPolicy.codeLimit(maxContextTokens, serverContext, catalogContext, learnedContext)
+        val contextLimit = ChatContextPolicy.codeLimit(maxContextTokens, serverContext, catalogContext, learnedContext)
         val assignedWorkspace = workspace.forSession(sid)
         require(workspaceOverride == null || workspaceOverride.displayPath == assignedWorkspace.displayPath) {
             "This chat's workspace changed while preparing the request. Send the message again."
         }
         val runWorkspace = workspaceOverride ?: assignedWorkspace
         // Advisory only: a failed history scan must never stop the message from sending.
-        try { checkpoints.history?.takeUnless { conversation.isChat }?.missingFiles(sid, runWorkspace) }
+        try { checkpoints.history?.missingFiles(sid, runWorkspace) }
         catch (e: kotlinx.coroutines.CancellationException) { throw e }
         catch (e: Exception) { null }
             ?.takeIf { it.isNotEmpty() }?.let { missing ->
@@ -550,14 +547,12 @@ class RunManager(
             check(!rewindRestoresFiles(sid, replacementMessageId) || !workspaceBusy(runWorkspace, except = sid)) {
                 "Another task is working in this chat's workspace. Pause it before editing or retrying this message, since that undoes file changes."
             }
-            if (conversation.isChat) {
-                val rows = sessions.messages(sid)
-                val question = rows.lastOrNull { it.role == Role.USER }
-                // Only an unchanged question keeps its old answer as a version; new photos make it a different question.
-                if (question?.id == replacementMessageId && question.text == text &&
-                    question.images.map { it.name } == imageRefs.map { it.name }) {
-                    sessions.archiveChatAnswer(sid, replacementMessageId)
-                }
+            val rows = sessions.messages(sid)
+            val question = rows.lastOrNull { it.role == Role.USER }
+            // Only an unchanged question keeps its old answer as a version; new photos make it a different question.
+            if (question?.id == replacementMessageId && question.text == text &&
+                question.images.map { it.name } == imageRefs.map { it.name }) {
+                sessions.archiveChatAnswer(sid, replacementMessageId)
             }
             rewindAndTruncate(sid, replacementMessageId)
         }
@@ -597,7 +592,7 @@ class RunManager(
         val live = stateOf(sid)
         // A fresh user prompt starts a fresh task list; the store is
         // session-owned so nothing leaks across chats.
-        if (!resume && !subagentContinuation && !goalContinuation && !conversation.isChat) todoStore.beginRun(sid)
+        if (!resume && !subagentContinuation && !goalContinuation) todoStore.beginRun(sid)
         val recoveryMessages = if (resume) sessions.messages(sid).filter { it.turnId == turnId } else emptyList()
         RunRecovery.missingResults(sessions.messages(sid)).forEach { sessions.addMessage(sid, it, turnId) }
         val initialId = record.initialPromptId.ifEmpty { "$turnId-user" }
@@ -614,7 +609,7 @@ class RunManager(
         dropDeliveredSteering(sid)
         if (resume) sessions.addMessage(sid, ChatMessage(role = Role.USER,
             text = RunRecovery.resolvePrompt(record.resumePrompt, settings.settings.first().resumePrompt),
-            id = if (conversation.isChat) RunRecovery.CHAT_CONTINUATION_ID_PREFIX + UUID.randomUUID() else null), turnId)
+            id = RunRecovery.CHAT_CONTINUATION_ID_PREFIX + UUID.randomUUID()), turnId)
         // A new run replaces any plan approval still pending on this session.
         runCatching { sessions.setPendingPlan(sid, null) }
         live.update {
@@ -691,12 +686,11 @@ class RunManager(
                     }
                 }
                 val repoMapOn = runCatching { settings.settings.first().repoMapEnabled }.getOrDefault(true)
-                val loadedConfiguration = if (conversation.isChat) com.androidharness.app.config.HarnessConfig() else
-                    kotlinx.coroutines.withContext(Dispatchers.IO) { mcp?.configuration(runWorkspace) ?: engine.configuration(runWorkspace) }
+                val loadedConfiguration = kotlinx.coroutines.withContext(Dispatchers.IO) { mcp?.configuration(runWorkspace) ?: engine.configuration(runWorkspace) }
                 // Only the plugins and plugin tools this workspace trusts reach the run; activeTools checks servers itself.
-                val projectConfiguration = if (conversation.isChat || mcp == null) loadedConfiguration else
+                val projectConfiguration = if (mcp == null) loadedConfiguration else
                     kotlinx.coroutines.withContext(Dispatchers.IO) { mcp.approvedConfiguration(runWorkspace, loadedConfiguration) }
-                val projectToolsApproved = conversation.isChat || mcp != null
+                val projectToolsApproved = mcp != null
                 engine.run(
                     sessionId = sid,
                     turnId = turnId,
@@ -717,7 +711,7 @@ class RunManager(
                     maxContextTokens = contextLimit,
                     autoCompactTokens = { controls.flow(sid).value.autoCompactTokens
                         ?: settings.settings.first().autoCompactTokens },
-                    mode = if (conversation.isChat) AgentMode.ACT else mode,
+                    mode = AgentMode.ACT,
                     conversation = conversation,
                     searchDepth = searchDepthOverride ?: reasoningPrefs.searchDepth,
                     chatImageFrequency = reasoningPrefs.chatImageFrequency,
@@ -725,7 +719,7 @@ class RunManager(
                     maxIterations = maxIterations,
                     // Connected MCP servers ride into this run; a failing
                     // server must never block the run itself.
-                    extraTools = if (conversation.isChat || runWorkspace is ChatWorkspaceFs) emptyList() else mcp?.activeTools(runWorkspace, loadedConfiguration, permissionMode, "$sid:$turnId").orEmpty(),
+                    extraTools = if (runWorkspace is ChatWorkspaceFs) emptyList() else mcp?.activeTools(runWorkspace, loadedConfiguration, permissionMode, "$sid:$turnId").orEmpty(),
                     projectConfiguration = projectConfiguration,
                     pluginsApproved = projectToolsApproved,
                     resolveSubagentModel = modelResolver::resolve,
@@ -782,16 +776,10 @@ class RunManager(
                     usedTokens = usage.first, usedCost = usage.second, elapsedMs = usage.third) } }
                     .onFailure { failure -> live.update { it.copy(error = "Could not save progress: ${failure.message}") } }
                 RuntimeNotifier.setSessionPrompts(sid, emptyList())
-                val planText = if (mode == AgentMode.PLAN && completed) {
-                    runCatching {
-                        sessions.messages(sid).lastOrNull { it.role == Role.ASSISTANT }?.text
-                    }.getOrNull()
-                } else null
                 lingerJobs.remove(sid)?.cancel()
-                val pendingPlan = planText?.takeIf { t -> t.isNotBlank() }
                 // Persist alongside the live state: the approval card must
                 // survive process death, not just this app scope.
-                runCatching { sessions.setPendingPlan(sid, pendingPlan) }
+                runCatching { sessions.setPendingPlan(sid, null) }
                 live.update {
                     it.copy(
                         running = false,
@@ -812,7 +800,7 @@ class RunManager(
                         subagentSteps = emptyMap(),
                         retryStatus = null,
                         queuedMessage = null,
-                        pendingPlan = pendingPlan,
+                        pendingPlan = null,
                     )
                 }
                 mainRunningSessionIds.update { it - sid }
@@ -825,7 +813,7 @@ class RunManager(
                 }
                 try {
                     // A goal that will be checked notifies once it is met or stops, not after every turn.
-                    val goalPending = completed && mode != AgentMode.PLAN && record.automationRunId == null &&
+                    val goalPending = completed && record.automationRunId == null &&
                         !hasActiveSubagents(sid) && controls.flow(sid).value.let { it.goal?.checking == true && it.queue.isEmpty() }
                     val result = if (notifyOnFinish && !goalPending) notifyFinished(sid, if (completed) live.value.error else
                         controls.flow(sid).value.reason ?: "Task paused") else null
@@ -992,8 +980,7 @@ class RunManager(
             is AgentEvent.QuestionNeeded -> {
                 live.update { it.copy(pendingQuestion = event.request, questionAutoAt = null) }
                 // Only Code questions continue on their own, and only when there is something to recommend.
-                if (QuestionAutoContinue.answer(event.request) != null &&
-                    !com.androidharness.app.data.ConversationConfig.decode(sessions.session(sessionId)?.conversationJson).isChat)
+                if (QuestionAutoContinue.answer(event.request) != null)
                     watchQuestion(sessionId, event.request)
             }
             is AgentEvent.EnvironmentNeeded -> live.update { it.copy(pendingEnvironment = event.request) }

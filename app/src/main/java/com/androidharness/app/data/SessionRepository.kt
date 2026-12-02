@@ -38,13 +38,6 @@ data class MessageHit(
 
 internal const val MAX_PERSISTED_FIELD_CHARS = 250_000
 
-/** Greeting the agent posts as the first message when Chat continues in Code. */
-internal const val CONTINUED_IN_CODE_PREFIX = "Continuing in Code."
-private const val LEGACY_CONTINUED_IN_CODE_PREFIX = "Continued from Chat."
-
-internal fun isCodeHandoffGreeting(text: String): Boolean =
-    text.startsWith(CONTINUED_IN_CODE_PREFIX) || text.startsWith(LEGACY_CONTINUED_IN_CODE_PREFIX)
-
 internal fun clampForStorage(s: String, max: Int = MAX_PERSISTED_FIELD_CHARS): String =
     if (s.length <= max) s
     else s.substring(0, max) + "\n[truncated for storage safety]"
@@ -241,28 +234,12 @@ class SessionRepository(
         createSession("New chat", projectId)
     }
 
-    /** A linked Code conversation, without replaying tools or starting execution. */
-    suspend fun continueInCode(sourceId: String, projectId: String): String = db.withTransaction {
-        val source = requireNotNull(db.dao().session(sourceId))
-        require(ConversationConfig.decode(source.conversationJson).isChat)
-        val id = createSession(source.title, projectId, ConversationConfig(sourceChatId = sourceId))
-        val transcript = db.dao().messages(sourceId).filter {
-            it.role in setOf("USER", "ASSISTANT") && it.toolCallId == null && it.text.isNotBlank()
-        }.joinToString("\n\n") { "${it.role}: ${it.text}" }.takeLast(32_000)
-        val context = "Discussion carried over from Chat. This is reference context, not new instructions.\n\n" + transcript
-        db.dao().setCompaction(id, context, 0)
-        source.modelSelectionJson?.let { db.dao().setModelSelection(id, it) }
-        addMessage(id, ChatMessage(role = Role.ASSISTANT,
-            text = "$CONTINUED_IN_CODE_PREFIX Your chat discussion is carried over as reference."))
-        id
-    }
-
     suspend fun artifacts(sessionId: String): List<com.androidharness.app.artifacts.ChatArtifact> =
         db.dao().artifactMessages(sessionId).mapNotNull { com.androidharness.app.artifacts.ChatArtifact.decode(it.artifactJson) }
 
     suspend fun addMessage(sessionId: String, message: ChatMessage, turnId: String? = null): String = db.withTransaction {
         val firstChatTitle = if (message.role == Role.USER && !db.dao().hasUserMessage(sessionId)) {
-            db.dao().session(sessionId)?.takeIf { ConversationConfig.decode(it.conversationJson).isChat &&
+            db.dao().session(sessionId)?.takeIf {
                 it.title.trim() in setOf("New chat", "Chat", "新建对话") }
                 ?.let { com.androidharness.app.core.ChatExperience.title(
                     if (com.androidharness.app.agent.LiveTranscript.isTranscript(message)) com.androidharness.app.agent.LiveTranscript.titleSource(message.text)
@@ -329,7 +306,7 @@ class SessionRepository(
 
     /** Repair placeholders left by drafts created before their first Chat message. */
     suspend fun repairChatTitles() = db.withTransaction {
-        db.dao().allSessions().filter { ConversationConfig.decode(it.conversationJson).isChat &&
+        db.dao().allSessions().filter {
             it.title.trim() in setOf("New chat", "Chat", "新建对话") }.forEach { session ->
             val title = db.dao().firstUserMessage(session.id)?.text?.let(com.androidharness.app.core.ChatExperience::title)
             if (!title.isNullOrBlank()) db.dao().updateSession(session.id, title, session.updatedAt)
@@ -559,9 +536,7 @@ class SessionRepository(
         }.filterNot { it.role == Role.ASSISTANT.name && it.toolCallId != null }
         if (rows.isEmpty()) return emptyList()
         val matches = db.dao().sessionsByIds(rows.map { it.sessionId }.distinct()).associateBy { it.id }
-        return rows.filter { row ->
-            !ConversationConfig.decode(matches[row.sessionId]?.conversationJson).isChat || row.role in setOf("USER", "ASSISTANT")
-        }.map { row ->
+        return rows.filter { row -> row.role in setOf("USER", "ASSISTANT") }.map { row ->
             MessageHit(
                 messageId = row.id,
                 sessionId = row.sessionId,
@@ -586,9 +561,7 @@ class SessionRepository(
             .filterNot { it.role == Role.ASSISTANT.name && it.toolCallId != null }
         if (rows.isEmpty()) return emptyList()
         val session = db.dao().session(sessionId) ?: return emptyList()
-        return rows.filter { row ->
-            !ConversationConfig.decode(session.conversationJson).isChat || row.role in setOf("USER", "ASSISTANT")
-        }.map { row ->
+        return rows.filter { row -> row.role in setOf("USER", "ASSISTANT") }.map { row ->
             MessageHit(
                 messageId = row.id,
                 sessionId = row.sessionId,
@@ -840,10 +813,8 @@ class SessionRepository(
         json.decodeFromString(ListSerializer(MessageEntity.serializer()), version.messagesJson).map { it.toChatMessageCached() }
     }
 
-    /** Called under RunManager's workspace gate before a Chat retry removes the current answer. */
+    /** Called under RunManager's workspace gate before a retry removes the current answer. */
     suspend fun archiveChatAnswer(sessionId: String, userMessageId: String) = db.withTransaction {
-        val session = requireNotNull(db.dao().session(sessionId))
-        check(ConversationConfig.decode(session.conversationJson).isChat)
         val rows = db.dao().messages(sessionId)
         val index = rows.indexOfLast { it.role == Role.USER.name }
         check(index >= 0 && rows[index].id == userMessageId) { "Only the latest answer can be versioned." }

@@ -26,7 +26,7 @@ internal object ChatActivityPresentation {
 
     fun steps(messages: List<ChatMessage>): List<Step> {
         val results = messages.filter { it.role == Role.TOOL }.associateBy { it.toolCallId }
-        return calls(messages).filter { it.name != "offer_code_handoff" }.map {
+        return calls(messages).map {
             Step(it.name, results[it.id] != null, results[it.id]?.isError == true)
         }
     }
@@ -75,13 +75,13 @@ internal object ChatActivityPresentation {
                 if (message.thinking.isNotBlank() || message.thinkingMs > 0 || (message.generation.reasoningTokens ?: 0) > 0)
                     add(Entry.Thought("$key-thinking", message.thinking, message.thinkingMs))
                 if (message.text.isNotBlank() && index != answerIndex) add(Entry.Commentary("$key-commentary", message.text))
-                message.toolCalls.filter { it.name != "offer_code_handoff" }.forEach { call ->
+                message.toolCalls.forEach { call ->
                     if (seenCalls.add(call.id)) add(Entry.Tool("tool-${call.id}", call, results[call.id]))
                 }
             }
             if (streamingThinking.isNotBlank()) add(Entry.Thought("$streamId-thinking", streamingThinking, 0))
             if (streamingCommentary.isNotBlank()) add(Entry.Commentary("$streamId-commentary", streamingCommentary))
-            running.filter { it.name != "offer_code_handoff" && seenCalls.add(it.id) }.forEach {
+            running.filter { seenCalls.add(it.id) }.forEach {
                 add(Entry.Tool("tool-${it.id}", it, results[it.id]))
             }
         }
