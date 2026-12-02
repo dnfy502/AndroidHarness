@@ -125,7 +125,6 @@
     <string name="ui_terminal">"ටර්මිනලය"</string>
     <string name="ui_web_preview_localhost">"වෙබ් අඩවිය (localhost)"</string>
     <string name="ui_undo_file_changes">"ගොනු වෙනස්කම්..."</string>
-    <string name="ui_open_github">"විවෘත කරන්න GitHub"</string>
     <string name="ui_open_web_browser">"විවෘත web browser"</string>
     <string name="ui_conversation_actions">"සංවාදය ක්‍රියාකාරකම්"</string>
     <string name="ui_web_preview">"Web ප්රතිඵල"</string>

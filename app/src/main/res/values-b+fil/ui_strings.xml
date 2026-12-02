@@ -125,7 +125,6 @@
     <string name="ui_terminal">"Terminal"</string>
     <string name="ui_web_preview_localhost">"Preview sa web (localhost)"</string>
     <string name="ui_undo_file_changes">"I-undo ang mga pagbabago sa file..."</string>
-    <string name="ui_open_github">"Buksan ang GitHub"</string>
     <string name="ui_open_web_browser">"Buksan ang web browser"</string>
     <string name="ui_conversation_actions">"Mga aksyon sa pag-uusap"</string>
     <string name="ui_web_preview">"Preview sa web"</string>

@@ -125,7 +125,6 @@
     <string name="ui_terminal">"টার্মিনাল"</string>
     <string name="ui_web_preview_localhost">"ওয়েব প্রিভিউ (localhost)"</string>
     <string name="ui_undo_file_changes">"ফাইল পরিবর্তন পূর্বাবস্থায় ফেরান..."</string>
-    <string name="ui_open_github">"GitHub খুলুন"</string>
     <string name="ui_open_web_browser">"ওয়েব ব্রাউজার খুলুন"</string>
     <string name="ui_conversation_actions">"কথোপকথন কর্ম"</string>
     <string name="ui_web_preview">"ওয়েব প্রিভিউ"</string>

@@ -125,7 +125,6 @@
     <string name="ui_terminal">"Borne"</string>
     <string name="ui_web_preview_localhost">"Aperçu Web (localhost)"</string>
     <string name="ui_undo_file_changes">"Annuler les modifications de fichiers…"</string>
-    <string name="ui_open_github">"Ouvrir GitHub"</string>
     <string name="ui_open_web_browser">"Ouvrir le navigateur Web"</string>
     <string name="ui_conversation_actions">"Actions de conversation"</string>
     <string name="ui_web_preview">"Aperçu Web"</string>

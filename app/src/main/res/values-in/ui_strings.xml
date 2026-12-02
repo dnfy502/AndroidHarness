@@ -125,7 +125,6 @@
     <string name="ui_terminal">"Terminal"</string>
     <string name="ui_web_preview_localhost">"Pratinjau web (localhost)"</string>
     <string name="ui_undo_file_changes">"Urungkan perubahan berkas…"</string>
-    <string name="ui_open_github">"Buka GitHub"</string>
     <string name="ui_open_web_browser">"Buka peramban web"</string>
     <string name="ui_conversation_actions">"Tindakan percakapan"</string>
     <string name="ui_web_preview">"Pratinjau web"</string>
