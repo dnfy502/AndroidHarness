@@ -121,10 +121,11 @@ class SectionStepsTest {
         assertNull(plan.sections)
     }
 
-    @Test fun sectionEditsAskWhenTheUserWantsEveryChangeApproved() = runBlocking {
+    @Test fun sectionEditsAlwaysAsk() = runBlocking {
         val steps = args("""{"sections":[{"action":"create_section","name":"New"}]}""")
         assertNotNull(tool(defaults.copy(agentSettingsAccess = AgentSettingsAccess.ASK)).approvalPreview(steps, PermissionMode.FULL_ACCESS))
-        assertNull(tool(defaults.copy(agentSettingsAccess = AgentSettingsAccess.ALLOWED)).approvalPreview(steps, PermissionMode.FULL_ACCESS))
+        // Settings are a dangerous action, so allowing agent access does not skip the card.
+        assertNotNull(tool(defaults.copy(agentSettingsAccess = AgentSettingsAccess.ALLOWED)).approvalPreview(steps, PermissionMode.FULL_ACCESS))
     }
 
     @Test fun findShowsTheSectionsWithPathsAndTheSteps() = runBlocking {
