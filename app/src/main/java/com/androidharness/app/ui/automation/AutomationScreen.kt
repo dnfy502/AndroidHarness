@@ -96,7 +96,6 @@ fun AutomationScreen(
     val editing = allTasks.firstOrNull { it.id == editingId }
     var showEditor by rememberSaveable { mutableStateOf(false) }
     var advancedEditor by rememberSaveable { mutableStateOf(false) }
-    var githubPresetProject by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showHistory by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var openedEditor by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -172,11 +171,6 @@ fun AutomationScreen(
                 }
             }
 
-            item {
-                OutlinedButton(onClick = { project?.let { githubPresetProject = it.id to it.name } },
-                    enabled = project != null, modifier = Modifier.fillMaxWidth()) { Text(uiContext.getString(R.string.ui_github_push_preset)) }
-            }
-
             error?.let { message ->
                 item {
                     Surface(
@@ -239,10 +233,6 @@ fun AutomationScreen(
         }
     }
 
-    githubPresetProject?.let { (id, name) ->
-        com.androidharness.app.ui.github.GitHubPushPresetDialog(container, id, name,
-            onDismiss = { githubPresetProject = null })
-    }
     if (showEditor && editing?.githubPush != null) {
         val task = requireNotNull(editing)
         com.androidharness.app.ui.github.GitHubPushPresetDialog(container, task.projectId, task.projectName,

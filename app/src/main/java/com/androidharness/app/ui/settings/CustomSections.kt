@@ -688,7 +688,7 @@ private fun CustomSectionPickerSheet(
     }
     val pages = remember(terms, filter) {
         if (filter != PickerFilter.ALL && filter != PickerFilter.PAGES) emptyList()
-        else SettingsPage.entries.filter { matches("${context.getString(it.title)} ${it.keywords}") }
+        else SettingsPage.entries.filterNot { it.hidden }.filter { matches("${context.getString(it.title)} ${it.keywords}") }
     }
     fun toggle(item: CustomSettingsItem, on: Boolean) =
         onChange { if (on) CustomSettingsSections.add(it, item) else CustomSettingsSections.drop(it, item.key) }

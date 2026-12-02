@@ -31,7 +31,6 @@ import com.androidharness.app.data.db.ProjectEntity
 import com.androidharness.app.ui.common.AddWorkspaceDialog
 import com.androidharness.app.ui.common.AppHeader
 import com.androidharness.app.ui.common.formatRelativeTime
-import com.androidharness.app.ui.github.GitHubWorkspaceDialog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -165,11 +164,9 @@ fun ProjectScreen(
     }
     val projectTasks = remember(tasks, projectId) { tasks.filter { it.projectId == projectId } }
     var tab by rememberSaveable(projectId) { mutableIntStateOf(0) }
-    var showRepository by rememberSaveable(projectId) { mutableStateOf(false) }
     var showDetails by rememberSaveable(projectId) { mutableStateOf(false) }
     var deletingProject by remember(projectId) { mutableStateOf<ProjectEntity?>(null) }
     var resettingProject by remember(projectId) { mutableStateOf<ProjectEntity?>(null) }
-    var repository by remember(projectId) { mutableStateOf<String?>(null) }
     val environment by container.linuxEnv.state.collectAsStateWithLifecycle()
     var refresh by remember(projectId) { mutableIntStateOf(0) }
     var git by remember(projectId) { mutableStateOf<ProjectGitOverview?>(null) }
@@ -184,7 +181,7 @@ fun ProjectScreen(
         com.androidharness.app.core.ProjectLaunch.previewUrl(terminal.lines.joinToString("\n")) else null
     val preview = serverPreview ?: backgroundPreview ?: staticPreview
     val projectRunning = sessions.any { it.projectId == projectId && it.id in running }
-    LaunchedEffect(workspace, environment, refresh, projectRunning, showRepository) {
+    LaunchedEffect(workspace, environment, refresh, projectRunning) {
         val fs = workspace ?: return@LaunchedEffect
         git = null
         git = withContext(Dispatchers.IO) { loadProjectGitOverview(container, fs) }
@@ -223,19 +220,6 @@ fun ProjectScreen(
         com.androidharness.app.ui.chat.components.WebPreviewSheet(initialTarget = target, workspace = workspace,
             browserController = container.browser, onSendPrompt = { openPreview = null; onSendPrompt(it) },
             onDismiss = { openPreview = null })
-    }
-    LaunchedEffect(project, environment, showRepository, refresh) {
-        repository = null
-        if (project != null && !showRepository && container.linuxEnv.gitToolsReady) {
-            withContext(Dispatchers.IO) {
-                try {
-                    val fs = container.workspace.fsFor(project)
-                    if (fs.shellRoot != null) container.githubRepositories.inspect(fs).remoteUrl.takeIf { it.isNotBlank() }
-                    else null
-                } catch (e: CancellationException) { throw e }
-                catch (_: Exception) { null }
-            }?.let { repository = it }
-        }
     }
 
     val ssh = remember(project) { project?.let { runCatching { container.workspace.fsFor(it) }.getOrNull() as? com.androidharness.app.workspace.SshFs } }
@@ -279,8 +263,6 @@ fun ProjectScreen(
                 }
                 item(key = "tools") {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        ProjectRow(uiContext.getString(R.string.ui_repository), repository ?: uiContext.getString(R.string.ui_connect_or_manage_repository), Icons.Outlined.AccountTree,
-                            index = 0, count = 3, onClick = { showRepository = true })
                         val check = checks[projectId]
                         ProjectRow(uiContext.getString(R.string.ui_build_test), check?.let {
                             val status = when (it.status) {
@@ -290,13 +272,13 @@ fun ProjectScreen(
                                 com.androidharness.app.data.ProjectCheckStatus.INTERRUPTED -> uiContext.getString(R.string.ui_interrupted)
                             }
                             uiContext.getString(R.string.ui_last_check, (it.name).toString(), (status).toString(), (formatRelativeTime(it.updatedAt)).toString())
-                        } ?: uiContext.getString(R.string.ui_no_checks_run_yet), Icons.Outlined.Build, index = 1, count = 3, onClick = onOpenBuildTest)
+                        } ?: uiContext.getString(R.string.ui_no_checks_run_yet), Icons.Outlined.Build, index = 0, count = 2, onClick = onOpenBuildTest)
                         ProjectRow(uiContext.getString(R.string.ui_preview), when {
                             serverPreview != null || backgroundPreview != null -> uiContext.getString(R.string.ui_running_1654, (preview).toString())
                             serverRunning -> uiContext.getString(R.string.ui_server_running_open_build_test)
                             staticPreview != null -> uiContext.getString(R.string.ui_open_1656, (staticPreview).toString())
                             else -> uiContext.getString(R.string.ui_run_your_project_from_build_test)
-                        }, Icons.Outlined.Language, index = 2, count = 3, onClick = { if (preview != null) openPreview = preview else onOpenBuildTest() })
+                        }, Icons.Outlined.Language, index = 1, count = 2, onClick = { if (preview != null) openPreview = preview else onOpenBuildTest() })
                     }
                 }
                 item(key = "tabs") {
@@ -339,8 +321,6 @@ fun ProjectScreen(
         }
     }
     }
-    if (showRepository && project != null) GitHubWorkspaceDialog(container, project.id, project.name,
-        onOpenSettings = onOpenSettings, onDismiss = { showRepository = false })
     if (showDetails && project != null) ProjectDetailsDialog(container, project, onDismiss = { showDetails = false },
         onDelete = { showDetails = false; deletingProject = project },
         onResetApp = { showDetails = false; resettingProject = project })

@@ -215,11 +215,6 @@ internal fun MainHeader(
                                 leadingIcon = { Icon(painterResource(R.drawable.ic_chat_folder), contentDescription = null, modifier = Modifier.size(18.dp)) },
                                 onClick = { menu = false; onOpenFiles() },
                             )
-                            DropdownMenuItem(
-                                text = { Text("GitHub") }, enabled = canOpenGitHub,
-                                leadingIcon = { Icon(painterResource(R.drawable.ic_github), null, Modifier.size(18.dp)) },
-                                onClick = { menu = false; onOpenGitHub() },
-                            )
                             HorizontalDivider(Modifier.padding(vertical = 6.dp))
                             DropdownMenuItem(
                                 text = { Text(uiContext.getString(R.string.ui_thinking_152, (localizedThinkingOption(thinkingResolved?.label ?: thinkingLevel.label)).toString())) },
@@ -401,7 +396,6 @@ private fun DesktopConversationHeader(
                         onClick = { menu = false; onOpenSources?.invoke() },
                     )
                     DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_web_preview)) }, onClick = { menu = false; onPreview() })
-                    DropdownMenuItem(text = { Text("GitHub") }, enabled = canGitHub, onClick = { menu = false; onGitHub() })
                     DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_undo_file_changes_165)) }, enabled = canUndo, onClick = { menu = false; onUndo() })
                 }
             }

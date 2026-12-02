@@ -207,7 +207,6 @@ fun FilesScreen(
             } catch (e: Exception) { loadError = e.message }
         }
     }
-    var githubProject by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     // Session updates can recreate fs without changing its workspace. Keep navigation
     // through those refreshes and the initial null emission after activity recreation.
@@ -318,7 +317,6 @@ fun FilesScreen(
                 WorkspaceCommand(uiContext.getString(R.string.ui_refresh_files), uiContext.getString(R.string.ui_reload_the_current_folder), Icons.Outlined.Refresh) { workspaceTools = null; refreshTick++ },
                 WorkspaceCommand(uiContext.getString(R.string.ui_filter_current_folder), uiContext.getString(R.string.ui_filter_names_in_this_folder), Icons.Outlined.Search) { workspaceTools = null; filterActive = true },
             ) + listOfNotNull(
-                currentWorkspace?.let { project -> WorkspaceCommand(uiContext.getString(R.string.ui_github_commit_push), uiContext.getString(R.string.ui_review_and_publish_workspace_changes), Icons.Outlined.Code) { workspaceTools = null; githubProject = project.id to project.name } },
                 onOpenChanges?.let { action -> WorkspaceCommand(uiContext.getString(R.string.ui_show_changes), uiContext.getString(R.string.ui_review_changes_made_in_this_chat), Icons.Outlined.Difference) { workspaceTools = null; action() } },
                 onOpenTerminal?.let { action -> WorkspaceCommand(uiContext.getString(R.string.ui_open_terminal), uiContext.getString(R.string.ui_terminal_for_this_workspace), Icons.Outlined.Code) { workspaceTools = null; action() } },
             ))
@@ -372,11 +370,6 @@ fun FilesScreen(
                                 DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_command_palette)) }, onClick = { headerMenuOpen = false; workspaceTools = WorkspaceToolMode.COMMANDS })
                                 DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_filter_current_folder)) }, onClick = { headerMenuOpen = false; filterActive = !filterActive })
                                 HorizontalDivider()
-                                DropdownMenuItem(
-                                    text = { Text(uiContext.getString(R.string.ui_github_commit_push)) },
-                                    enabled = currentWorkspace != null,
-                                    onClick = { headerMenuOpen = false; currentWorkspace?.let { githubProject = it.id to it.name } },
-                                )
                                 DropdownMenuItem(
                                     text = { Text(uiContext.getString(R.string.ui_select_items)) },
                                     onClick = { headerMenuOpen = false; selecting = true },
@@ -802,10 +795,6 @@ fun FilesScreen(
     }
 
     // ---- workspace switcher sheet + add/delete flows ----
-    githubProject?.let { (id, name) ->
-        com.androidharness.app.ui.github.GitHubPublishDialog(container, id, name,
-            onDismiss = { githubProject = null; refreshTick++ })
-    }
     if (showWorkspaceSheet) {
         com.androidharness.app.ui.common.ShizukuWorkspaceWarningEffect(container.shizuku)
         com.androidharness.app.ui.chat.components.WorkspaceSwitcher(container, sessionId = sessionId,

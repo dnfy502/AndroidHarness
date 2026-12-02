@@ -47,7 +47,7 @@ class SettingsNavigationTest {
     @Test
     fun `empty search keeps the normal primary settings home`() {
         val home = settingsHomePages
-        assertEquals(SettingsPage.entries.filter { it.onHome }.toSet(), home.toSet())
+        assertEquals(SettingsPage.entries.filter { it.onHome && !it.hidden }.toSet(), home.toSet())
         assertEquals(home.size, home.toSet().size)
         val entries = matchingSettingsEntries("", settingsTestStrings())
         assertEquals(home.size, entries.size)
@@ -56,8 +56,8 @@ class SettingsNavigationTest {
     }
 
     @Test
-    fun `automation search finds integrated GitHub presets and build shortcut stays removed`() {
-        assertEquals(listOf(SettingsPage.GITHUB), matchingSettingsPages("automation", settingsTestStrings()))
+    fun `automation search no longer reaches the hidden GitHub page and build shortcut stays removed`() {
+        assertTrue(SettingsPage.GITHUB !in matchingSettingsPages("automation", settingsTestStrings()))
         assertTrue(matchingSettingsPages("build test", settingsTestStrings()).isEmpty())
     }
 
@@ -73,7 +73,7 @@ class SettingsNavigationTest {
             displayGroups.getValue(R.string.settings_group_ai_models).map { it.page })
         assertEquals(listOf(SettingsPage.CHAT_OPTIONS, SettingsPage.CODING, SettingsPage.MEMORY, SettingsPage.VOICE, SettingsPage.LIVE_MODE),
             displayGroups.getValue(R.string.settings_group_your_assistant).map { it.page })
-        assertEquals(listOf(SettingsPage.SEARCH, SettingsPage.MCP, SettingsPage.GITHUB, SettingsPage.TELEGRAM),
+        assertEquals(listOf(SettingsPage.SEARCH, SettingsPage.MCP, SettingsPage.TELEGRAM),
             displayGroups.getValue(R.string.settings_group_integrations).map { it.page })
         assertEquals(listOf(SettingsPage.APPEARANCE, SettingsPage.LANGUAGE, SettingsPage.RUMBLE),
             displayGroups.getValue(R.string.settings_group_look_feel).map { it.page })
@@ -84,7 +84,7 @@ class SettingsNavigationTest {
         assertEquals(settingsHomePages, displayGroups.values.flatten().map { it.page })
         assertEquals(SettingsPage.LANGUAGE, settingsDeepLink("language"))
         assertEquals(SettingsPage.GITHUB, settingsDeepLink("github"))
-        assertEquals(listOf(SettingsPage.GITHUB), matchingSettingsPages("commit push", settingsTestStrings()))
+        assertTrue(matchingSettingsPages("commit push", settingsTestStrings()).isEmpty())
     }
 
     @Test

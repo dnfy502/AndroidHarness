@@ -43,7 +43,7 @@ import kotlinx.coroutines.launch
  *    uninstall and that stable and nightly builds both reach at the same path.
  * 4. System picker (SAF). Works without broad storage access. Directly writable
  *    device folders are upgraded to full shell; other picks use file tools.
- * 5. GitHub import and SSH, which open their own dialogs.
+ * 5. SSH, which opens its own dialog.
  *
  * Adding a workspace never creates a project.
  */
@@ -143,10 +143,7 @@ fun AddWorkspaceDialog(
                 }
                 ExpressiveSectionLabel(uiContext.getString(R.string.wp_workspace_more))
                 Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    ExpressiveListRow(0, 2, uiContext.getString(R.string.wp_add_github), subtitle = uiContext.getString(R.string.wp_add_github_sub),
-                        onClick = { destination = "github" },
-                        leading = { ExpressiveIconBadge(Icons.Outlined.CloudDownload, container = scheme.tertiaryContainer, tint = scheme.onTertiaryContainer) })
-                    ExpressiveListRow(1, 2, uiContext.getString(R.string.wp_add_ssh), subtitle = uiContext.getString(R.string.wp_add_ssh_sub),
+                    ExpressiveListRow(0, 1, uiContext.getString(R.string.wp_add_ssh), subtitle = uiContext.getString(R.string.wp_add_ssh_sub),
                         onClick = { destination = "ssh" },
                         leading = { ExpressiveIconBadge(Icons.Outlined.Dns, container = scheme.tertiaryContainer, tint = scheme.onTertiaryContainer) })
                 }

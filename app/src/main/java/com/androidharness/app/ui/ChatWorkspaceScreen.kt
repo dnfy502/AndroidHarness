@@ -33,7 +33,6 @@ import com.androidharness.app.ui.chat.ChatScreen
 import com.androidharness.app.ui.chat.ChatViewModel
 import com.androidharness.app.ui.common.BiometricAuth
 import com.androidharness.app.ui.files.*
-import com.androidharness.app.ui.github.GitHubWorkspaceDialog
 import com.androidharness.app.ui.terminal.TerminalScreen
 import kotlinx.coroutines.launch
 import com.androidharness.app.ui.common.IconButton
@@ -78,7 +77,6 @@ fun ChatWorkspaceScreen(
     var toolsUsed by rememberSaveable { mutableStateOf(false) }
     var fraction by rememberSaveable { mutableFloatStateOf(0.62f) }
     var workspaceTools by remember(chatState.sessionId, project?.id) { mutableStateOf<WorkspaceToolMode?>(null) }
-    var githubProject by remember { mutableStateOf<Pair<String, String>?>(null) }
     val savedTools = rememberSaveableStateHolder()
     val keyboardRouter = LocalDesktopKeyboardRouter.current
     val keyboardOwner = remember { Any() }
@@ -89,12 +87,6 @@ fun ChatWorkspaceScreen(
         file = path; line = atLine ?: 0
     }
 
-    githubProject?.let { (id, name) ->
-        GitHubWorkspaceDialog(container, id, name, onOpenSettings = {
-            container.pendingSettingsScroll.value = "github"
-            guard.navigate(onOpenSettings)
-        }, onDismiss = { githubProject = null }, sessionId = chatState.sessionId)
-    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val windowWidth = maxWidth.value
         val fontScale = LocalDensity.current.fontScale
@@ -119,7 +111,6 @@ fun ChatWorkspaceScreen(
             panelOpen = false
             compactOpen = false
         }
-        fun openGitHub() { project?.let { githubProject = it.id to it.name } }
         fun focusInput() {
             if (!wide) closePanel()
             scope.launch { withFrameNanos { }; inputFocus.requestFocus() }
@@ -142,8 +133,7 @@ fun ChatWorkspaceScreen(
                             event.isCtrlPressed && !event.isAltPressed && event.key == Key.L -> ::focusInput
                             event.isCtrlPressed && event.isAltPressed && event.key == Key.F -> { { showTool("Files") } }
                             event.isCtrlPressed && event.isAltPressed && event.key == Key.T -> { { showTool("Terminal") } }
-                            event.isCtrlPressed && event.isAltPressed && event.key == Key.G -> ::openGitHub
-                            event.key == Key.Escape && visible && githubProject == null -> { { guard.navigate(::closePanel) } }
+                            event.key == Key.Escape && visible -> { { guard.navigate(::closePanel) } }
                             else -> null
                         }
                         if (action == null) false else { if (event.type == KeyEventType.KeyUp) action(); true }

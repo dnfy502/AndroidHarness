@@ -75,7 +75,6 @@ internal object RunTips {
         RunTip("theme", R.string.tip_theme, page = SettingsPage.APPEARANCE, anchor = R.string.settings_anchor_dynamic_color),
         RunTip("subagents", R.string.tip_subagents, TipScope.CODE, SettingsPage.SUBAGENT, R.string.settings_anchor_subagent_model),
         RunTip("local_models", R.string.tip_local_models, page = SettingsPage.LOCAL_MODELS),
-        RunTip("github", R.string.tip_github, TipScope.CODE, SettingsPage.GITHUB),
         RunTip("live_updates", R.string.tip_live_updates, page = SettingsPage.BACKGROUND, anchor = R.string.settings_agent_live_updates,
             relevant = { !it.liveUpdatesEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA }),
         RunTip("iterations", R.string.tip_iterations, TipScope.CODE, SettingsPage.AGENT, R.string.settings_anchor_tool_iterations),

@@ -24,6 +24,8 @@ internal enum class SettingsPage(
     val keywords: String,
     /** False for pages that live inside a hub page (Coding) instead of the settings home. */
     val onHome: Boolean = true,
+    /** True for a page that stays routable but has no visible entry in settings. */
+    val hidden: Boolean = false,
 ) {
     LEARN(
         R.string.learn_title, R.string.learn_description, R.string.learn_group,
@@ -71,6 +73,7 @@ internal enum class SettingsPage(
         R.string.settings_page_github_desc,
         R.string.settings_group_integrations,
         "oauth login git pat token scopes import commit push preset automation",
+        hidden = true,
     ),
     CONNECTED_ACCOUNTS(
         R.string.settings_page_accounts_title,
@@ -311,7 +314,7 @@ internal val settingsHomePages = listOf(
     SettingsPage.PRIVACY, SettingsPage.BACKGROUND, SettingsPage.STORAGE,
     SettingsPage.BACKUP, SettingsPage.SYNC, SettingsPage.FTP_SERVER, SettingsPage.USAGE,
     SettingsPage.TROUBLESHOOTING, SettingsPage.PROVIDER_DEBUG, SettingsPage.SETUP, SettingsPage.UPDATES, SettingsPage.ABOUT,
-)
+).filterNot { it.hidden }
 
 /** Results grouped under their page's group, in the order the groups first appear. */
 internal fun settingsDisplayGroups(entries: List<SettingsSearchEntry>) =
@@ -331,12 +334,14 @@ private val homeSettingsEntries = settingsHomePages.map { page ->
 }
 
 /** All pages stay searchable, including the ones reached through the Coding hub. */
-private val searchableSettingsEntries = SettingsPage.entries.map { page ->
+private val searchableSettingsEntries = SettingsPage.entries.filterNot { it.hidden }.map { page ->
     SettingsSearchEntry(page.title, page.description, page, page.keywords, primary = true)
 }
 
 /** Every searchable entry: each page, then each setting inside one. */
-internal val allSettingsEntries: List<SettingsSearchEntry> by lazy { searchableSettingsEntries + settingsControlEntries }
+internal val allSettingsEntries: List<SettingsSearchEntry> by lazy {
+    (searchableSettingsEntries + settingsControlEntries).filterNot { it.page.hidden }
+}
 
 /**
  * Ranked search over [entries]. Titles and descriptions are resolved through
