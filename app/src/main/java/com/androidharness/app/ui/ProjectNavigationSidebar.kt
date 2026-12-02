@@ -115,9 +115,6 @@ internal fun ProjectNavigationSidebar(
     projectPins: Set<String> = emptySet(), projectArchives: Set<String> = emptySet(),
     onProjectAction: (WorkProjectEntity, SidebarProjectAction) -> Unit = { _, _ -> },
     workProjects: List<WorkProjectEntity> = emptyList(), onCreateProject: () -> Unit = {},
-    chatOnly: Boolean = false,
-    sectionSwitchEnabled: Boolean = true,
-    onSelectSection: (com.androidharness.app.data.ConversationKind) -> Unit = {},
     selectedChats: Set<String> = emptySet(),
     onSelectedChatsChange: (Set<String>) -> Unit = {},
     onSelectedChatsAction: (Set<String>, SidebarChatAction) -> Unit = { _, _ -> },
@@ -134,7 +131,7 @@ internal fun ProjectNavigationSidebar(
     var collapsedWorkspaces by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var showArchived by rememberSaveable { mutableStateOf(false) }
     var showSaved by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(projectsView, chatOnly) { showArchived = false; showSaved = false }
+    LaunchedEffect(projectsView) { showArchived = false; showSaved = false }
     // The Saved button only exists while something is saved, so leave its list rather than strand an empty one.
     LaunchedEffect(savedAnswers.isEmpty()) { if (savedAnswers.isEmpty()) showSaved = false }
     var toolsOpen by rememberSaveable { mutableStateOf(false) }
@@ -174,7 +171,7 @@ internal fun ProjectNavigationSidebar(
         Column(Modifier.fillMaxWidth().onSizeChanged { footerHeight = with(density) { it.height.toDp() } }
             .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!chatOnly) {
+            if (true) {
                 val turn by androidx.compose.animation.core.animateFloatAsState(if (toolsOpen) 180f else 0f,
                     androidx.compose.animation.core.spring(0.6f, 500f), label = "tools chevron")
                 val panelShape = RoundedCornerShape(if (toolsOpen) 26.dp else 22.dp)
@@ -260,10 +257,6 @@ internal fun ProjectNavigationSidebar(
                         }
                         ExpressiveIconButton(onClick = onCollapse) { Icon(Icons.AutoMirrored.Outlined.MenuOpen, uiContext.getString(R.string.ui_collapse_sidebar), Modifier.size(19.dp)) }
                     }
-                    com.androidharness.app.ui.chat.components.ConversationSectionSwitcher(
-                        com.androidharness.app.data.ConversationConfig(
-                            if (chatOnly) com.androidharness.app.data.ConversationKind.CHAT else com.androidharness.app.data.ConversationKind.CODE),
-                        sectionSwitchEnabled, onSelectSection)
                     Button(onClick = onNewChat, enabled = projectCreationEnabled,
                         colors = if (glass) ButtonDefaults.buttonColors(containerColor = androidx.compose.ui.graphics.Color.Transparent,
                             contentColor = scheme.onPrimaryContainer) else ButtonDefaults.buttonColors(containerColor = scheme.primaryContainer,
@@ -271,14 +264,8 @@ internal fun ProjectNavigationSidebar(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp).heightIn(min = 56.dp)
                             .then(if (glass) Modifier.harnessGlass(scheme.primaryContainer, RoundedCornerShape(20.dp)) else Modifier)) {
                         Icon(Icons.Outlined.EditNote, null, Modifier.size(21.dp)); Spacer(Modifier.width(10.dp))
-                        androidx.compose.animation.AnimatedContent(chatOnly, transitionSpec = {
-                            (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(180, 60)) +
-                                androidx.compose.animation.slideInVertically(androidx.compose.animation.core.spring(0.8f, 500f)) { it / 2 }) togetherWith
-                                androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(100))
-                        }, label = "new chat label") { chat ->
-                            Text(uiContext.getString(if (chat) R.string.settings_telegram_new_chat else R.string.conversation_new_code_chat),
-                                style = MaterialTheme.typography.titleSmall)
-                        }
+                        Text(uiContext.getString(R.string.settings_telegram_new_chat),
+                            style = MaterialTheme.typography.titleSmall)
                     }
                     }
                     if (!selecting || !short) {
@@ -289,7 +276,7 @@ internal fun ProjectNavigationSidebar(
                             .semantics { contentDescription = uiContext.getString(R.string.ui_search_chats_and_messages) },
                         decorationBox = { field ->
                             Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).harnessGlass(scheme.surfaceContainerHigh, CircleShape)
-                                .padding(start = 16.dp, end = if (query.isBlank() && !chatOnly) 12.dp else 0.dp, top = 4.dp, bottom = 4.dp),
+                                .padding(start = 16.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Outlined.Search, null, Modifier.size(18.dp), tint = scheme.onSurfaceVariant)
                                 Spacer(Modifier.width(8.dp))
@@ -303,12 +290,12 @@ internal fun ProjectNavigationSidebar(
                                 }
                             }
                         })
-                    if (chatOnly) SidebarCollectionButtons(
+                    SidebarCollectionButtons(
                         savedCount = savedAnswers.size, showSaved = showSaved, showArchived = showArchived,
                         onToggleSaved = { onQueryChange(""); showArchived = false; showSaved = !showSaved },
                         onToggleArchived = { onQueryChange(""); showSaved = false; showArchived = !showArchived },
                     )
-                    if (!chatOnly) Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),
+                    Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         SlidingSegmentedControl(
                             options = listOf(SegmentOption(uiContext.getString(R.string.ui_chats), Icons.Outlined.ChatBubbleOutline),
@@ -336,7 +323,7 @@ internal fun ProjectNavigationSidebar(
                 if (!short || selecting) Header()
                 val listDirection = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) -1 else 1
                 LazyColumn(Modifier.weight(1f).fillMaxWidth()
-                    .swapEntrance(chatOnly to projectsView, (if (chatOnly || !projectsView) 1 else -1) * listDirection),
+                    .swapEntrance(projectsView, (if (!projectsView) 1 else -1) * listDirection),
                     contentPadding = PaddingValues(top = 4.dp, bottom = 10.dp)) {
                     if (short && !selecting) item(key = "sidebar-header") { Header() }
                     if (query.isNotBlank()) {
@@ -421,29 +408,9 @@ internal fun ProjectNavigationSidebar(
                             items(grouped.pinned, key = { "pinned:${it.id}" }) { Chat(it, showProject = true) }
                         }
                         val recent = sessions.filter { it.id !in pinned && it.id !in archived }
-                        if (recent.isNotEmpty() && chatOnly) {
+                        if (recent.isNotEmpty()) {
                             item { SidebarSectionHeader(uiContext.getString(R.string.ui_recent_chats), true, null) }
                             items(recent, key = { "chat:${it.id}" }) { Chat(it, showProject = true) }
-                        } else if (recent.isNotEmpty()) {
-                            item { SidebarSectionHeader(uiContext.getString(R.string.conversation_recent_code_chats), true, null) }
-                            // One folding group per workspace, ordered by its newest chat.
-                            val byWorkspace = recent.groupBy { chat -> chat.projectId?.takeIf { id -> projects.any { it.id == id } } ?: "" }
-                            for ((workspaceId, chats) in byWorkspace) {
-                                val workspace = projects.firstOrNull { it.id == workspaceId }
-                                val open = workspaceId !in collapsedWorkspaces
-                                item(key = "workspace:$workspaceId") {
-                                    SidebarWorkspaceHeader(workspace, chats.size, open,
-                                        holdsSelection = !open && chats.any { it.id == selectedSession },
-                                        modifier = Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec())) {
-                                        collapsedWorkspaces = if (open) collapsedWorkspaces + workspaceId else collapsedWorkspaces - workspaceId
-                                    }
-                                }
-                                if (open) items(chats, key = { "chat:${it.id}" }) {
-                                    Box(Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec())) {
-                                        Chat(it, indented = true)
-                                    }
-                                }
-                            }
                         }
                         if (recent.isEmpty() && grouped.pinned.isEmpty()) item {
                             Text(uiContext.getString(R.string.ui_your_conversations_will_appear_here), Modifier.padding(20.dp),

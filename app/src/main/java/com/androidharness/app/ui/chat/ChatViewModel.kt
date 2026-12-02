@@ -74,7 +74,6 @@ data class UsageStats(
 sealed interface NavEvent {
     data object NewChat : NavEvent
     data class OpenSession(val id: String) : NavEvent
-    data class SelectSection(val kind: com.androidharness.app.data.ConversationKind) : NavEvent
 }
 
 enum class ModelSelectionTarget {
@@ -293,13 +292,12 @@ data class ChatUiState(
 class ChatViewModel(
     private val c: AppContainer,
     initialSessionId: String?,
-    initialKind: com.androidharness.app.data.ConversationKind = com.androidharness.app.data.ConversationKind.CODE,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
         ChatUiState(
             sessionId = initialSessionId,
-            conversation = com.androidharness.app.data.ConversationConfig(kind = initialKind),
+            conversation = com.androidharness.app.data.ConversationConfig(),
             conversationReady = initialSessionId == null,
             isLoadingMessages = initialSessionId != null,
         )
@@ -515,7 +513,7 @@ class ChatViewModel(
                     val store = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         val base = c.skills.forWorkspace(fs)
                         try {
-                            (if (_state.value.conversation.isChat) base else base.configured(c.configuration.load(fs))).freeze()
+                            (base.configured(c.configuration.load(fs))).freeze()
                         } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                         catch (_: Exception) { base.freeze() }
                     }
@@ -543,14 +541,6 @@ class ChatViewModel(
         // Messages come straight from the DB flow, RunManager writes them
         // during runs, so the UI is just a live mirror. A held streaming
         // bubble is released the moment its committed row arrives.
-        viewModelScope.launch {
-            // A finished plan persists on the session row, so re-arm the
-            // approval card when a chat is (re)opened after process death.
-            sessionIdFlow.filterNotNull().collect { sid ->
-                val persisted = runCatching { c.sessions.session(sid) }.getOrNull()?.pendingPlan
-                if (!persisted.isNullOrBlank()) c.runManager.seedPendingPlan(sid, persisted)
-            }
-        }
         viewModelScope.launch {
             sessionIdFlow.flatMapLatest { sid ->
                 if (sid == null) {
@@ -641,9 +631,6 @@ class ChatViewModel(
                             _state.update {
                                 it.copy(turnsWithCheckpoints = refreshCheckpoints(sid))
                             }
-                        }
-                        if (_state.value.dualPlanning && _state.value.mode == AgentMode.ACT) {
-                            _state.update { it.copy(dualPlanning = false) }
                         }
                     }
                     wasRunning = live.running
@@ -881,7 +868,7 @@ class ChatViewModel(
     fun send(typedText: String, steering: SteeringMode? = null): Boolean {
         // "fix the build /goal" works like "/goal fix the build". Chat mode only knows /btw.
         val moved = SlashCommands.moveTrailingCommand(typedText)
-        val rawText = if (!_state.value.conversation.isChat || SlashCommands.isSideQuestion(moved)) moved else typedText
+        val rawText = moved
         // Answered aside on the live context; never queued, injected or saved.
         if (SlashCommands.isSideQuestion(rawText)) return askAside(rawText.trim().removeRange(0, SlashCommands.SIDE_COMMAND.length))
         if (compactionJob?.isActive == true) {
@@ -893,7 +880,7 @@ class ChatViewModel(
         // File-only sends are legitimate: the attachments carry the message.
         if (trimmed.isEmpty() && _state.value.fileAttachments.isEmpty() && _state.value.attachments.isEmpty()) return false
 
-        val resolved = if (trimmed.startsWith("/") && !_state.value.conversation.isChat) {
+        val resolved = if (trimmed.startsWith("/")) {
             SlashCommands.resolve(
                 input = trimmed,
                 skillNames = chatSkills().slashNames(),
@@ -982,11 +969,8 @@ class ChatViewModel(
             -> Unit
         }
 
-        // /plan flips the header into Plan mode before the run starts, so the
-        // engine launches read-only (tool registry restricted to Plan schema).
-        if (resolved.kind == SlashCommands.Kind.PLAN) {
-            setMode(AgentMode.PLAN)
-        }
+        // /plan is handled after the when: mode flips, then the expanded
+        // command runs as an ordinary message.
 
         val agentText = resolved.agentText ?: return false
         val command = resolved.command
@@ -1178,7 +1162,7 @@ class ChatViewModel(
     private fun dispatchAgentText(agentText: String, steering: SteeringMode? = null): Boolean {
         val sid = sessionId
         if (sid != null && c.runManager.isRunning(sid)) {
-            if (_state.value.conversation.isChat && (_state.value.attachments.isNotEmpty() || _state.value.fileAttachments.isNotEmpty())) {
+            if (_state.value.attachments.isNotEmpty() || _state.value.fileAttachments.isNotEmpty()) {
                 _state.update { it.copy(error = c.appContext.getString(R.string.chat_attachment_wait_for_reply)) }
                 return false
             }
@@ -1600,7 +1584,7 @@ class ChatViewModel(
         val state = _state.value
         val draft = state.editDraft ?: return null
         if (draft.imports.isNotEmpty()) return c.appContext.getString(R.string.chat_attachment_resolve)
-        if (state.conversation.isChat && draft.images.isNotEmpty() && state.imageInputSupport() == false && !state.readImageText)
+        if (draft.images.isNotEmpty() && state.imageInputSupport() == false && !state.readImageText)
             return c.appContext.getString(R.string.chat_attachment_model_unsupported)
         return null
     }
@@ -1637,7 +1621,7 @@ class ChatViewModel(
     fun attachmentBlockReason(): String? {
         val state = _state.value
         if (state.attachmentImports.isNotEmpty()) return c.appContext.getString(R.string.chat_attachment_resolve)
-        if (state.conversation.isChat && state.attachments.isNotEmpty() && state.imageInputSupport() == false && !state.readImageText)
+        if (state.attachments.isNotEmpty() && state.imageInputSupport() == false && !state.readImageText)
             return c.appContext.getString(R.string.chat_attachment_model_unsupported)
         return null
     }
@@ -1661,10 +1645,7 @@ class ChatViewModel(
                 if (imageOnly || mime.startsWith("image/")) {
                     if (size != null && size > FileAttachments.IMAGE_BYTE_LIMIT) throw AttachmentProblem(
                         AttachmentImportStatus.TOO_LARGE, c.appContext.getString(R.string.chat_attachment_too_large))
-                    val keepOriginal = if (snapshot.conversationReady || snapshot.sessionId == null) snapshot.conversation.isChat
-                        else c.sessions.session(snapshot.sessionId)?.let {
-                            com.androidharness.app.data.ConversationConfig.decode(it.conversationJson).isChat
-                        } ?: snapshot.conversation.isChat
+                    val keepOriginal = true
                     val stored = c.images.import(uri, keepOriginal = keepOriginal) ?: throw IllegalStateException(c.appContext.getString(R.string.ui_could_not_load_that_image))
                     // Code mode also keeps the untouched original in the workspace, so shell tools
                     // (tesseract, python) can open it without the user saving it by hand.
@@ -1693,7 +1674,7 @@ class ChatViewModel(
                     val extracted = if (pdf) pdfExtract?.text?.takeIf { it.isNotBlank() }
                         else if (FileAttachments.isTextLike(name, mime)) {
                             try { readTextLimited(resolver, uri) }
-                            catch (problem: AttachmentProblem) { if (_state.value.conversation.isChat) throw problem else null }
+                            catch (problem: AttachmentProblem) { throw problem }
                         } else null
                     if (!active()) return@launch
                     if (extracted != null) {
@@ -1704,9 +1685,6 @@ class ChatViewModel(
                                 addFileAttachment(FileAttachment(name, mime, sizeLabel, extracted, null), target)
                             }
                         }
-                    } else if (_state.value.conversation.isChat) {
-                        throw AttachmentProblem(AttachmentImportStatus.UNSUPPORTED,
-                            c.appContext.getString(if (pdf) R.string.chat_attachment_pdf_unreadable else R.string.chat_file_requires_code))
                     } else copyAttachmentToWorkspace(resolver, uri, name, mime, size, id, target)
                 }
                 updateImports(target) { list -> list.filterNot { it.id == id } }
@@ -1995,7 +1973,7 @@ class ChatViewModel(
                 // until the user allowed it at its current content, unless the
                 // workspace's trust mode says otherwise. The dialog lists only what is
                 // new or changed.
-                if (workspaceMcpGate && !s0.conversation.isChat) {
+                if (workspaceMcpGate) {
                     val unapproved = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         val snapshot = c.configuration.load(runWorkspace)
                         pendingConfigFingerprint = c.mcp.approvalFingerprint(runWorkspace, snapshot)
@@ -2040,7 +2018,7 @@ class ChatViewModel(
                     apiKey = apiKey,
                     permissionMode = effectivePermissionMode(s0.conversation, c.settings.settings.first(),
                         boundSession?.let { c.sessions.session(it)?.workProjectId }),
-                    mode = if (s0.conversation.isChat) AgentMode.ACT else s0.mode,
+                    mode = AgentMode.ACT,
                     maxOutputTokens = localLimits?.output ?: s0.maxOutputTokens,
                     maxContextTokens = localLimits?.context ?: s0.maxContextTokens,
                     thinking = s0.thinkingLevel,
@@ -2118,74 +2096,6 @@ class ChatViewModel(
         c.runManager.stop(sid)
     }
 
-    fun requestSectionSwitch(kind: com.androidharness.app.data.ConversationKind): String? {
-        if (kind == _state.value.conversation.kind) return null
-        // The drawer covers the conversation's snackbar, so report this guard
-        // back to the navigation surface before dispatching the switch.
-        if (pendingAttachments.isNotEmpty() || pendingFileAttachments.isNotEmpty() || _state.value.attachmentImports.isNotEmpty())
-            return c.appContext.getString(R.string.chat_switch_attachments)
-        _navEvents.tryEmit(NavEvent.SelectSection(kind))
-        return null
-    }
-
-    fun prepareSectionSwitch(draft: String, onReady: () -> Unit) {
-        if (!_state.value.conversationReady || _state.value.conversationSaving || startingRun) return
-        if (pendingAttachments.isNotEmpty() || pendingFileAttachments.isNotEmpty() || _state.value.attachmentImports.isNotEmpty()) {
-            _state.update { it.copy(error = c.appContext.getString(R.string.chat_switch_attachments)) }
-            return
-        }
-        _state.update { it.copy(conversationSaving = true) }
-        viewModelScope.launch {
-            try {
-                val sid = ensureSession()
-                val config = com.androidharness.app.data.ConversationConfig.decode(c.sessions.session(sid)?.conversationJson)
-                c.sessions.saveConversation(sid, config.copy(draftText = draft))
-                onReady()
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { _state.update { it.copy(error = e.message) } }
-            finally { _state.update { it.copy(conversationSaving = false) } }
-        }
-    }
-
-    fun continueInCode(projectId: String) {
-        if (_state.value.busy || startingRun || _state.value.conversationSaving) return
-        _state.update { it.copy(conversationSaving = true) }
-        viewModelScope.launch {
-            try {
-                val codeId = c.sessions.continueInCode(ensureSession(), projectId)
-                // The workspace picked for the handoff is the latest choice for new Code chats too.
-                c.workspace.setActiveProject(projectId)
-                _navEvents.emit(NavEvent.OpenSession(codeId))
-            }
-            catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { _state.update { it.copy(error = e.message) } }
-            finally { _state.update { it.copy(conversationSaving = false) } }
-        }
-    }
-
-    fun startAgentChat(profile: com.androidharness.app.data.ChatAgentProfile, draft: String, onOpened: () -> Unit = {}) {
-        if (!_state.value.conversationReady || _state.value.conversationSaving || startingRun || _state.value.busy) return
-        if (pendingAttachments.isNotEmpty() || pendingFileAttachments.isNotEmpty() || _state.value.attachmentImports.isNotEmpty()) {
-            _state.update { it.copy(error = c.appContext.getString(R.string.chat_switch_attachments)) }; return
-        }
-        draftSaveJob?.cancel()
-        _state.update { it.copy(conversationSaving = true) }
-        viewModelScope.launch {
-            try {
-                if (sessionId != null || draft.isNotBlank()) {
-                    val sid = ensureSession()
-                    val config = com.androidharness.app.data.ConversationConfig.decode(c.sessions.session(sid)?.conversationJson)
-                    c.sessions.saveConversation(sid, config.copy(draftText = draft))
-                }
-                val id = c.startChatAgent(profile)
-                onOpened()
-                _navEvents.emit(NavEvent.OpenSession(id))
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { _state.update { it.copy(error = e.message) } }
-            finally { _state.update { it.copy(conversationSaving = false) } }
-        }
-    }
-
     /** Persists this chat's instructions, personalization switch, and image appetite. */
     fun setChatSettings(
         instructions: String,
@@ -2194,7 +2104,7 @@ class ChatViewModel(
         useGlobalInstructions: Boolean = _state.value.conversation.useGlobalInstructions,
         onSaved: () -> Unit = {},
     ) {
-        if (!_state.value.conversationReady || _state.value.conversationSaving || !_state.value.conversation.isChat) return
+        if (!_state.value.conversationReady || _state.value.conversationSaving) return
         val current = _state.value.conversation
         val updated = current.copy(
             instructions = instructions.trim()
@@ -2229,72 +2139,10 @@ class ChatViewModel(
         )
     }
 
-    fun setMode(mode: AgentMode) {
-        if (_state.value.mode == mode && !_state.value.dualPlanning) return
-        val wasDual = _state.value.dualPlanning
-        _state.update { it.copy(mode = mode, dualPlanning = false).withCurrentAction() }
-        if (wasDual) {
-            _state.update { it.copy(modeToast = "Dual planning off: ${if (mode == AgentMode.PLAN) c.appContext.getString(R.string.ui_plan_mode) else c.appContext.getString(R.string.ui_act_mode)}") }
-        } else {
-            announceMode(mode)
-        }
-    }
-
-    fun toggleDualPlanning() {
-        val s = _state.value
-        if (s.dualPlanning) {
-            _state.update { it.copy(dualPlanning = false, mode = AgentMode.ACT).withCurrentAction() }
-            _state.update { it.copy(modeToast = c.appContext.getString(R.string.ui_dual_planning_off)) }
-            return
-        }
-
-        val planModel = s.planningModel?.takeIf { it.isNotBlank() }
-            ?: s.providers.firstOrNull { it.id == s.planningProviderId }?.model
-            ?: s.activeProvider?.model
-        val execModel = s.executionModel?.takeIf { it.isNotBlank() }
-            ?: s.providers.firstOrNull { it.id == s.executionProviderId }?.model
-            ?: s.activeProvider?.model
-
-        if (planModel == null && execModel == null) {
-            _state.update { it.copy(modeToast = c.appContext.getString(R.string.ui_configure_dual_planning_models_in_settings_first)) }
-            return
-        }
-
-        val planName = planModel?.substringAfterLast('/') ?: "default"
-        val execName = execModel?.substringAfterLast('/') ?: "default"
-
-        _state.update {
-            it.copy(
-                dualPlanning = true,
-                mode = AgentMode.PLAN,
-            ).withCurrentAction()
-        }
-        _state.update { it.copy(modeToast = c.appContext.getString(R.string.ui_dual_planning_on, (planName).toString(), (execName).toString())) }
-    }
-
-    /** Approve the plan produced by a PLAN-mode run and execute it. */
-    fun executePendingPlan() {
-        val sid = sessionId ?: return
-        c.runManager.clearPendingPlan(sid)
-        _state.update { it.copy(mode = AgentMode.ACT, pendingPlan = null).withCurrentAction() }
-        startRun("The plan above is approved. Execute it step by step now.")
-    }
-
-    private fun announceMode(mode: AgentMode) {
-        val label = if (mode == AgentMode.PLAN) c.appContext.getString(R.string.ui_plan_mode) else c.appContext.getString(R.string.ui_act_mode)
-        _state.update { it.copy(modeToast = label) }
-    }
-
     fun clearModeToast() {
         if (_state.value.modeToast != null) {
             _state.update { it.copy(modeToast = null) }
         }
-    }
-
-    /** The one-time planning-models dialog was dismissed (either button). */
-    fun dismissPlanningPromo() {
-        _state.update { it.copy(showPlanningPromo = false) }
-        viewModelScope.launch { c.settings.setPlanningModelsPromoSeen(true) }
     }
 
     /** User tapped fork on an assistant message. Shows promo if not seen yet, otherwise forks. */
@@ -2358,21 +2206,6 @@ class ChatViewModel(
             } catch (e: Exception) {
                 _state.update { it.copy(error = c.appContext.getString(R.string.ui_fork_failed, (e.message).toString())) }
             }
-        }
-    }
-
-    fun discardPendingPlan() {
-        val sid = sessionId ?: return
-        c.runManager.clearPendingPlan(sid)
-        // Clear the persisted copy on this scope: the plan-seeding collector
-        // shares it, so the card cannot be resurrected by a session switch.
-        viewModelScope.launch { runCatching { c.sessions.setPendingPlan(sid, null) } }
-        _state.update {
-            it.copy(
-                pendingPlan = null,
-                dualPlanning = false,
-                mode = AgentMode.ACT,
-            ).withCurrentAction()
         }
     }
 
@@ -2543,7 +2376,7 @@ class ChatViewModel(
     }
 
     fun retryLatestResponse(retryModel: com.androidharness.app.data.ModelShortcut? = null) {
-        if (_state.value.busy || !_state.value.conversation.isChat) return
+        if (_state.value.busy) return
         val question = _state.value.messages.lastOrNull { it.role == Role.USER } ?: return
         editAndResend(question, question.text, retryModel)
     }
@@ -2897,8 +2730,8 @@ class ChatViewModel(
         private const val DEFAULT_RATE_LIMIT_WAIT_SECONDS = 15L
         private const val MAX_RATE_LIMIT_WAIT_SECONDS = 120L
 
-        fun factory(container: AppContainer, sessionId: String?, kind: com.androidharness.app.data.ConversationKind = com.androidharness.app.data.ConversationKind.CODE) = viewModelFactory {
-            initializer { ChatViewModel(container, sessionId, kind) }
+        fun factory(container: AppContainer, sessionId: String?) = viewModelFactory {
+            initializer { ChatViewModel(container, sessionId) }
         }
     }
 }

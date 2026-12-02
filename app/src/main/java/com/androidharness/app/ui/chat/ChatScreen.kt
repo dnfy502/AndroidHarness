@@ -207,7 +207,6 @@ fun ChatScreen(
     onOpenSettings: () -> Unit = {},
     onNavigateToSession: (sessionId: String) -> Unit = {},
     searchMessageId: String? = null,
-    onSelectSection: (com.androidharness.app.data.ConversationKind) -> Unit = {},
     onNavigateToMessage: (String, String?) -> Unit = { sid, _ -> onNavigateToSession(sid) },
 ) {
     ChatAppearance {
@@ -217,9 +216,9 @@ fun ChatScreen(
             AppSettings(harnessCanvas = com.androidharness.app.ui.theme.HarnessCanvasMemory.settings ?: com.androidharness.app.data.HarnessCanvasSettings())
         })
         val conversation by viewModel.state.collectAsStateWithLifecycle()
-        com.androidharness.app.ui.theme.HarnessCanvasBackdrop(appearance.harnessCanvas, conversation.conversation.isChat, Modifier.fillMaxSize()) {
+        com.androidharness.app.ui.theme.HarnessCanvasBackdrop(appearance.harnessCanvas, Modifier.fillMaxSize()) {
         ChatScreenContent(viewModel, onOpenDrawer, onOpenFile, onNewChat, onOpenTerminal,
-            onOpenFiles, onOpenSubagent, onOpenSettings, onNavigateToSession, searchMessageId, onSelectSection, onNavigateToMessage)
+            onOpenFiles, onOpenSubagent, onOpenSettings, onNavigateToSession, searchMessageId, onNavigateToMessage)
         }
     }
 }
@@ -237,7 +236,6 @@ private fun ChatScreenContent(
     onOpenSettings: () -> Unit = {},
     onNavigateToSession: (sessionId: String) -> Unit = {},
     searchMessageId: String? = null,
-    onSelectSection: (com.androidharness.app.data.ConversationKind) -> Unit = {},
     onNavigateToMessage: (String, String?) -> Unit = { sid, _ -> onNavigateToSession(sid) },
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
@@ -260,7 +258,7 @@ private fun ChatScreenContent(
     }.collectAsStateWithLifecycle(initialValue = emptySet())
     val conversationStart = state.conversationReady && !state.isLoadingMessages &&
         state.messages.isEmpty() && !state.busy && state.streamingText == null
-    val showChatStartControls = state.conversation.isChat && conversationStart
+    val showChatStartControls = conversationStart
     var addingStartWorkspace by remember { mutableStateOf(false) }
     // The system folder picker for the add sheet's "System picker" choice.
     val startFolderPicker = androidx.activity.compose.rememberLauncherForActivityResult(
@@ -277,35 +275,18 @@ private fun ChatScreenContent(
             onSelected = viewModel::chooseStartWorkspace,
             activateWorkspace = state.sessionId == null)
     }
-    // Code gets a workspace picker in the same place, with a way to add another workspace.
-    val startWorkspaces by remember(state.conversation.isChat) {
-        if (state.conversation.isChat) kotlinx.coroutines.flow.flowOf(emptyList()) else viewModel.workspaces
-    }.collectAsStateWithLifecycle(initialValue = emptyList())
-    val startProject by remember(state.sessionId, state.conversation.isChat) {
-        if (state.conversation.isChat) kotlinx.coroutines.flow.flowOf(null)
-        else viewModel.container.workspace.workProjectForChat(state.sessionId)
-    }.collectAsStateWithLifecycle(initialValue = null)
-    val startSelection by remember(state.sessionId, state.conversation.isChat) {
-        if (state.conversation.isChat) kotlinx.coroutines.flow.flowOf(null)
-        else viewModel.container.workspace.selectionForChat(state.sessionId)
-    }.collectAsStateWithLifecycle(initialValue = null)
+    // A workspace picker at the start, with a way to add another workspace.
+    val startWorkspaces by remember(state.sessionId) { viewModel.workspaces }
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val startProject by remember(state.sessionId) { viewModel.container.workspace.workProjectForChat(state.sessionId) }
+        .collectAsStateWithLifecycle(initialValue = null)
+    val startSelection by remember(state.sessionId) { viewModel.container.workspace.selectionForChat(state.sessionId) }
+        .collectAsStateWithLifecycle(initialValue = null)
     // Project chats and multi-folder chats keep their own access, edited from the workspace sheet.
-    val showCodeWorkspacePicker = !state.conversation.isChat && conversationStart && startWorkspaces.isNotEmpty() &&
+    val showCodeWorkspacePicker = conversationStart && startWorkspaces.isNotEmpty() &&
         startProject == null && (startSelection?.grants?.size ?: 1) <= 1
     val effectiveImageFrequency = com.androidharness.app.core.ChatExperience
         .effectiveImageFrequency(state.conversation.imageFrequency, globalSettings.chatImageFrequency)
-    var showCodeHandoff by remember(state.sessionId) { mutableStateOf(false) }
-    val codeHandoff = remember(state.conversation.isChat, state.messages) {
-        if (state.conversation.isChat) com.androidharness.app.core.ChatExperience.codeHandoffOffer(state.messages) else null
-    }
-    if (showCodeHandoff) {
-        val projects by viewModel.container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
-        com.androidharness.app.ui.chat.components.ChatCodeHandoffSheet(
-            projects = projects, initialProjectId = viewModel.activeWorkspace.value?.id,
-            enabled = !state.busy && !state.conversationSaving,
-            onDismiss = { showCodeHandoff = false },
-            onContinue = { projectId -> viewModel.continueInCode(projectId); showCodeHandoff = false })
-    }
     val ttsState by viewModel.container.tts.state.collectAsStateWithLifecycle()
     var ttsTermsError by remember { mutableStateOf<TtsError?>(null) }
     LaunchedEffect(Unit) {
@@ -348,8 +329,8 @@ private fun ChatScreenContent(
     val imageSources = remember(state.messages) {
         com.androidharness.app.core.ChatActivityPresentation.imageSources(state.messages)
     }
-    val responseImages = remember(state.messages, state.conversation.isChat) {
-        if (state.conversation.isChat) com.androidharness.app.core.ChatResponseImages.available(state.messages) else null
+    val responseImages = remember(state.messages) {
+        com.androidharness.app.core.ChatResponseImages.available(state.messages)
     }
     var viewerImageUrl by remember { mutableStateOf<String?>(null) }
     viewerImageUrl?.let { imageUrl ->
@@ -449,10 +430,10 @@ private fun ChatScreenContent(
         }
     }
 
-    // Only the chosen, fully loaded regular Chat may claim a share. Outgoing Code
-    // screens can remain composed during navigation, so section gating is essential.
-    LaunchedEffect(state.sessionId, state.conversationReady, state.conversation.isChat, draftRestored) {
-        if (!state.conversationReady || !state.conversation.isChat || !draftRestored) return@LaunchedEffect
+    // Only the chosen, fully loaded regular conversation may claim a share. Outgoing
+    // screens can remain composed during navigation, so the session check is essential.
+    LaunchedEffect(state.sessionId, state.conversationReady, draftRestored) {
+        if (!state.conversationReady || !draftRestored) return@LaunchedEffect
         viewModel.container.pendingShare.filterNotNull().collect { share ->
             if (share.isFor(state.sessionId, state.conversation) &&
                 viewModel.container.pendingShare.compareAndSet(share, null)) {
@@ -488,29 +469,6 @@ private fun ChatScreenContent(
             prompts = prompts,
             onContinue = { allowed, trustAll -> viewModel.approveWorkspaceMcp(allowed, trustAll) },
             onNotNow = { viewModel.denyWorkspaceMcp() },
-        )
-    }
-
-    if (state.showPlanningPromo) {
-        AlertDialog(
-            onDismissRequest = { viewModel.dismissPlanningPromo() },
-            title = { Text(uiContext.getString(R.string.ui_two_models_one_for_planning_one_for)) },
-            text = {
-                Text(
-                    uiContext.getString(R.string.ui_you_can_now_configure_two_models_separately) +
-                        uiContext.getString(R.string.ui_and_one_that_takes_over_once_you),
-                )
-            },
-            confirmButton = {
-                Button(onClick = {
-                    viewModel.dismissPlanningPromo()
-                    viewModel.container.pendingSettingsScroll.value = "planning"
-                    onOpenSettings()
-                }) { Text(uiContext.getString(R.string.ui_configure)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.dismissPlanningPromo() }) { Text(uiContext.getString(R.string.settings_action_close)) }
-            },
         )
     }
 
@@ -570,8 +528,6 @@ private fun ChatScreenContent(
     // Chosen checkpoint awaiting confirmation with a per-file preview.
     var confirmRewindTurn by remember { mutableStateOf<String?>(null) }
     var showChatSettings by rememberSaveable(viewModel) { mutableStateOf(false) }
-    var showChatAgents by rememberSaveable(viewModel) { mutableStateOf(false) }
-    var newAgentId by rememberSaveable(viewModel) { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     fun openHistoryMatch(hit: com.androidharness.app.core.ChatHistoryMatch) {
         scope.launch {
@@ -604,26 +560,6 @@ private fun ChatScreenContent(
         }
     }
 
-    fun chooseChatAgent(agent: com.androidharness.app.data.ChatAgentProfile?) {
-        if (agent != null) viewModel.startAgentChat(agent, composerValue.text)
-        else viewModel.prepareSectionSwitch(composerValue.text, onNewChat)
-    }
-    newAgentId?.let { id ->
-        val initial = remember(id) { com.androidharness.app.data.ChatAgentProfile(id = id) }
-        com.androidharness.app.ui.chat.components.ChatAgentEditor(viewModel.container, initial,
-            onDismiss = { newAgentId = null }, onSaved = {
-                newAgentId = null
-                scope.launch {
-                    viewModel.container.settings.settings.first().chatAgents.firstOrNull { it.id == id }?.let(::chooseChatAgent)
-                }
-            })
-    }
-
-    if (showChatAgents) com.androidharness.app.ui.chat.components.ChatAgentsSheet(viewModel.container,
-        onDismiss = { showChatAgents = false },
-        onStart = { agent -> viewModel.startAgentChat(agent, composerValue.text) { showChatAgents = false } },
-        onRegularChat = { viewModel.prepareSectionSwitch(composerValue.text) { showChatAgents = false; onNewChat() } })
-
     val latestUserTurnId = state.messages.lastOrNull { it.role == Role.USER }?.turnId
     // Follow new content until the reader scrolls away.
     var showJumpToLatest by remember(state.sessionId) { mutableStateOf(false) }
@@ -641,8 +577,8 @@ private fun ChatScreenContent(
     // reply vanished mid-read and the turn looked cut off.
     var withdrawnDraft by remember(state.sessionId, state.currentTurnId) { mutableStateOf<String?>(null) }
     val lastLiveText = remember(state.sessionId, state.currentTurnId) { arrayOf("") }
-    val liveChatText = if (state.conversation.isChat && state.busy) state.streamingText.orEmpty() else ""
-    val turnHasFinalAnswer = state.conversation.isChat && state.currentTurnId != null && state.messages.any {
+    val liveChatText = if (state.busy) state.streamingText.orEmpty() else ""
+    val turnHasFinalAnswer = state.currentTurnId != null && state.messages.any {
         it.turnId == state.currentTurnId && it.role == Role.ASSISTANT && it.toolCalls.isEmpty() && it.text.isNotBlank()
     }
     SideEffect {
@@ -678,8 +614,7 @@ private fun ChatScreenContent(
     // new line of a streaming answer, and reading it here would recompose the
     // whole screen and restart the scroll effects on each one.
     val chatTrailingSpace = remember(state.sessionId, latestUserTurnId) { androidx.compose.runtime.mutableIntStateOf(0) }
-    val isChatList = state.conversation.isChat
-    val liveTail = remember(chatTrailingSpace, isChatList) { { if (isChatList) chatTrailingSpace.intValue else 0 } }
+    val liveTail = remember(chatTrailingSpace) { { chatTrailingSpace.intValue } }
     val chatGapPx = with(density) { 12.dp.roundToPx() }
     val chatPaddingPx = with(density) { 48.dp.roundToPx() }
     fun remainingTurnSpace(keys: List<Any>): Int =
@@ -747,7 +682,6 @@ private fun ChatScreenContent(
                 viewModel.setChatSettings(text, enabled, frequency, inherit, onSaved = { showChatSettings = false })
             },
             onDismiss = { showChatSettings = false },
-            onOpenAgents = { showChatSettings = false; showChatAgents = true },
         )
     }
     if (showChatSources) {
@@ -842,7 +776,7 @@ private fun ChatScreenContent(
             onRefreshCatalog = viewModel::refreshCatalog,
             onAddCustomModel = viewModel::addCustomModel,
             onDeleteCustomModel = viewModel::deleteCustomModel,
-            sameModelAcrossChats = state.sameModelAcrossChats.takeIf { state.conversation.agent == null },
+            sameModelAcrossChats = state.sameModelAcrossChats,
             onModelScopeChange = viewModel::setSameModelAcrossChats,
             modelScopeEnabled = state.modelSelectionReady && !state.modelSelectionBusy,
             fallbackSummary = when (state.taskControl.fallbackMode) {
@@ -1047,7 +981,7 @@ private fun ChatScreenContent(
         com.androidharness.app.ui.chat.components.EditMessageSheet(
             draft = draft,
             imageDir = viewModel.container.images.imagesDir,
-            imageSupport = if (state.conversation.isChat) state.imageInputSupport() else true,
+            imageSupport = state.imageInputSupport(),
             imagesAsText = state.readImageText,
             canResend = !state.busy && viewModel.editResendRequest() != null,
             onTextChange = viewModel::setEditText,
@@ -1281,17 +1215,11 @@ private fun ChatScreenContent(
         onWaitAndResume = viewModel::resumeAfterRateLimit,
     )
 
-    val selectSection by androidx.compose.runtime.rememberUpdatedState(onSelectSection)
     LaunchedEffect(viewModel) {
         viewModel.navEvents.collect { event ->
             when (event) {
                 is NavEvent.NewChat -> onNewChat()
                 is NavEvent.OpenSession -> onNavigateToSession(event.id)
-                is NavEvent.SelectSection -> viewModel.prepareSectionSwitch(composerValue.text) {
-                    sectionFocus.clearFocus(force = true)
-                    scheduleKeyboard?.hide()
-                    selectSection(event.kind)
-                }
             }
         }
     }
@@ -1305,7 +1233,7 @@ private fun ChatScreenContent(
         if (turnId == lastAnchoredTurnId) return@LaunchedEffect
         lastAnchoredTurnId = turnId
         returnToQuestion = true
-        pinnedToBottom = !state.conversation.isChat
+        pinnedToBottom = false
         withFrameNanos { }
         if (pinnedToBottom) listState.scrollToEnd(liveTail()) { pinnedToBottom && !gestureActive.value }
         else if (returnToQuestion && !gestureActive.value) userItemIndexes[turnId]?.let { listState.scrollToItem(it) }
@@ -1329,7 +1257,7 @@ private fun ChatScreenContent(
     LaunchedEffect(state.busy, latestUserTurnId) {
         val finished = chatWasBusy && !state.busy
         chatWasBusy = state.busy
-        if (!finished || !state.conversation.isChat || !returnToQuestion || findOpen || searchMessageId != null) return@LaunchedEffect
+        if (!finished || !returnToQuestion || findOpen || searchMessageId != null) return@LaunchedEffect
         val turnId = latestUserTurnId ?: return@LaunchedEffect
         pinnedToBottom = false
         withFrameNanos { }
@@ -1553,7 +1481,7 @@ private fun ChatScreenContent(
         com.androidharness.app.ui.chat.components.LocalChatHistoryLinks provides historyLinks,
         LocalHarnessGlassChromeBackdrop provides glassChrome,
         LocalChatDetailScroll provides detailScroll,
-        com.androidharness.app.ui.chat.rich.LocalResponseFileOpen provides (if (state.conversation.isChat) null else onOpenFile),
+        com.androidharness.app.ui.chat.rich.LocalResponseFileOpen provides onOpenFile,
         com.androidharness.app.ui.chat.rich.LocalResponseContext provides { title, context ->
             attachedConceptJson = null
             attachedResponseJson = ResponseAttachment(title.take(100), context.take(1500)).encode()
@@ -1600,17 +1528,11 @@ private fun ChatScreenContent(
                     !state.modelSelectionReady -> uiContext.getString(R.string.ui_loading_model)
                     currentProvider == null && !state.sameModelAcrossChats -> uiContext.getString(R.string.ui_choose_a_model_for_this_chat)
                     currentProvider == null -> uiContext.getString(R.string.ui_add_a_provider_to_get_started)
-                    state.dualPlanning && state.mode == AgentMode.PLAN ->
-                        "$headerModel (Plan)"
-                    state.dualPlanning && state.mode == AgentMode.ACT ->
-                        "$headerModel (Exec)"
                     else -> headerModel ?: currentProvider.name
                 },
                 modelScopeLabel = if (state.sameModelAcrossChats) null else uiContext.getString(R.string.ui_this_chat),
                 searchDepth = state.searchDepth,
                 onSetSearchDepth = viewModel::setSearchDepth,
-                mode = state.mode,
-                dualPlanning = state.dualPlanning,
                 thinkingLevel = thinking?.level ?: state.thinkingLevel,
                 thinkingResolved = thinking,
                 onCustomizeThinking = currentProvider?.let { provider -> {
@@ -1636,18 +1558,16 @@ private fun ChatScreenContent(
                 onOpenTerminal = onOpenTerminal,
                 onSetThinking = viewModel::setThinkingLevel,
                 onSetPermission = viewModel::setPermissionMode,
-                onSetMode = viewModel::setMode,
-                onToggleDualPlanning = viewModel::toggleDualPlanning,
                 onOpenContext = { showContext = true },
                 onOpenChatSettings = { showChatSettings = true },
                 onOpenSources = { chatSources = null; showChatSources = true },
                 chatPinned = state.sessionId in globalSettings.pinnedSessions,
                 chatArchived = state.sessionId in globalSettings.archivedSessions,
-                onToggleChatPin = state.sessionId?.takeIf { state.conversation.isChat }?.let { sid -> {
+                onToggleChatPin = state.sessionId?.let { sid -> {
                     scope.launch { viewModel.container.settings.setPinned(sid, sid !in globalSettings.pinnedSessions) }
                     Unit
                 } },
-                onToggleChatArchive = state.sessionId?.takeIf { state.conversation.isChat }?.let { sid -> {
+                onToggleChatArchive = state.sessionId?.let { sid -> {
                     scope.launch {
                         val wasArchived = sid in globalSettings.archivedSessions
                         viewModel.container.settings.setArchived(sid, !wasArchived)
@@ -1679,20 +1599,11 @@ private fun ChatScreenContent(
                     com.androidharness.app.ui.chat.components.ChatPersonalizationDropdown(
                         personalized = state.conversation.personalizationEnabled,
                         enabled = !state.conversationSaving,
-                        modifier = if (state.conversation.agent != null) Modifier.weight(1f) else Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         onSelect = { enabled ->
                             viewModel.setChatSettings(state.conversation.instructions, enabled, state.conversation.imageFrequency)
                         },
                     )
-                    state.conversation.agent?.let { agent ->
-                        com.androidharness.app.ui.chat.components.ChatAgentDropdown(
-                            selected = agent, agents = globalSettings.chatAgents,
-                            enabled = !state.busy && !state.conversationSaving,
-                            onSelect = ::chooseChatAgent,
-                            onCreate = { newAgentId = java.util.UUID.randomUUID().toString() },
-                            onManage = { showChatAgents = true }, modifier = Modifier.weight(1f),
-                        )
-                    }
                 }
             }
             if (showCodeWorkspacePicker) {
@@ -1809,12 +1720,11 @@ private fun ChatScreenContent(
                     completedTurnActivities(state.messages)
                 }
                 // Code feed: runs of read-only steps fold into one explore card while a turn works.
-                val codePlan = remember(state.messages, state.conversation.isChat) {
-                    if (state.conversation.isChat) com.androidharness.app.agent.CodeActivityGroups.Plan.EMPTY
-                    else com.androidharness.app.agent.CodeActivityGroups.plan(state.messages)
+                val codePlan = remember(state.messages) {
+                    com.androidharness.app.agent.CodeActivityGroups.plan(state.messages)
                 }
-                val chatTurns = remember(state.messages, state.conversation.isChat) {
-                    if (state.conversation.isChat) state.messages.groupBy { it.turnId } else emptyMap()
+                val chatTurns = remember(state.messages) {
+                    state.messages.groupBy { it.turnId }
                 }
                 // The answer places past chat cards itself with a chats block. When it found chats
                 // and placed none, the ones it settled on go under the finished answer, so cards
@@ -1858,12 +1768,11 @@ private fun ChatScreenContent(
                 val appSettings by viewModel.container.settings.settings
                     .collectAsStateWithLifecycle(initialValue = AppSettings())
                 val rumblePlayer = rememberRumble(appSettings.rumbleStyle)
-                val rumbleInScope by androidx.compose.runtime.rememberUpdatedState(
-                    if (state.conversation.isChat) appSettings.rumbleInChat else appSettings.rumbleInCode)
+                val rumbleInScope by androidx.compose.runtime.rememberUpdatedState(appSettings.rumbleInChat)
                 val rumble = remember(rumblePlayer) { { cue: RumbleCue -> if (rumbleInScope) rumblePlayer(cue) } }
                 val rumbleBreath = rememberRumbleFlow(appSettings.rumbleStyle)
-                // Chat only: prose streaming in breathes one way, a rich visual being written another.
-                val flowing = state.conversation.isChat && state.busy && !state.streamingCommitted && !state.streamingText.isNullOrBlank()
+                // Prose streaming in breathes one way, a rich visual being written another.
+                val flowing = state.busy && !state.streamingCommitted && !state.streamingText.isNullOrBlank()
                 val streamingVisual = flowing && remember(state.streamingText) {
                     RichResponse.isBuildingVisual(ChatRichResponse.normalize(state.streamingText.orEmpty(), true))
                 }
@@ -1874,7 +1783,7 @@ private fun ChatScreenContent(
                 }
                 RumbleDirector(busy = state.busy, failed = state.error != null,
                     waitingPrompt = state.pendingApproval ?: state.pendingQuestion,
-                    runningCalls = state.runningCalls, codeTools = !state.conversation.isChat, play = rumble,
+                    runningCalls = state.runningCalls, codeTools = false, play = rumble,
                     flow = rumbleFlowPhase, breathe = rumbleBreath)
                 var autoSpokenIds by remember { mutableStateOf<Set<String>>(emptySet()) }
                 LaunchedEffect(appSettings.ttsAlwaysSpeak, state.sessionId) {
@@ -1953,18 +1862,16 @@ private fun ChatScreenContent(
                             ) {
                                 if (key == "search-target") searchItemIndex.value = nextItemIndex
                                 nextItemIndex++
-                                val measureTurn = state.conversation.isChat && latestTurnStarted
+                                val measureTurn = latestTurnStarted
                                 if (measureTurn) latestTurnKeys += key
                                 item(key = key, contentType = contentType) {
-                                    if (state.conversation.isChat) {
-                                        val itemScope = this
-                                        Box(Modifier.onSizeChanged {
-                                            if (measureTurn) {
-                                                chatItemHeights[key] = it.height
-                                                chatTrailingSpace.intValue = remainingTurnSpace(latestTurnKeys) + chatGapPx
-                                            }
-                                        }) { content(itemScope) }
-                                    } else content()
+                                    val itemScope = this
+                                    Box(Modifier.onSizeChanged {
+                                        if (measureTurn) {
+                                            chatItemHeights[key] = it.height
+                                            chatTrailingSpace.intValue = remainingTurnSpace(latestTurnKeys) + chatGapPx
+                                        }
+                                    }) { content(itemScope) }
                                 }
                             }
                             // One composition path keeps the disclosure and its inner scroll
@@ -2009,18 +1916,7 @@ private fun ChatScreenContent(
                                             fadeOutSpec = com.androidharness.app.ui.theme.fastEffectsSpec(),
                                         ),
                                         hasProvider = state.activeProvider != null,
-                                        chatOnly = state.conversation.isChat,
-                                        agent = state.conversation.agent,
-                                        agentSetup = {
-                                            com.androidharness.app.ui.chat.components.ChatAgentDropdown(
-                                                selected = null, agents = globalSettings.chatAgents,
-                                                enabled = !state.busy && !state.conversationSaving,
-                                                onSelect = ::chooseChatAgent,
-                                                onCreate = { newAgentId = java.util.UUID.randomUUID().toString() },
-                                                onManage = { showChatAgents = true },
-                                                modifier = Modifier.fillMaxWidth(), setupCard = true,
-                                            )
-                                        },
+                                        chatOnly = false,
                                         onAddProvider = { addProviderInitially = true; activeProviderManagerTarget = ModelSelectionTarget.ACTIVE },
                                     )
                                 }
@@ -2043,7 +1939,7 @@ private fun ChatScreenContent(
                                 ) {
                                     Column(Modifier.padding(12.dp)) {
                                         Text(uiContext.getString(R.string.ui_search_result), style = MaterialTheme.typography.labelMedium)
-                                        if (!state.conversation.isChat && (message.role == Role.TOOL || message.role == Role.SYSTEM)) {
+                                        if (message.role == Role.TOOL || message.role == Role.SYSTEM) {
                                             Spacer(Modifier.height(8.dp))
                                             MarkdownText(message.text)
                                         }
@@ -2130,7 +2026,7 @@ private fun ChatScreenContent(
                                                 onLongPress = { actionsMessage = message },
                                             )
                                             // The latest question gets a visible edit button; long-press still opens every action.
-                                            AnimatedVisibility(state.conversation.isChat && message.turnId == latestUserTurnId && !state.busy,
+                                            AnimatedVisibility(message.turnId == latestUserTurnId && !state.busy,
                                                 enter = fadeIn(fastEffectsSpec()) + scaleIn(initialScale = 0.8f, animationSpec = fastEffectsSpec()),
                                                 exit = fadeOut(fastEffectsSpec())) {
                                                 com.androidharness.app.ui.common.FilledTonalIconButton(onClick = { viewModel.beginEdit(message) },
@@ -2152,7 +2048,7 @@ private fun ChatScreenContent(
                                 val isTurnFinal = message.id == turnFinalAssistantIds[message.turnId]
                                 val isTurnRunning = state.busy && (message.turnId == state.currentTurnId ||
                                     (state.currentTurnId == null && message.turnId == state.messages.lastOrNull { it.turnId != null }?.turnId))
-                                if (state.conversation.isChat) {
+                                if (true) {
                                     val conversationTurn = message.turnId?.let { chatTurns[it] }.orEmpty().ifEmpty { listOf(message) }
                                     val activityKey = message.turnId ?: messageKey
                                     if (renderedChatActivities.add(activityKey)) {
@@ -2290,13 +2186,6 @@ private fun ChatScreenContent(
                                                         showWebPreview = true
                                                     },
                                                 )
-                                                if (state.conversation.sourceChatId != null &&
-                                                    com.androidharness.app.data.isCodeHandoffGreeting(message.text)) {
-                                                    com.androidharness.app.ui.chat.components.ChatFromChatBadge(
-                                                        onClick = { state.conversation.sourceChatId?.let(onNavigateToSession) },
-                                                        modifier = Modifier.padding(top = 8.dp),
-                                                    )
-                                                }
                                                 val edits = state.fileEditsByTurn[message.turnId].orEmpty()
                                                 if (isTurnFinal && !isTurnRunning && edits.isNotEmpty()) {
                                                     FileEditsCard(
@@ -2409,7 +2298,7 @@ private fun ChatScreenContent(
                                         com.androidharness.app.ui.chat.components.ChatHistoryCards(matches, ::openHistoryMatch)
                                     }
                                 }
-                                if (isTurnFinal && !isTurnRunning && !state.conversation.isChat) message.turnId?.let { finishedSubagentsByTurn[it] }?.let { runs ->
+                                if (isTurnFinal && !isTurnRunning) message.turnId?.let { finishedSubagentsByTurn[it] }?.let { runs ->
                                     indexedItem(key = "message-$messageKey-subagent-tree", contentType = ChatListContentType.Subagents) {
                                         Box(Modifier.animateItem(fadeInSpec = fastEffectsSpec(), placementSpec = null, fadeOutSpec = null)) {
                                             com.androidharness.app.ui.chat.components.SubagentTreeCard(runs, onOpenSubagent)
@@ -2532,7 +2421,6 @@ private fun ChatScreenContent(
                                 }
                             }
                             Role.SYSTEM -> {
-                                if (state.conversation.isChat) continue
                                 if (message.text.startsWith("Compaction failed:") || message.text.startsWith("Compaction stopped.") ||
                                     message.text.startsWith("Chat compacted, but")) {
                                     indexedItem(key = "message-$messageKey-system", contentType = ChatListContentType.System) {
@@ -2554,17 +2442,9 @@ private fun ChatScreenContent(
                         }
                     }
 
-                    if (state.conversation.isChat && !state.busy && state.taskControl.resumable) {
-                        indexedItem(key = "chat-recovery", contentType = ChatListContentType.AssistantText) {
-                            com.androidharness.app.ui.chat.components.ChatRecovery(
-                                state.taskControl.reason,
-                                onContinue = viewModel::resumeInterruptedTask,
-                                onRetry = { retryRequest = { model -> viewModel.retryLatestResponse(model) } },
-                                provider = state.taskControl.provider,
-                                onEditPrompt = { showResumePrompt = true },
-                                onResetPrompt = state.taskControl.resumePrompt?.let { { viewModel.saveResumePrompt(null) } },
-                                customPrompt = state.taskControl.resumePrompt != null || state.resumePrompt.isNotBlank())
-                            state.sessionId?.let { sid ->
+                    if (!state.busy) {
+                        state.sessionId?.let { sid ->
+                            indexedItem(key = "chat-answer-versions", contentType = ChatListContentType.AssistantText) {
                                 com.androidharness.app.ui.chat.components.ChatAnswerVersions(
                                     sid, state.messages, viewModel.container.sessions, enabled = true,
                                     onSelect = viewModel::selectAnswerVersion)
@@ -2572,7 +2452,7 @@ private fun ChatScreenContent(
                         }
                     }
 
-                    if (!state.conversation.isChat && shouldShowTaskProgress(state.taskControl, state.busy)) {
+                    if (shouldShowTaskProgress(state.taskControl, state.busy)) {
                         indexedItem(key = "task-progress", contentType = ChatListContentType.Approval) {
                             TaskProgressCard(
                                 record = state.taskControl, busy = state.busy,
@@ -2591,37 +2471,25 @@ private fun ChatScreenContent(
                     val streamAlreadyCommitted = state.streamingMessageId != null &&
                         state.messages.any { it.id == state.streamingMessageId }
                     val liveTurn = state.currentTurnId?.let { chatTurns[it] }.orEmpty()
-                    if (state.conversation.isChat && state.busy && state.currentTurnId !in renderedChatActivities) {
+                    if (state.busy && state.currentTurnId !in renderedChatActivities) {
                         chatActivityItem(state.currentTurnId, liveTurn, running = true, committed = streamAlreadyCommitted)
                     }
 
                     if (!streamAlreadyCommitted) {
                         val streamKey = state.streamingMessageId ?: state.currentTurnId ?: "idle"
-                        if (!state.conversation.isChat) state.streamingThinking?.let { thinking ->
-                            if (thinking.isNotBlank()) {
-                                indexedItem(key = "message-$streamKey-thinking", contentType = ChatListContentType.Thinking) {
-                                    Box(Modifier.animateItem(fadeInSpec = fastEffectsSpec(), placementSpec = null, fadeOutSpec = null)) {
-                                        ThinkingBlock(thinking,
-                                            live = !state.streamingCommitted && state.thinkingTiming.startedAt != null,
-                                            timing = state.thinkingTiming, reasoningTokens = state.reasoningTokens,
-                                            autoExpand = false)
-                                    }
-                                }
-                            }
-                        }
                         state.streamingText?.let { streaming ->
                             // In chat the live disclosure above already shows
                             // progress; a blank dots bubble under it is noise.
-                            if (streaming.isNotBlank() || !state.conversation.isChat) {
+                            if (streaming.isNotBlank()) {
                                 // Preserve the item identity and scroll offset when the same response is saved.
-                                val answerKey = if (state.conversation.isChat) "chat-$streamKey-answer" else "message-$streamKey-text"
+                                val answerKey = "chat-$streamKey-answer"
                                 indexedItem(key = answerKey, contentType = ChatListContentType.AssistantText) {
-                                    // Chat paces bursty chunks into a steady flow; Code shows output as it lands.
-                                    val shownText = if (state.conversation.isChat) rememberPacedText(streaming, live = !state.streamingCommitted) else streaming
-                                    Column(if (state.conversation.isChat) Modifier.keepLiveHeight(!state.streamingCommitted, shownText.length) else Modifier) {
+                                    // Pace bursty chunks into a steady flow; the committed answer uses the same key.
+                                    val shownText = rememberPacedText(streaming, live = !state.streamingCommitted)
+                                    Column(Modifier.keepLiveHeight(!state.streamingCommitted, shownText.length)) {
                                     AssistantText(
                                         chatImages = responseImages,
-                                        text = if (state.conversation.isChat) com.androidharness.app.core.response.ChatRichResponse.normalize(shownText, !state.streamingCommitted) else shownText,
+                                        text = com.androidharness.app.core.response.ChatRichResponse.normalize(shownText, !state.streamingCommitted),
                                         streaming = !state.streamingCommitted,
                                         onOpenUrl = { url ->
                                             webPreviewUrl = url
@@ -2629,7 +2497,7 @@ private fun ChatScreenContent(
                                         },
                                     )
                                     // The sites the answer is built from, hopping in one by one under the live text.
-                                    if (state.conversation.isChat && !state.streamingCommitted) {
+                                    if (!state.streamingCommitted) {
                                         val liveSources = remember(liveTurn) { com.androidharness.app.core.ChatActivityPresentation.sources(liveTurn) }
                                         com.androidharness.app.ui.chat.components.LiveSourceChips(liveSources, state.currentTurnId,
                                             onOpenUrl = { url -> webPreviewUrl = url; showWebPreview = true },
@@ -2650,7 +2518,7 @@ private fun ChatScreenContent(
                         }
                     }
 
-                    if (!state.conversation.isChat && state.showLiveCode) {
+                    if (state.showLiveCode) {
                         state.codeDrafts.values.filter { it.id !in committedCallIds }.forEach { draft ->
                             indexedItem(key = "draft-code-${state.currentTurnId}-${draft.id}", contentType = ChatListContentType.Tool) {
                                 com.androidharness.app.ui.chat.components.LiveCodeCard(
@@ -2678,7 +2546,7 @@ private fun ChatScreenContent(
                         }
                     }
 
-                    (state.pendingEnvironment ?: state.installingEnvironment)?.takeUnless { state.conversation.isChat }?.let { request ->
+                    (state.pendingEnvironment ?: state.installingEnvironment)?.let { request ->
                         indexedItem(key = "env-install", contentType = ChatListContentType.Environment) {
                             Box(Modifier.animateItem(fadeInSpec = fastEffectsSpec(), placementSpec = null, fadeOutSpec = null)) {
                                 EnvironmentInstallCard(
@@ -2704,25 +2572,7 @@ private fun ChatScreenContent(
                         }
                     }
 
-                    state.pendingPlan?.let { plan ->
-                        indexedItem(key = "plan", contentType = ChatListContentType.Plan) {
-                            Box(Modifier.animateItem(fadeInSpec = fastEffectsSpec(), placementSpec = null, fadeOutSpec = null)) {
-                                PlanApprovalCard(
-                                    plan = plan,
-                                    onApprove = viewModel::executePendingPlan,
-                                    onDiscard = viewModel::discardPendingPlan,
-                                )
-                            }
-                        }
-                    }
-                    if (!state.busy && codeHandoff != null) {
-                        indexedItem(key = "chat-code-handoff-${state.sessionId}", contentType = ChatListContentType.Handoff) {
-                            com.androidharness.app.ui.chat.components.ChatCodeHandoffCard(
-                                offer = codeHandoff, enabled = !state.conversationSaving,
-                                onClick = { showCodeHandoff = true }, modifier = Modifier.padding(top = 8.dp))
-                        }
-                    }
-                    if (state.conversation.isChat && latestTurnStarted) {
+                    if (latestTurnStarted) {
                         item(key = "chat-turn-space", contentType = ChatListContentType.Empty) {
                             val space = remainingTurnSpace(latestTurnKeys)
                             androidx.compose.runtime.SideEffect { chatTrailingSpace.intValue = space + chatGapPx }
@@ -2737,7 +2587,7 @@ private fun ChatScreenContent(
                 // @-mention file picker: a trailing @path token opens the
                 // workspace file list; picking rewrites the token in place.
                 val mention = remember(composerText) { MentionToken.parse(composerText) }
-                if (!state.conversation.isChat && mention != null && attachedSkill == null) {
+                if (mention != null && attachedSkill == null) {
                     LaunchedEffect(mention != null) { viewModel.loadMentionFiles() }
                     MentionSuggestions(
                         files = state.mentionFiles,
@@ -2750,7 +2600,7 @@ private fun ChatScreenContent(
                             .align(Alignment.BottomCenter)
                             .padding(bottom = 8.dp),
                     )
-                } else if (!state.conversation.isChat) {
+                } else {
                     SlashSuggestions(
                         state = state,
                         menu = slashMenu,
@@ -2809,7 +2659,7 @@ private fun ChatScreenContent(
                     },
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .padding(end = if (!state.conversation.isChat && subagentResults.isNotEmpty()) 80.dp else 16.dp,
+                        .padding(end = if (subagentResults.isNotEmpty()) 80.dp else 16.dp,
                             bottom = fabBottomPadding),
                 )
                 SwipeDismissibleSnackbarHost(
@@ -2829,26 +2679,25 @@ private fun ChatScreenContent(
                 )
                 }
 
-                if (!state.conversation.isChat) com.androidharness.app.ui.chat.components.FloatingSubagentDock(
+                com.androidharness.app.ui.chat.components.FloatingSubagentDock(
                     state.sessionId, viewModel.container.runManager, onOpenSubagent,
                     composerText = composerText)
 
-                if (!state.conversation.isChat && state.showTodoList) {
+                if (state.showTodoList) {
                     com.androidharness.app.ui.chat.components.FloatingTaskDock(state.sessionId, state.todos)
                 }
 
                 // While the "/" or "@" menu is open it sits right on the composer; the strip
                 // of run details below the chat steps aside instead of showing between them.
-                val suggestionsOpen = !state.conversation.isChat && attachedSkill == null &&
+                val suggestionsOpen = attachedSkill == null &&
                     ((slashExpanded && slashMenu != null) || MentionToken.parse(composerText) != null)
-                if (!state.conversation.isChat && state.busy && !suggestionsOpen) {
+                if (state.busy && !suggestionsOpen) {
                     Box(Modifier.padding(horizontal = 12.dp)) {
                         CacheUsageFooter(state.turnCacheUsage[state.currentTurnId].orEmpty(), running = true)
                     }
                 }
                 if (!suggestionsOpen) RunTipHost(
                     busy = state.busy,
-                    isChat = state.conversation.isChat,
                     settings = globalSettings,
                     onShown = { cursor -> scope.launch { viewModel.container.settings.setRunTipCursor(cursor) } },
                     onOpen = { tip ->
@@ -2879,7 +2728,7 @@ private fun ChatScreenContent(
                     CompactionBanner(note, Modifier.padding(bottom = 6.dp))
                 }
 
-                if (!state.conversation.isChat) {
+                run {
                     // The last tool's outline lingers while its "Editing…" line does, instead of snapping back.
                     var lastToolShape by remember { mutableStateOf<com.androidharness.app.ui.common.LogoShape?>(null) }
                     val runningCall = state.runningCalls.lastOrNull()
@@ -2923,7 +2772,7 @@ private fun ChatScreenContent(
                     ),
                     permissionControl = null,
                     modifier = Modifier.onSizeChanged { glassComposerHeight = it.height },
-                    chatOnly = state.conversation.isChat,
+                    chatOnly = false,
                     sendAllowed = viewModel.attachmentBlockReason() == null,
                     attachments = {
                         attachedResponse?.let { ref -> com.androidharness.app.ui.chat.rich.ResponseContextChip(ref.title) { attachedResponseJson = null } }
@@ -2936,7 +2785,7 @@ private fun ChatScreenContent(
                             imports = state.attachmentImports,
                             imageDir = viewModel.container.images.imagesDir,
                             // Code models fall back gracefully, so only Chat warns about image support.
-                            imageSupport = if (state.conversation.isChat) state.imageInputSupport() else true,
+                            imageSupport = state.imageInputSupport(),
                             imagesAsText = state.readImageText,
                             onRemoveImage = viewModel::removeAttachment,
                             onRemoveFile = viewModel::removeFileAttachment,
@@ -2950,12 +2799,12 @@ private fun ChatScreenContent(
                     attachedSkill = attachedSkill,
                     onValueChange = { input ->
                         composerValue = input
-                        slashExpanded = !state.conversation.isChat && attachedSkill == null
+                        slashExpanded = attachedSkill == null
                     },
                     onClearSkill = { attachedSkill = null },
                     onSend = { sendComposer(null) },
-                    onSendSteered = if (state.conversation.isChat) null else { mode -> sendComposer(mode) },
-                    onSchedule = if (state.conversation.isChat) null else fun() {
+                    onSendSteered = { mode -> sendComposer(mode) },
+                    onSchedule = fun() {
                         currentProject?.let { project ->
                             scheduleDraft = com.androidharness.app.automation.AutomationTask(
                                 title = composerText.trim().lineSequence().first().take(64), prompt = composerText.trim(),

@@ -63,8 +63,6 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         "assistant thinking reasoning effort think level low medium high max off thoughts budget"),
     control(SettingsPage.ASSISTANT, R.string.assistant_settings_speak, R.string.assistant_settings_speak_desc,
         "assistant read aloud speak answer voice reply text to speech tts talk back"),
-    SettingsSearchEntry(R.string.chat_agents_title, R.string.chat_agents_description, SettingsPage.CHAT_OPTIONS,
-        "personal agents persona assistant knowledge skills tools model tutor researcher", anchor = R.string.chat_agents_title),
     SettingsSearchEntry(R.string.background_run_title, R.string.background_run_description, SettingsPage.BACKGROUND, "background running leave minimize", anchor = R.string.background_run_title),
     SettingsSearchEntry(R.string.background_notifications_title, R.string.background_notifications_description, SettingsPage.BACKGROUND, "notifications alerts", anchor = R.string.background_notifications_title),
     SettingsSearchEntry(
@@ -73,20 +71,6 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         SettingsPage.CHAT_OPTIONS,
         "global chat instructions custom personalization prompt default override replace",
         anchor = R.string.chat_global_instructions,
-    ),
-    SettingsSearchEntry(
-        R.string.settings_start_screen,
-        R.string.settings_page_chat_options_desc,
-        SettingsPage.CHAT_OPTIONS,
-        "default ui selection code chat last selected start screen launch startup",
-        anchor = R.string.settings_start_screen,
-    ),
-    SettingsSearchEntry(
-        R.string.settings_chat_start,
-        R.string.settings_page_chat_options_desc,
-        SettingsPage.CHAT_OPTIONS,
-        "chat start new last resume continue fresh blank conversation launch startup",
-        anchor = R.string.settings_chat_start,
     ),
     SettingsSearchEntry(
         R.string.settings_search_live_updates_title,
@@ -249,13 +233,6 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         SettingsPage.AGENT,
         "agents instructions memory workspace prompt",
         anchor = R.string.settings_anchor_project_instructions,
-    ),
-    SettingsSearchEntry(
-        R.string.settings_search_start_code_title,
-        R.string.settings_search_start_code_desc,
-        SettingsPage.CODING,
-        "startup launch chat resume continue code coding new last conversation",
-        anchor = R.string.settings_start_code,
     ),
     SettingsSearchEntry(
         R.string.settings_search_show_live_code_title,
@@ -522,10 +499,6 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         "keep alive wake lock cpu awake background terminal runs"),
 
     // Personalize
-    control(SettingsPage.CHAT_OPTIONS, R.string.chat_search_code_chats, R.string.chat_search_code_chats_desc,
-        "history search past code chats conversations cross mode"),
-    control(SettingsPage.CODING, R.string.code_search_chat_chats, R.string.code_search_chat_chats_desc,
-        "history search past chat conversations cross mode"),
     control(SettingsPage.CHAT_OPTIONS, R.string.reminders_title, R.string.reminders_desc,
         "reminders remind me alarm notification on time exact schedule"),
     control(SettingsPage.CHAT_OPTIONS, R.string.reminders_on_time, R.string.reminders_on_time_off,

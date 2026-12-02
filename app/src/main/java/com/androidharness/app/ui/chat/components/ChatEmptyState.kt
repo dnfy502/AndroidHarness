@@ -76,16 +76,14 @@ import kotlinx.coroutines.launch
  */
 @Composable
 internal fun ChatEmptyState(
-    agent: ChatAgentProfile?,
-    agentSetup: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
-    /** Code uses the same layout with build-oriented copy and mark. */
+    /** Code-style copy and mark. */
     code: Boolean = false,
 ) {
     // One counter drives the whole entrance so every piece keeps its layout
     // slot from the first frame and only fades, rises and scales in.
-    var step by remember(agent?.id) { mutableIntStateOf(0) }
-    LaunchedEffect(agent?.id) {
+    var step by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
         step = 0
         delay(40)
         repeat(4) { step = it + 1; delay(55) }
@@ -109,13 +107,13 @@ internal fun ChatEmptyState(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 ChatHeroMark(
-                    icon = if (!code && agent != null) agentIcon(agent.avatar) else null,
+                    icon = null,
                     morph = if (code) LogoMorph.Code else LogoMorph.Discover,
                     visible = step > 0,
                 )
                 Spacer(Modifier.height(20.dp))
                 Text(
-                    if (code) stringResource(R.string.ui_what_do_you_want_to_build) else agent?.name ?: stringResource(R.string.chat_empty_title),
+                    if (code) stringResource(R.string.ui_what_do_you_want_to_build) else stringResource(R.string.chat_empty_title),
                     style = MaterialTheme.typography.headlineMediumEmphasized,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.enterRise(step > 1),
@@ -123,18 +121,13 @@ internal fun ChatEmptyState(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     if (code) stringResource(R.string.ui_start_with_an_idea_or_create_a)
-                    else agent?.description?.takeIf { it.isNotBlank() }
-                        ?: stringResource(R.string.chat_empty_description),
+                    else stringResource(R.string.chat_empty_description),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 16.dp).enterRise(step > 2),
                 )
                 Column(Modifier.fillMaxWidth().enterRise(step > 3), horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (!code && agent == null && agentSetup != null) {
-                        Spacer(Modifier.height(16.dp))
-                        agentSetup()
-                    }
                     Spacer(Modifier.height(12.dp))
                     ChatSupportLinks()
                 }

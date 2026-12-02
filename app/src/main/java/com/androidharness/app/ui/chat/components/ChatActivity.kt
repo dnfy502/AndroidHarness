@@ -177,7 +177,6 @@ internal fun ChatActivity(
 /** A tool owns its own result disclosure, rather than being appended to a thinking block. */
 @Composable
 internal fun ChatToolActivity(call: ToolCallData, result: ChatMessage?, running: Boolean, onOpenUrl: (String) -> Unit) {
-    if (call.name == "offer_code_handoff") return
     val title = when {
         running -> activityLabel(call.name, true)
         result?.isError == true -> stringResource(when (call.name) {
@@ -654,7 +653,6 @@ private fun activityLabel(name: String, running: Boolean): String = stringResour
     "github_api", "github_search", "github_file" -> if (running) R.string.chat_reading_github else R.string.chat_read_github
     "create_artifact" -> if (running) R.string.chat_creating_artifact else R.string.chat_created_artifact
     "read_artifact" -> if (running) R.string.chat_reading_artifact else R.string.chat_read_artifact
-    "search_agent_knowledge" -> if (running) R.string.chat_agents_knowledge_activity else R.string.chat_agents_knowledge_done
     "read_chat_text" -> if (running) R.string.chat_reading_text else R.string.chat_read_text
     "read_screen" -> if (running) R.string.assistant_reading_screen else R.string.assistant_read_screen
     "view_chat_image" -> if (running) R.string.chat_viewing_image else R.string.chat_viewed_image
@@ -663,7 +661,6 @@ private fun activityLabel(name: String, running: Boolean): String = stringResour
     "recall" -> if (running) R.string.chat_searching_memory else R.string.chat_searched_memory
     "read_tool_output" -> if (running) R.string.chat_reading_results else R.string.chat_read_results
     "visual_guide" -> if (running) R.string.chat_reading_design_guide else R.string.chat_read_design_guide
-    "offer_code_handoff" -> R.string.chat_preparing_code_option
     "app_settings_find" -> if (running) R.string.as_activity_finding else R.string.as_activity_found
     "app_settings_change" -> if (running) R.string.as_activity_changing else R.string.as_activity_changed
     "app_plugins" -> if (running) R.string.as_activity_plugins else R.string.as_activity_plugins_done

@@ -37,13 +37,11 @@ internal fun EmptyState(
     hasProvider: Boolean,
     onAddProvider: () -> Unit,
     chatOnly: Boolean = false,
-    agent: com.androidharness.app.data.ChatAgentProfile? = null,
-    agentSetup: (@Composable () -> Unit)? = null,
     /** Fill the chat list's viewport (fillParentMaxHeight) so content can center. */
     modifier: Modifier = Modifier,
 ) {
     if (hasProvider) {
-        ChatEmptyState(agent, agentSetup, modifier = modifier, code = !chatOnly)
+        ChatEmptyState(modifier = modifier, code = !chatOnly)
         return
     }
     val uiContext = androidx.compose.ui.platform.LocalContext.current
@@ -59,10 +57,6 @@ internal fun EmptyState(
                     .padding(top = 24.dp, start = 8.dp, end = 8.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                if (chatOnly && agent != null) {
-                    AgentAvatar(agent.avatar)
-                    Spacer(Modifier.height(16.dp))
-                }
                 Text(
                     uiContext.getString(R.string.ui_connect_a_provider),
                     style = MaterialTheme.typography.headlineSmallEmphasized,

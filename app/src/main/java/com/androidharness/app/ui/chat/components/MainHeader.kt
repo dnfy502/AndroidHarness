@@ -96,8 +96,6 @@ internal fun MainHeader(
     sessionTitle: String,
     busy: Boolean,
     pickerLabel: String,
-    mode: AgentMode,
-    dualPlanning: Boolean = false,
     thinkingLevel: ThinkingLevel,
     /** Choices for this provider; an empty list means no configurable effort. */
     thinkingLevels: List<ThinkingLevel>,
@@ -110,8 +108,6 @@ internal fun MainHeader(
     onOpenTerminal: () -> Unit,
     onSetThinking: (ThinkingLevel) -> Unit,
     onSetPermission: (PermissionMode) -> Unit,
-    onSetMode: (AgentMode) -> Unit,
-    onToggleDualPlanning: () -> Unit = {},
     onOpenContext: () -> Unit,
     onOpenUndo: () -> Unit,
     onOpenFiles: () -> Unit,
@@ -147,10 +143,10 @@ internal fun MainHeader(
     if (com.androidharness.app.ui.LocalDesktopLayout.current) {
         Column(if (glass) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .padding(8.dp) else Modifier) {
-            DesktopConversationHeader(sessionTitle, busy, pickerLabel, thinkingLevel, thinkingLevels, mode,
-            permissionMode, onPickModel, onSetThinking, onSetMode, { permissionSheet = true },
+            DesktopConversationHeader(sessionTitle, busy, pickerLabel, thinkingLevel, thinkingLevels,
+            permissionMode, onPickModel, onSetThinking, { permissionSheet = true },
             onOpenContext, onOpenUndo, canUndo, onOpenGitHub, canOpenGitHub, onOpenWebPreview, thinkingResolved, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel,
-            showPreviewShortcut = showWebPreviewShortcut, conversation = conversation,
+            showPreviewShortcut = showWebPreviewShortcut,
             workspaceName = workspaceName, onOpenDrawer = onOpenDrawer,
             searchDepth = searchDepth, onSetSearchDepth = onSetSearchDepth, onFind = onFind,
             onOpenChatSettings = onOpenChatSettings, onOpenSources = onOpenSources,
@@ -187,7 +183,7 @@ internal fun MainHeader(
                         PermissionModeBadge(permissionMode, onClick = { permissionSheet = true })
                         Spacer(Modifier.width(4.dp))
                         HeaderModelPicker(pickerLabel, onPickModel, Modifier.weight(1f, fill = false), scopeLabel = modelScopeLabel,
-                            compact = conversation.isChat)
+                            compact = false)
                         if (thinkingResolved?.customConfig != null || thinkingLevels.isNotEmpty() || thinkingResolved?.spec?.style == com.androidharness.app.agent.ThinkingSpecs.Style.AUTOMATIC) {
                             Spacer(Modifier.width(4.dp))
                             HeaderThinkingControl(thinkingLevel, thinkingLevels, thinkingMenu,
@@ -197,7 +193,7 @@ internal fun MainHeader(
 
                     // Workspace files explorer, migrated here from the drawer;
                     // workspace switching itself lives inside the file manager.
-                    if (!conversation.isChat) ExpressiveIconButton(glassChrome = true, onClick = onOpenFiles) {
+                    if (true) ExpressiveIconButton(glassChrome = true, onClick = onOpenFiles) {
                         Icon(
                             painterResource(R.drawable.ic_chat_folder),
                             modifier = Modifier.size(18.dp),
@@ -205,11 +201,11 @@ internal fun MainHeader(
                             tint = scheme.onSurfaceVariant,
                         )
                     }
-                    if (!conversation.isChat) ExpressiveIconButton(glassChrome = true, onClick = onOpenGitHub, enabled = canOpenGitHub) {
+                    if (true) ExpressiveIconButton(glassChrome = true, onClick = onOpenGitHub, enabled = canOpenGitHub) {
                         Icon(painterResource(R.drawable.ic_github), contentDescription = uiContext.getString(R.string.ui_open_github),
                             modifier = Modifier.size(18.dp))
                     }
-                    if (conversation.isChat) {
+                    if (true) {
                         if (glass) Spacer(Modifier.width(4.dp))
                         SearchDepthControl(searchDepth, onSetSearchDepth)
                         Spacer(Modifier.width(2.dp))
@@ -219,50 +215,12 @@ internal fun MainHeader(
                             Icon(painterResource(R.drawable.ic_chat_ellipsis_vertical), contentDescription = uiContext.getString(R.string.ui_more_options), modifier = Modifier.size(18.dp))
                         }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            if (!conversation.isChat) {
+                            if (true) {
                                 WorkspaceMenuEntries { menu = false }
                                 DropdownMenuItem(
                                     text = { Text("GitHub") }, enabled = canOpenGitHub,
                                     leadingIcon = { Icon(painterResource(R.drawable.ic_github), null, Modifier.size(18.dp)) },
                                     onClick = { menu = false; onOpenGitHub() },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(if (mode == AgentMode.PLAN && !dualPlanning) uiContext.getString(R.string.ui_act_mode) else uiContext.getString(R.string.ui_plan_mode)) },
-                                    leadingIcon = {
-                                        Icon(
-                                            Icons.Outlined.EditNote,
-                                            contentDescription = null,
-                                            tint = if (mode == AgentMode.PLAN && !dualPlanning) scheme.primary else scheme.onSurfaceVariant,
-                                        )
-                                    },
-                                    trailingIcon = {
-                                        if (mode == AgentMode.PLAN && !dualPlanning) {
-                                            Icon(Icons.Filled.Check, contentDescription = uiContext.getString(R.string.settings_headers_enabled), tint = scheme.primary)
-                                        }
-                                    },
-                                    onClick = {
-                                        menu = false
-                                        onSetMode(if (mode == AgentMode.PLAN && !dualPlanning) AgentMode.ACT else AgentMode.PLAN)
-                                    },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(uiContext.getString(R.string.ui_dual_planning)) },
-                                    leadingIcon = {
-                                        Icon(
-                                            Icons.Outlined.ForkRight,
-                                            contentDescription = null,
-                                            tint = if (dualPlanning) scheme.primary else scheme.onSurfaceVariant,
-                                        )
-                                    },
-                                    trailingIcon = {
-                                        if (dualPlanning) {
-                                            Icon(Icons.Filled.Check, contentDescription = uiContext.getString(R.string.settings_headers_enabled), tint = scheme.primary)
-                                        }
-                                    },
-                                    onClick = {
-                                        menu = false
-                                        onToggleDualPlanning()
-                                    },
                                 )
                             }
                             DropdownMenuItem(
@@ -283,21 +241,19 @@ internal fun MainHeader(
                                 },
                                 onClick = { menu = false; thinkingMenu = true },
                             )
-                            if (conversation.isChat) {
-                                ChatOrganizationMenuItems(chatPinned, chatArchived, onToggleChatPin, onToggleChatArchive) { menu = false }
-                                DropdownMenuItem(
-                                    text = { Text(uiContext.getString(R.string.chat_settings_title)) },
-                                    leadingIcon = { Icon(Icons.Outlined.EditNote, contentDescription = null) },
-                                    enabled = onOpenChatSettings != null,
-                                    onClick = { menu = false; onOpenChatSettings?.invoke() },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(uiContext.getString(R.string.chat_sources_library)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null) },
-                                    enabled = onOpenSources != null,
-                                    onClick = { menu = false; onOpenSources?.invoke() },
-                                )
-                            }
+                            ChatOrganizationMenuItems(chatPinned, chatArchived, onToggleChatPin, onToggleChatArchive) { menu = false }
+                            DropdownMenuItem(
+                                text = { Text(uiContext.getString(R.string.chat_settings_title)) },
+                                leadingIcon = { Icon(Icons.Outlined.EditNote, contentDescription = null) },
+                                enabled = onOpenChatSettings != null,
+                                onClick = { menu = false; onOpenChatSettings?.invoke() },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(uiContext.getString(R.string.chat_sources_library)) },
+                                leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null) },
+                                enabled = onOpenSources != null,
+                                onClick = { menu = false; onOpenSources?.invoke() },
+                            )
                             DropdownMenuItem(
                                 text = { Text(uiContext.getString(R.string.ui_find_in_chat)) },
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
@@ -311,25 +267,23 @@ internal fun MainHeader(
                                 },
                                 onClick = { menu = false; onOpenContext() },
                             )
-                            if (!conversation.isChat) {
-                                HorizontalDivider(Modifier.padding(vertical = 6.dp))
-                                DropdownMenuItem(
-                                    text = { Text(uiContext.getString(R.string.ui_terminal)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Terminal, contentDescription = null) },
-                                    onClick = { menu = false; onOpenTerminal() },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(uiContext.getString(R.string.ui_web_preview_localhost)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null) },
-                                    onClick = { menu = false; onOpenWebPreview() },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(uiContext.getString(R.string.ui_undo_file_changes)) },
-                                    leadingIcon = { Icon(Icons.Outlined.History, contentDescription = null) },
-                                    enabled = canUndo,
-                                    onClick = { menu = false; onOpenUndo() },
-                                )
-                            }
+                            HorizontalDivider(Modifier.padding(vertical = 6.dp))
+                            DropdownMenuItem(
+                                text = { Text(uiContext.getString(R.string.ui_terminal)) },
+                                leadingIcon = { Icon(Icons.Outlined.Terminal, contentDescription = null) },
+                                onClick = { menu = false; onOpenTerminal() },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(uiContext.getString(R.string.ui_web_preview_localhost)) },
+                                leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null) },
+                                onClick = { menu = false; onOpenWebPreview() },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(uiContext.getString(R.string.ui_undo_file_changes)) },
+                                leadingIcon = { Icon(Icons.Outlined.History, contentDescription = null) },
+                                enabled = canUndo,
+                                onClick = { menu = false; onOpenUndo() },
+                            )
                         }
                     }
                 }
@@ -349,8 +303,8 @@ internal fun MainHeader(
 @Composable
 private fun DesktopConversationHeader(
     title: String, busy: Boolean, model: String, thinking: ThinkingLevel, levels: List<ThinkingLevel>,
-    mode: AgentMode, permission: PermissionMode,
-    onModel: () -> Unit, onThinking: (ThinkingLevel) -> Unit, onMode: (AgentMode) -> Unit,
+    permission: PermissionMode,
+    onModel: () -> Unit, onThinking: (ThinkingLevel) -> Unit,
     onPermission: () -> Unit, onContext: () -> Unit, onUndo: () -> Unit,
     canUndo: Boolean, onGitHub: () -> Unit, canGitHub: Boolean, onPreview: () -> Unit,
     thinkingResolved: com.androidharness.app.agent.ThinkingSpecs.ResolvedThinking?,
@@ -358,7 +312,6 @@ private fun DesktopConversationHeader(
     onSetCustomThinking: (String) -> Unit,
     onAddThinkingLevel: (() -> Unit)?,
     showPreviewShortcut: Boolean,
-    conversation: com.androidharness.app.data.ConversationConfig,
     workspaceName: String?,
     onOpenDrawer: () -> Unit,
     searchDepth: com.androidharness.app.data.SearchDepth,
@@ -375,7 +328,6 @@ private fun DesktopConversationHeader(
     val scheme = MaterialTheme.colorScheme
     var menu by remember { mutableStateOf(false) }
     var thinkingMenu by remember { mutableStateOf(false) }
-    val chatOnly = conversation.isChat
     val workspaceTools = com.androidharness.app.ui.LocalWorkspaceHeaderTools.current
     Column {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
@@ -386,55 +338,51 @@ private fun DesktopConversationHeader(
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                ConversationModeLabel(conversation, workspaceName)
+                if (!workspaceName.isNullOrBlank()) Text(workspaceName, style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             PermissionModeBadge(permission, onClick = onPermission)
             if (busy) androidx.compose.material3.CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp)
-            HeaderModelPicker(model, onModel, Modifier.widthIn(max = 180.dp), compact = chatOnly)
+            HeaderModelPicker(model, onModel, Modifier.widthIn(max = 180.dp), compact = false)
             if (thinkingResolved?.customConfig != null || levels.isNotEmpty() || thinkingResolved?.spec?.style == com.androidharness.app.agent.ThinkingSpecs.Style.AUTOMATIC)
                 HeaderThinkingControl(thinking, levels, thinkingMenu, { thinkingMenu = it }, onThinking, onModel, thinkingResolved, busy, onCustomizeThinking, onSetCustomThinking, onAddThinkingLevel)
-            if (!chatOnly) TextButton(onClick = { onMode(if (mode == AgentMode.PLAN) AgentMode.ACT else AgentMode.PLAN) }) {
-                Text(if (mode == AgentMode.PLAN) uiContext.getString(R.string.settings_telegram_plan) else uiContext.getString(R.string.settings_telegram_act), style = MaterialTheme.typography.labelMedium)
-            }
-            if (!chatOnly) ExpressiveIconButton(glassChrome = true, onClick = onGitHub, enabled = canGitHub, modifier = Modifier.size(36.dp)) {
+            if (true) ExpressiveIconButton(glassChrome = true, onClick = onGitHub, enabled = canGitHub, modifier = Modifier.size(36.dp)) {
                 Icon(painterResource(R.drawable.ic_github), uiContext.getString(R.string.ui_open_github), Modifier.size(18.dp))
             }
-            if (!chatOnly && workspaceTools != null) {
+            if (workspaceTools != null) {
                 androidx.compose.material3.VerticalDivider(Modifier.size(width = 1.dp, height = 24.dp).padding(horizontal = 4.dp),
                     color = scheme.outlineVariant.copy(alpha = .6f))
                 workspaceTools()
             }
-            if (!chatOnly && showPreviewShortcut) ExpressiveIconButton(glassChrome = true, onClick = onPreview, modifier = Modifier.size(36.dp)) {
+            if (showPreviewShortcut) ExpressiveIconButton(glassChrome = true, onClick = onPreview, modifier = Modifier.size(36.dp)) {
                 Icon(Icons.Outlined.Language, uiContext.getString(R.string.ui_open_web_browser), Modifier.size(18.dp))
             }
-            if (chatOnly) {
-                Spacer(Modifier.width(6.dp))
-                SearchDepthControl(searchDepth, onSetSearchDepth)
-            }
+            Spacer(Modifier.width(6.dp))
+            SearchDepthControl(searchDepth, onSetSearchDepth)
             Box {
                 ExpressiveIconButton(glassChrome = true, onClick = { menu = true }, modifier = Modifier.size(36.dp)) {
                     Icon(Icons.Filled.MoreVert, uiContext.getString(R.string.ui_conversation_actions), Modifier.size(18.dp))
                 }
                 DropdownMenu(menu, { menu = false }) {
-                    if (!chatOnly) WorkspaceMenuEntries { menu = false }
-                    if (chatOnly) ChatOrganizationMenuItems(chatPinned, chatArchived, onToggleChatPin, onToggleChatArchive) { menu = false }
+                    WorkspaceMenuEntries { menu = false }
+                    ChatOrganizationMenuItems(chatPinned, chatArchived, onToggleChatPin, onToggleChatArchive) { menu = false }
                     DropdownMenuItem(
                         text = { Text(uiContext.getString(R.string.ui_find_in_chat)) },
                         enabled = onFind != null,
                         onClick = { menu = false; onFind?.invoke() },
                     )
                     DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_context_limits)) }, onClick = { menu = false; onContext() })
-                    if (chatOnly) DropdownMenuItem(
+                    DropdownMenuItem(
                         text = { Text(uiContext.getString(R.string.chat_settings_title)) },
                         onClick = { menu = false; onOpenChatSettings?.invoke() },
                     )
-                    if (chatOnly) DropdownMenuItem(
+                    DropdownMenuItem(
                         text = { Text(uiContext.getString(R.string.chat_sources_library)) },
                         onClick = { menu = false; onOpenSources?.invoke() },
                     )
-                    if (!chatOnly) DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_web_preview)) }, onClick = { menu = false; onPreview() })
-                    if (!chatOnly) DropdownMenuItem(text = { Text("GitHub") }, enabled = canGitHub, onClick = { menu = false; onGitHub() })
-                    if (!chatOnly) DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_undo_file_changes_165)) }, enabled = canUndo, onClick = { menu = false; onUndo() })
+                    DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_web_preview)) }, onClick = { menu = false; onPreview() })
+                    DropdownMenuItem(text = { Text("GitHub") }, enabled = canGitHub, onClick = { menu = false; onGitHub() })
+                    DropdownMenuItem(text = { Text(uiContext.getString(R.string.ui_undo_file_changes_165)) }, enabled = canUndo, onClick = { menu = false; onUndo() })
                 }
             }
         }

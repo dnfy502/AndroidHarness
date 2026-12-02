@@ -225,23 +225,6 @@ private fun SettingsScreenContent(
     // web-search entry forms below, plus the MCP dialogs).
 
     var showAddWorkspace by remember { mutableStateOf(false) }
-    var showChatAgents by rememberSaveable { mutableStateOf(false) }
-    var startingChatAgent by remember { mutableStateOf(false) }
-    if (showChatAgents) com.androidharness.app.ui.chat.components.ChatAgentsSheet(container,
-        onDismiss = { showChatAgents = false }, onStart = { profile ->
-            if (!startingChatAgent) {
-            startingChatAgent = true
-            scope.launch {
-                try {
-                    val id = container.startChatAgent(profile)
-                    showChatAgents = false
-                    container.pendingSessionId.emit(id)
-                } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-                catch (e: Exception) { android.widget.Toast.makeText(uiContext, e.message, android.widget.Toast.LENGTH_LONG).show() }
-                finally { startingChatAgent = false }
-            }
-            }
-        })
     var pendingDelete by remember { mutableStateOf<ProjectEntity?>(null) }
 
     var pageName by rememberSaveable { mutableStateOf<String?>(null) }
@@ -292,7 +275,6 @@ private fun SettingsScreenContent(
     LaunchedEffect(Unit) {
         container.pendingSettingsScroll.filterNotNull().collect { target ->
             settingsDeepLink(target)?.let { destination ->
-                if (target == "chat-agents") showChatAgents = true
                 customPath = emptyList(); customReturn = emptyList()
                 val current = pageName
                 if (current != null && current != destination.name) pageHistory = pageHistory + current
@@ -485,14 +467,9 @@ private fun SettingsScreenContent(
                         )
                         SettingsPage.CHAT_OPTIONS -> ChatOptionsSection(
                             settings,
-                            onStartScreen = { value -> scope.launch { container.settings.setStartScreen(value) } },
-                            onChatStart = { value -> scope.launch { container.settings.setChatStart(value) } },
                             onKeepThinkingCollapsed = { value -> scope.launch { container.settings.setChatKeepThinkingCollapsed(value) } },
                             onImageFrequency = { value -> scope.launch { container.settings.setChatImageFrequency(value) } },
                             onInstructions = { container.settings.setChatInstructions(it) },
-                            agentCount = settings.chatAgents.size,
-                            onManageAgents = { showChatAgents = true },
-                            onSearchCodeChats = { value -> scope.launch { container.settings.setChatSearchCodeChats(value) } },
                             reminders = container.reminders,
                             onRemindersEnabled = { value -> scope.launch { container.settings.setChatRemindersEnabled(value) } },
                         )
@@ -507,11 +484,6 @@ private fun SettingsScreenContent(
                             MemoryManagerSection(container)
                         }
                         SettingsPage.CODING -> {
-                            CodeStartOptionsSection(
-                                settings,
-                                onCodeStart = { value -> scope.launch { container.settings.setCodeStart(value) } },
-                                onSearchChatChats = { value -> scope.launch { container.settings.setCodeSearchChatChats(value) } },
-                            )
                             CodingSection { page -> openPage(page) }
                         }
                         SettingsPage.NINE_ROUTER -> NineRouterSection(container)
