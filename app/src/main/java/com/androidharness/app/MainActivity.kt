@@ -245,6 +245,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        RunResultNotifications.clearAll(this)
         requestFastestRefreshRate()
         com.androidharness.app.data.env.adb.WirelessAdbService.resume(this)
         container.shizuku.refresh()

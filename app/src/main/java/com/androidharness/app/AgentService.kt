@@ -143,6 +143,14 @@ object RunResultNotifications {
         AppNotifications.post(context, notificationId(result.subagentCallId?.let { "${result.sessionId}:$it" } ?: result.sessionId), build(context, result))
     }
 
+    /** Drops finished-run alerts once the user opens the app, like a chat app. */
+    fun clearAll(context: Context) {
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        manager.activeNotifications
+            .filter { it.notification.channelId == AgentService.RESULTS_CHANNEL_ID || it.notification.channelId == AgentService.ERRORS_CHANNEL_ID }
+            .forEach { manager.cancel(it.tag, it.id) }
+    }
+
     /**
      * Finished and failed runs use separate channels so people can give each
      * its own sound in the system notification settings.
