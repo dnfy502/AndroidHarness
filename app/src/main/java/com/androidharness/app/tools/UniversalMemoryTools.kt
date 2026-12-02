@@ -31,7 +31,7 @@ class RememberTool(private val memory: MemoryRepository) : Tool {
             "allow_similar" to Schema.boolean("Set true only after checking the similar memory and confirming these are distinct facts."),
             "text" to Schema.string("The fact to remember, written as a short standalone statement."),
             "scope" to Schema.string(
-                "'global' applies throughout the current Chat/Code memory section; 'project' only to the current project, " +
+                "'global' applies to all saved memories; 'project' only to the current project, " +
                     "'auto' (default) uses the project when this conversation has one and global otherwise.",
             ),
             "category" to Schema.string(
@@ -94,33 +94,27 @@ class RememberTool(private val memory: MemoryRepository) : Tool {
     }
 }
 
-/** Searches the same universal memory from either section. */
+/** Searches the single universal memory pool. */
 class RecallTool(private val memory: MemoryRepository) : Tool {
     override val name = "recall"
     override val description =
-        "Search the user's saved memories (written with remember) for the current section, including existing shared memories. " +
+        "Search the user's saved memories (written with remember). " +
         "A query also searches this workspace's project notes (.harness/memory.md and .harness/memory/*.md), so one call covers both. " +
-        "Pass folder to list or search one folder. " +
-        "Use section=chat or section=code for an explicit other-section lookup when enabled in Settings. Use it when the user refers to " +
+        "Pass folder to list or search one folder. Use it when the user refers to " +
             "something from an earlier conversation or when stored preferences or project facts would help. " +
             "With no query, returns the most recently saved memories."
     override val parametersSchema = Schema.obj(
         mapOf("memory_id" to Schema.string("Read the complete memory by ID before updating, especially an organized digest."),
             "query" to Schema.string("Optional words to find in saved memories."),
-            "section" to Schema.string("current (default), chat, or code. Other-section access requires its Settings switch."),
             "folder" to Schema.string("Optional folder to search, such as preference or a folder the user created.")),
     )
     override val isReadOnly = true
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-        if (!memory.isEnabled(ctx.sessionId)) throw ToolFailure("Memory is off for this section in Settings > Memory.")
+        if (!memory.isEnabled(ctx.sessionId)) throw ToolFailure("Memory is off in Settings > Memory.")
         val query = args["query"]?.jsonPrimitive?.content?.trim().orEmpty()
-        val target = when (args["section"]?.jsonPrimitive?.content?.lowercase()) {
-            null, "current" -> null
-            "chat" -> MemorySection.CHAT
-            "code" -> MemorySection.CODE
-            else -> throw ToolFailure("section must be current, chat, or code.")
-        }
+        // Old callers may still send section; there is one pool now, so it changes nothing.
+        val target: MemorySection? = null
         args["memory_id"]?.jsonPrimitive?.content?.let { id ->
             val entry = try { memory.recallById(id, ctx.sessionId, target) }
                 catch (e: IllegalStateException) { throw ToolFailure(e.message ?: "Memory is unavailable.") }

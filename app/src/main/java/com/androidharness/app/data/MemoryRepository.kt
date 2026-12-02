@@ -158,14 +158,11 @@ class MemoryRepository(private val db: AppDatabase, private val settings: Settin
     /** Every memory in backup form, each carrying its folder's agent limit. */
     suspend fun backup(): List<BackupMemory> = dao.allMemories().toBackupMemories(dao.memoryFolders())
 
-    suspend fun sectionForSession(sessionId: String?): MemorySection =
-        if (sessionId != null && ConversationConfig.decode(dao.session(sessionId)?.conversationJson).isChat) MemorySection.CHAT else MemorySection.CODE
+    suspend fun sectionForSession(sessionId: String?): MemorySection = MemorySection.SHARED
 
-    private suspend fun agentForSession(sessionId: String?): ChatAgentProfile? = sessionId?.let {
-        ConversationConfig.decode(dao.session(it)?.conversationJson).takeIf { config -> config.isChat }?.agent
-    }
+    private suspend fun agentForSession(sessionId: String?): ChatAgentProfile? = null
 
-    private suspend fun agentOwner(sessionId: String?): String? = agentForSession(sessionId)?.takeIf { it.memory == AgentMemory.PRIVATE }?.id
+    private suspend fun agentOwner(sessionId: String?): String? = null
 
     /** Who is looking at memory in a conversation: the section, a private-memory owner, the chat agent and the folder limits. */
     private inner class Viewer(val section: MemorySection, val owner: String?, val agent: String?, val limits: Map<String, Set<String>>) {

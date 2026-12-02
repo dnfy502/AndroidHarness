@@ -36,7 +36,8 @@ internal object MemoryAccess {
         memory: MemoryEntity, section: MemorySection, owner: String? = null,
         agent: String? = owner, folderAgents: Map<String, Set<String>> = emptyMap(),
     ): Boolean {
-        if (memory.section != section.name && memory.section != MemorySection.SHARED.name) return false
+        // One pool: a SHARED viewer sees every memory, including rows restored from old Chat/Code backups.
+        if (section != MemorySection.SHARED && memory.section != section.name && memory.section != MemorySection.SHARED.name) return false
         if (memory.agentId != null) return memory.agentId == owner
         val allowed = MemoryFolderAgents.allowed(memory.folder, folderAgents) ?: return owner == null
         return agent != null && agent in allowed
