@@ -478,23 +478,14 @@ class ReasoningDeviceTest {
                 } } }
                 await("Max")
                 val actionLabel = if (InstrumentationRegistry.getArguments().getString("desktop") == "true") "Conversation actions" else "More options"
-                val actionBounds = Rect().also { await("Open GitHub").getBoundsInScreen(it) }
                 val menuBounds = Rect().also { await(actionLabel).getBoundsInScreen(it) }
                 val thinkingBounds = Rect().also { await("Thinking level").getBoundsInScreen(it) }
-                assertEquals(thinkingBounds.centerY().toDouble(), actionBounds.centerY().toDouble(), 12.0)
-                assertTrue(actionBounds.left > thinkingBounds.right)
-                if (InstrumentationRegistry.getArguments().getString("desktop") != "true") {
-                    val filesBounds = Rect().also { await("Workspace files").getBoundsInScreen(it) }
-                    assertEquals(filesBounds.centerY().toDouble(), menuBounds.centerY().toDouble(), 12.0)
-                    assertTrue(menuBounds.bottom <= actionBounds.top)
-                }
+                assertEquals(thinkingBounds.centerY().toDouble(), menuBounds.centerY().toDouble(), 12.0)
+                assertTrue(menuBounds.left > thinkingBounds.right)
                 screenshot("custom-header")
-                tap("Open GitHub")
-                instrumentation.waitForIdleSync()
-                assertEquals(1, githubOpens.value)
                 tap(actionLabel); tap("GitHub")
                 instrumentation.waitForIdleSync()
-                assertEquals(2, githubOpens.value)
+                assertEquals(1, githubOpens.value)
                 tap("Thinking level")
                 val addBounds = Rect().also { await("Add thinking level").getBoundsInScreen(it) }
                 val switchBounds = Rect().also { await("Switch model…").getBoundsInScreen(it) }

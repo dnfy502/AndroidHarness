@@ -440,7 +440,8 @@ class AssistantToolsDeviceTest {
                     putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, "Keep existing chat draft")
                 })
                 await { it.text?.toString() == "Keep existing chat draft" }
-                tap(if (layout == com.androidharness.app.data.WorkspaceLayoutMode.PHONE) "Workspace files" else "Files"); tap("sample.kt")
+                if (layout == com.androidharness.app.data.WorkspaceLayoutMode.PHONE) { tap("More options"); tap("Files") } else tap("Files")
+                tap("sample.kt")
                 var editor: CodeEditor? = null
                 awaitCondition { scenario.onActivity { editor = editorIn(it.window.decorView) }; editor != null }
                 scenario.onActivity { editor!!.setSelectionRegion(0, 0, 1, 0) }

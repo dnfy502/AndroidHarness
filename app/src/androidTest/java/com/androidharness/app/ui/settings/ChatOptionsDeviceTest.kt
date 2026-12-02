@@ -227,8 +227,8 @@ class ChatOptionsDeviceTest {
         c.settings.setLastConversationKind(saved.lastConversationKind)
     }
     private fun awaitSection(kind: ConversationKind) {
-        if (kind == ConversationKind.CODE) await("Workspace files")
-        else { await("Chat"); assertNull(find("Workspace files")) }
+        await("More options")
+        assertNull(find("Attach a folder / project…"))
     }
     private suspend fun awaitPreference(predicate: (AppSettings) -> Boolean) {
         val deadline = SystemClock.uptimeMillis() + 10_000

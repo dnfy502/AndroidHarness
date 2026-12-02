@@ -219,7 +219,7 @@ class HarnessGlassDeviceTest {
                         liquidGlass = true, glassTransparency = transparency.value) {
                         if (rich.value) Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp)) {
                             com.androidharness.app.ui.chat.rich.RichResponseContent(response, false, null, null)
-                        } else com.androidharness.app.ui.chat.components.EmptyState(true, {}, chatOnly = chat.value,
+                        } else com.androidharness.app.ui.chat.components.EmptyState(true, {},
                             modifier = Modifier.fillMaxSize().safeDrawingPadding())
                     }
                 }

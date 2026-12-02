@@ -74,7 +74,7 @@ class ShareToChatDeviceTest {
         try {
             prepare(code)
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-                await("Workspace files")
+                await("More options")
                 share(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "https://x.com/example/status/123"))
                 await("Share to Chat")
                 tap("New Chat")
@@ -84,7 +84,7 @@ class ShareToChatDeviceTest {
                 tap("Open in Chat")
                 await("Share Chat fixture")
                 awaitContains("Existing draft\n\nhttps://x.com/example/status/123")
-                assertNull(find("Workspace files"))
+                assertNull(find("Attach a folder / project…"))
                 share(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Second shared item"))
                 await("Share to Chat")
                 tap("New Chat")
@@ -141,7 +141,7 @@ class ShareToChatDeviceTest {
                 awaitAttachment("shared-note.txt")
                 awaitAttachment("shared-document.pdf")
                 awaitContains("1 page")
-                assertNull(find("Workspace files"))
+                assertNull(find("Attach a folder / project…"))
                 val session = c.settings.settings.first { it.lastActiveSessionId != null }.lastActiveSessionId!!
                 assertNotNull(ConversationConfig.decode(c.sessions.session(session)!!.conversationJson))
                 assertTrue(c.sessions.messages(session).isEmpty())
@@ -169,12 +169,12 @@ class ShareToChatDeviceTest {
                         com.androidharness.app.ui.theme.HarnessTheme { com.androidharness.app.ui.AppNav(c) }
                     }
                 } }
-                await("Workspace files")
+                await("More options")
                 c.pendingShare.value = PendingShare(text = "https://example.com/an-article")
                 await("Share to Chat")
                 tap("Open in Chat") // Scrolls the large-text sheet to its action.
                 awaitContains("https://example.com/an-article")
-                assertNull(find("Workspace files"))
+                assertNull(find("Attach a folder / project…"))
                 val beforeCancel = c.sessions.sessions.first().map { it.id }.toSet()
                 c.pendingShare.value = PendingShare(text = "Cancelled share")
                 await("Share to Chat")

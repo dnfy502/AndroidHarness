@@ -101,7 +101,7 @@ class ChatGptDeviceTest {
             val modelBounds = android.graphics.Rect().also(waitForText(model.id)::getBoundsInScreen)
             assertTrue("Selected thinking level must be visible before opening the menu", level.isVisibleToUser && !levelBounds.isEmpty)
             assertFalse("Model and thinking text must not overlap", android.graphics.Rect.intersects(levelBounds, modelBounds))
-            waitForText("Workspace files")
+            waitForText("More options")
             clickText("More options")
             waitForText("GitHub")
             instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)

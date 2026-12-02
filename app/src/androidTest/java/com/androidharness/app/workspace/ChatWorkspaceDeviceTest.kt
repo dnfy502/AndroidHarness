@@ -170,7 +170,7 @@ class ChatWorkspaceDeviceTest {
             val activity = instrumentation.startActivitySync(Intent(c.appContext, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             try {
                 awaitNode("Alpha UI chat")
-                tap("Workspace files")
+                tap("More options"); tap("Files")
                 awaitNode("only-alpha.txt")
                 assertNull(find("only-beta.txt"))
                 tap("Switch workspace")

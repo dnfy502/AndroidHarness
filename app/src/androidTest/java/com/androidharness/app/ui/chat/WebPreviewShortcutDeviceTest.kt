@@ -49,7 +49,7 @@ class WebPreviewShortcutDeviceTest {
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme {
                     ChatScreen(vm!!, {}, { _, _ -> }, {}, {}, onOpenSubagent = {})
                 } } }
-                await("Open GitHub"); SystemClock.sleep(400)
+                await("More options"); SystemClock.sleep(400)
                 assertNull(find("Open web browser"))
                 c.sessions.addMessage(sid, ChatMessage(role = Role.ASSISTANT, text = "Site ready at localhost:5173/app"))
                 await("Open web browser"); assertAdjacent()
@@ -115,14 +115,14 @@ class WebPreviewShortcutDeviceTest {
                         }
                     }
                 } }
-                await("Open GitHub"); assertNull(find("Open web browser"))
+                await("More options"); assertNull(find("Open web browser"))
                 instrumentation.runOnMainSync { show.value = true }
                 await("Open web browser"); assertAdjacent()
                 screenshot("browser-shortcut-${if (desktop) "desktop" else "phone"}-$theme-$scale")
                 tap("Open web browser"); eventually { clicked.value }
                 instrumentation.runOnMainSync { show.value = false }
                 eventually { find("Open web browser") == null }
-                await("Open GitHub")
+                await("More options")
             }
         }
     }
@@ -150,11 +150,11 @@ class WebPreviewShortcutDeviceTest {
         instrumentation.waitForIdleSync()
     }
     private fun assertAdjacent() {
-        val github = Rect().also(await("Open GitHub")::getBoundsInScreen)
+        val more = Rect().also(await("More options")::getBoundsInScreen)
         val browser = Rect().also(await("Open web browser")::getBoundsInScreen)
         val screen = c.appContext.resources.displayMetrics
-        assertTrue("Buttons overlap: $github $browser", github.right <= browser.left)
-        assertEquals(github.centerY(), browser.centerY())
+        assertTrue("Buttons overlap: $more $browser", browser.right <= more.left)
+        assertEquals(more.centerY(), browser.centerY())
         assertTrue("Browser button clipped: $browser", browser.left >= 0 && browser.right <= screen.widthPixels && browser.top >= 0 && browser.bottom <= screen.heightPixels)
     }
     private fun assertNoWebView() = assertNull(nodes().firstOrNull { it.className?.toString()?.contains("WebView") == true })

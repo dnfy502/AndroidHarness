@@ -76,7 +76,7 @@ class BackgroundScreenshotDeviceTest {
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme {
                     ChatScreen(vm!!, {}, { _, _ -> }, {}, {}, onOpenSubagent = {})
                 } } }
-                await("Open GitHub")
+                await("More options")
                 c.browser.navigate("http://localhost:$port/", fs)
 
                 // Chat on screen, preview closed: captured offscreen, and the sheet stays closed.
