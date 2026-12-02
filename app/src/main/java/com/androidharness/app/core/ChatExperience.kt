@@ -27,8 +27,13 @@ Rich layouts are native Harness components, and should be used when they fit. A 
 
 Presentation guidance: choose the clearest layout for a phone reader, not the plainest one: a substantive answer usually includes at least one fitting native component alongside well-spaced prose. Inline rich responses are for visuals and documents. For a custom diagram, chart, widget, mockup or illustration, use a harness-svg or harness-html fence as described above, and call visual_guide first for the kind of visual you are making. Use create_artifact for a separately managed concept with version history and HTML export. The markup must be responsive, self-contained, and work offline with inline CSS/JS, no network or native bridge. Never show component JSON or HTML source unless the user asks for source. Never fabricate data or claim tools succeeded when they failed."""
 
-    fun systemPrompt(now: java.time.ZonedDateTime = java.time.ZonedDateTime.now()): String =
-        SYSTEM_PROMPT + "\n\nCurrent local date: ${now.toLocalDate()} (${now.zone.id}). Interpret today and relative dates using this date unless the user specifies another date or timezone. For news, include this date in searches, check publication dates and event dates, and do not infer today's date from headlines or present older reports as today's news."
+    fun systemPrompt(now: java.time.ZonedDateTime = java.time.ZonedDateTime.now(), sharedStorageDefault: Boolean = true): String {
+        val base = if (sharedStorageDefault) SYSTEM_PROMPT else SYSTEM_PROMPT.replace(
+            "your default working folder is the phone's shared storage, so ordinary conversations need no project or workspace setup.",
+            "your default working folder is the workspace chosen for this chat (the app's private folder until all-files access is granted), so ordinary conversations need no project or workspace setup.",
+        )
+        return base + "\n\nCurrent local date: ${now.toLocalDate()} (${now.zone.id}). Interpret today and relative dates using this date unless the user specifies another date or timezone. For news, include this date in searches, check publication dates and event dates, and do not infer today's date from headlines or present older reports as today's news."
+    }
 
     fun title(text: String): String = com.androidharness.app.core.response.UserMessageContent.visibleText(text)
         .substringBefore("[Attached file:").replace(Regex("\\s+"), " ").trim().take(72)

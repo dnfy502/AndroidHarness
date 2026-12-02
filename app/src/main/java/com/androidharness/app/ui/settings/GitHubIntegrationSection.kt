@@ -31,6 +31,7 @@ internal fun GitHubIntegrationSection(container: AppContainer) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val state by container.github.state.collectAsStateWithLifecycle()
     val project by container.workspace.currentProject.collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var patForm by remember { mutableStateOf(false) }
@@ -112,8 +113,8 @@ internal fun GitHubIntegrationSection(container: AppContainer) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.settings_github_repositories), style = MaterialTheme.typography.titleMedium)
             Button(onClick = { importing = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_github_import)) }
-            Text(project?.let { uiContext.getString(R.string.ui_current_workspace_1002, (it.name).toString()) } ?: uiContext.getString(R.string.ui_choose_a_workspace_to_publish_changes), style = MaterialTheme.typography.bodySmall)
-            OutlinedButton(onClick = { project?.let { publishing = it.id to it.name } },
+            Text(project?.let { uiContext.getString(R.string.ui_current_workspace_1002, (displayName(it)).toString()) } ?: uiContext.getString(R.string.ui_choose_a_workspace_to_publish_changes), style = MaterialTheme.typography.bodySmall)
+            OutlinedButton(onClick = { project?.let { publishing = it.id to displayName(it) } },
                 enabled = project != null, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_github_commit_push)) }
             Text(stringResource(R.string.settings_github_commit_note),
                 style = MaterialTheme.typography.bodySmall)

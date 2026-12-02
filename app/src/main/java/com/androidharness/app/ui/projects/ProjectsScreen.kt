@@ -62,6 +62,7 @@ import com.androidharness.app.ui.common.TextButton
 fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (String) -> Unit,
     onProjectDeleted: () -> Unit = {}) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
+    val workspaceName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     val sessions by container.sessions.sessions.collectAsStateWithLifecycle(initialValue = emptyList())
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
@@ -92,14 +93,14 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
             itemsIndexed(projects, key = { _, it -> it.id }) { index, project ->
                 val count = counts[project.id] ?: 0
                 var menu by remember { mutableStateOf(false) }
-                ExpressiveListRow(index, projects.size, project.name,
+                ExpressiveListRow(index, projects.size, workspaceName(project),
                     subtitle = "${container.workspace.describe(project).kindLabel} · $count ${if (count == 1) "chat" else "chats"}",
                     onClick = { onOpenProject(project.id) }, onLongClick = { menu = true },
                     modifier = Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec()),
                     leading = { ExpressiveIconBadge(workspaceKindIcon(project.kind)) },
                     trailing = {
                         Box {
-                            ExpressiveIconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, uiContext.getString(R.string.wp_actions_for_workspace, project.name)) }
+                            ExpressiveIconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, uiContext.getString(R.string.wp_actions_for_workspace, workspaceName(project))) }
                             ExpressiveDropdownMenu(menu, { menu = false }) {
                                 if (project.kind == com.androidharness.app.workspace.WorkspaceManager.KIND_APP) {
                                     ExpressiveDropdownMenuItem(text = { Text(uiContext.getString(R.string.wp_app_workspace_reset), color = MaterialTheme.colorScheme.error) },
@@ -150,6 +151,7 @@ fun ProjectScreen(
     onProjectDeleted: () -> Unit = onBack,
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
+    val workspaceName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     val sessions by container.sessions.sessions.collectAsStateWithLifecycle(initialValue = emptyList())
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
@@ -227,7 +229,7 @@ fun ProjectScreen(
     SettingsExpressiveTheme {
     Scaffold(topBar = {
         Column {
-            AppHeader(project?.name ?: uiContext.getString(R.string.wp_workspace_page), subtitle = project?.let { container.workspace.describe(it).kindLabel }, onBack = onBack,
+            AppHeader(project?.let(workspaceName) ?: uiContext.getString(R.string.wp_workspace_page), subtitle = project?.let { container.workspace.describe(it).kindLabel }, onBack = onBack,
                 actions = { ExpressiveRefreshButton(uiContext.getString(R.string.wp_refresh_workspace), onClick = { refresh++ }) })
             com.androidharness.app.ui.common.SshWorkspaceBar(container, ssh, includeStatusBarPadding = false)
         }
@@ -242,7 +244,7 @@ fun ProjectScreen(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         SettingsHeroBadge(project.id.hashCode(), size = 72.dp) { tint -> Icon(workspaceKindIcon(project.kind), null, Modifier.size(32.dp), tint = tint) }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(project.name, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(workspaceName(project), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(git?.branch?.let { uiContext.getString(R.string.ui_branch_1649, (it).toString()) } ?: git?.note ?: uiContext.getString(R.string.ui_checking_repository),
                                 style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                             git?.changedFiles?.let { count -> Text(if (count == 0) uiContext.getString(R.string.ui_working_tree_clean) else "$count changed ${if (count == 1) "file" else "files"}",

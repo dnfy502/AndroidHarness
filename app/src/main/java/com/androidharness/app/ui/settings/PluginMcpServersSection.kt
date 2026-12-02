@@ -30,6 +30,7 @@ internal fun PluginMcpServersSection(container: AppContainer, onOpenPlugins: () 
     configuration: HarnessConfigRepository = container.configuration) {
     val current by container.workspace.current.collectAsStateWithLifecycle(initialValue = null)
     val project by container.workspace.currentProject.collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val workspace = workspaceOverride ?: current
     val pluginRevision by plugins.revision.collectAsStateWithLifecycle()
     val configRevision by configuration.revision.collectAsStateWithLifecycle()
@@ -58,7 +59,7 @@ internal fun PluginMcpServersSection(container: AppContainer, onOpenPlugins: () 
                 val origin = requireNotNull(resolved?.serverSources?.get(server.name))
                 val global = origin.source.startsWith("Managed/Global/") || origin.source.startsWith("Global/")
                 val scopeName = if (global) stringResource(R.string.config_global) else if (workspaceOverride == null)
-                    project?.name ?: stringResource(R.string.ui_app_workspace) else stringResource(R.string.config_project)
+                    project?.let(displayName) ?: stringResource(R.string.ui_app_workspace) else stringResource(R.string.config_project)
                 val status = workspace?.let { statuses[container.mcp.workspaceConnectionName(it, server)] } ?: statuses[server.name]
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(Icons.Rounded.Hub, null, Modifier.size(24.dp))

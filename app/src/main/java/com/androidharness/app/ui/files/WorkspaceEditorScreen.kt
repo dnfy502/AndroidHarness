@@ -63,6 +63,7 @@ internal fun WorkspaceEditorScreen(
         .collectAsStateWithLifecycle(initialValue = null)
     val project by remember(sessionId, projectId) { container.workspace.projectForTools(sessionId, projectId) }
         .collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val identity = fs?.displayPath
     val workspaceKey = remember(identity, sessionId, projectId) { identity?.let { EditorDraftStore.key(sessionId, projectId, it, "<open-tabs>") } }
     var workspace by remember(workspaceKey) { mutableStateOf<EditorWorkspace?>(null) }
@@ -152,7 +153,7 @@ internal fun WorkspaceEditorScreen(
     ) + listOfNotNull(onOpenTerminal?.let { action -> WorkspaceCommand("Open terminal", "Terminal for this workspace", Icons.Outlined.Terminal) { tools = null; actions.close?.invoke(action) ?: action() } })
     val chrome: @Composable () -> Unit = {
         Column {
-            AppHeader(title = uiContext.getString(R.string.ui_editor), subtitle = if(state?.paths?.size == 1) active else project?.name ?: identity?.substringBefore(" [primary=")?.substringAfterLast('/') ?: "Workspace", onBack = { actions.close?.invoke(onBack) ?: onBack() },
+            AppHeader(title = uiContext.getString(R.string.ui_editor), subtitle = if(state?.paths?.size == 1) active else project?.let(displayName) ?: identity?.substringBefore(" [primary=")?.substringAfterLast('/') ?: "Workspace", onBack = { actions.close?.invoke(onBack) ?: onBack() },
                 actions = {
                     FilledTonalButton(onClick = { openFiles = true }, contentPadding = PaddingValues(horizontal = 12.dp),
                         modifier = Modifier.heightIn(min = 44.dp).semantics { contentDescription = uiContext.getString(R.string.ui_open_files_open, (state?.paths?.size ?: 0).toString()) }) {

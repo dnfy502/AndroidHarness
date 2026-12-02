@@ -82,6 +82,7 @@ fun AutomationScreen(
     val allTasks by manager.repository.tasks.collectAsStateWithLifecycle()
     val allHistory by manager.repository.history.collectAsStateWithLifecycle()
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val tasks = if (projectId == null) allTasks else allTasks.filter { it.projectId == projectId }
     val taskIds = tasks.map { it.id }.toSet()
     val history = if (projectId == null) allHistory else allHistory.filter { it.taskId in taskIds }
@@ -115,7 +116,7 @@ fun AutomationScreen(
         topBar = {
             AppHeader(
                 uiContext.getString(R.string.ui_automation),
-                subtitle = if (projectId == null) uiContext.getString(R.string.ui_run_agent_tasks_on_your_schedule) else project?.name ?: uiContext.getString(R.string.ui_project_unavailable),
+                subtitle = if (projectId == null) uiContext.getString(R.string.ui_run_agent_tasks_on_your_schedule) else project?.let(displayName) ?: uiContext.getString(R.string.ui_project_unavailable),
                 onBack = onBack,
             )
         },
@@ -130,7 +131,7 @@ fun AutomationScreen(
         ) {
             item {
                 AutomationSummaryCard(
-                    projectName = project?.name,
+                    projectName = project?.let(displayName),
                     taskCount = tasks.size,
                     scheduledCount = tasks.count {
                         it.enabled && it.schedule != AutomationSchedule.MANUAL
@@ -215,7 +216,7 @@ fun AutomationScreen(
                 } else {
                     items(tasks, key = { it.id }) { task ->
                         AutomationTaskCard(
-                            task = task.copy(projectName = projects.firstOrNull { it.id == task.projectId }?.name ?: task.projectName),
+                            task = task.copy(projectName = projects.firstOrNull { it.id == task.projectId }?.let(displayName) ?: task.projectName),
                             onRun = { act { manager.runNow(task.id) } },
                             onEdit = {
                                 editingId = task.id
@@ -243,7 +244,7 @@ fun AutomationScreen(
         AutomationEditorDialog(
             container = container,
             task = editing,
-            projectName = editing?.projectName ?: project?.name.orEmpty(),
+            projectName = editing?.projectName ?: project?.let(displayName).orEmpty(),
             onDismiss = { showEditor = false },
             onDelete = editing?.let { task ->
                 {
@@ -257,7 +258,7 @@ fun AutomationScreen(
                         title = title,
                         prompt = prompt,
                         projectId = requireNotNull(project).id,
-                        projectName = requireNotNull(project).name,
+                        projectName = displayName(requireNotNull(project)),
                     )
                     manager.save(
                         base.copy(

@@ -145,6 +145,7 @@ fun FilesScreen(
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     com.androidharness.app.ui.common.ShizukuWorkspaceWarningEffect(container.shizuku)
+    val workspaceDisplayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val scheme = MaterialTheme.colorScheme
@@ -334,7 +335,7 @@ fun FilesScreen(
         topBar = {
             AppHeader(
                 title = if (selecting) "${selectedNodes.size} selected"
-                    else currentWorkspace?.name?.takeIf { projectId != null } ?: uiContext.getString(R.string.ui_files),
+                    else currentWorkspace?.takeIf { projectId != null }?.let(workspaceDisplayName) ?: uiContext.getString(R.string.ui_files),
                 subtitle = if (currentPath == ".") fs?.displayPath.orEmpty()
                 else "${fs?.displayPath.orEmpty().substringAfterLast('/')}/$currentPath",
                 onBack = { if (selecting) closeSelection() else onBack() },

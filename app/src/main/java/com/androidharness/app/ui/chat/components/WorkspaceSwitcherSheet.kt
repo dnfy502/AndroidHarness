@@ -79,6 +79,7 @@ fun WorkspaceSwitcher(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val workspaces by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     val projects by container.workspace.workProjects.collectAsStateWithLifecycle(initialValue = emptyList())
     val chatProject by remember(sessionId) { container.workspace.workProjectForChat(sessionId) }.collectAsStateWithLifecycle(initialValue = null)
@@ -95,7 +96,7 @@ fun WorkspaceSwitcher(
     when (stage) {
         SwitcherStage.LIST -> WorkspaceSwitcherSheet(
             workspaces = workspaces, currentWorkspaceId = currentWorkspaceId, chat = sessionId != null,
-            project = chatProject, describe = container.workspace::describe,
+            project = chatProject, describe = container.workspace::describe, displayName = displayName,
             onSelect = { onSelect(it); onDismiss() },
             onAddFolder = { stage = SwitcherStage.ADD },
             onNewProject = if (chatContext) ({ stage = SwitcherStage.NEW_PROJECT }) else null,
@@ -146,6 +147,7 @@ private fun WorkspaceSwitcherSheet(
     chat: Boolean,
     project: WorkProjectEntity?,
     describe: (ProjectEntity) -> com.androidharness.app.workspace.WorkspaceDescription,
+    displayName: (ProjectEntity) -> String,
     onSelect: (String) -> Unit,
     onAddFolder: () -> Unit,
     onNewProject: (() -> Unit)?,
@@ -176,7 +178,7 @@ private fun WorkspaceSwitcherSheet(
                     if (project != null && selection != null) {
                         val members = selection.grants.mapNotNull { grant -> workspaces.firstOrNull { it.id == grant.projectId }?.let { it to grant } }
                         itemsIndexed(members, key = { _, it -> it.first.id }) { index, (workspace, grant) ->
-                            ExpressiveListRow(index, members.size, workspace.name, subtitle = describe(workspace).kindLabel,
+                            ExpressiveListRow(index, members.size, displayName(workspace), subtitle = describe(workspace).kindLabel,
                                 modifier = Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec()),
                                 leading = { ExpressiveIconBadge(workspaceKindIcon(workspace.kind), selected = workspace.id == selection.primaryId) },
                                 trailing = {
@@ -193,7 +195,7 @@ private fun WorkspaceSwitcherSheet(
                         itemsIndexed(workspaces, key = { _, it -> it.id }) { index, workspace ->
                             val current = workspace.id == currentWorkspaceId
                             val description = describe(workspace)
-                            ExpressiveListRow(index, workspaces.size, workspace.name,
+                            ExpressiveListRow(index, workspaces.size, displayName(workspace),
                                 subtitle = description.kindLabel + " · " + context.getString(if (description.shellCapable) R.string.wp_full_shell else R.string.wp_file_tools),
                                 selected = current, onClick = { onSelect(workspace.id) },
                                 modifier = Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec()),
@@ -201,7 +203,7 @@ private fun WorkspaceSwitcherSheet(
                                 trailing = {
                                     if (current) ExpressivePill(context.getString(R.string.wp_current), strong = true)
                                     else if (workspace.kind != "APP") ExpressiveIconButton(onClick = { onDelete(workspace) }) {
-                                        Icon(Icons.Outlined.DeleteOutline, context.getString(R.string.wp_remove_workspace, workspace.name),
+                                        Icon(Icons.Outlined.DeleteOutline, context.getString(R.string.wp_remove_workspace, displayName(workspace)),
                                             Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
                                     }
                                 })

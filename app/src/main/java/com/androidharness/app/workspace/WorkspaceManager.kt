@@ -62,6 +62,16 @@ class WorkspaceManager(
     private fun phoneStorageGranted(): Boolean =
         runCatching { com.androidharness.app.data.env.StorageAccess.isGranted(context) }.getOrDefault(false)
 
+    /**
+     * Last known storage grant. Refreshed by the UI on resume ([refreshStorageGrant]) and
+     * combined into the workspace/FS flows so they re-emit when the user returns from the
+     * permission screen.
+     */
+    private val storageGrant = kotlinx.coroutines.flow.MutableStateFlow(phoneStorageGranted())
+    val storageGranted: kotlinx.coroutines.flow.StateFlow<Boolean> = storageGrant
+
+    fun refreshStorageGrant() { storageGrant.value = phoneStorageGranted() }
+
     val projects: Flow<List<ProjectEntity>> = dao.projectsFlow()
 
     /** Projects the user created. Adding a workspace never adds one. */
@@ -132,7 +142,7 @@ class WorkspaceManager(
         list.firstOrNull() ?: ensureDefaultProject(list)
     }
 
-    val current: Flow<WorkspaceFs> = currentProject.map { fsFor(it) }
+    val current: Flow<WorkspaceFs> = combine(currentProject, storageGrant) { project, _ -> fsFor(project) }
 
     suspend fun currentOnce(): WorkspaceFs = current.first()
 
@@ -164,8 +174,8 @@ class WorkspaceManager(
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun forChat(sessionId: String?): Flow<WorkspaceFs?> = projectForChat(sessionId).flatMapLatest { project ->
         if (project == null) flowOf(null)
-        else if (sessionId == null) flowOf(fsFor(project))
-        else combine(dao.sessionFlow(sessionId), projects) { saved, available ->
+        else if (sessionId == null) storageGrant.map { fsFor(project) }
+        else combine(dao.sessionFlow(sessionId), projects, storageGrant) { saved, available, _ ->
             saved?.let { runCatching { scopedFs(it.workspaceSelectionJson, project, available) }.getOrNull() }
         }
     }
@@ -177,7 +187,9 @@ class WorkspaceManager(
             .distinctUntilChanged { previous, next -> previous?.copy(lastUsedAt = 0) == next?.copy(lastUsedAt = 0) }
 
     fun forTools(sessionId: String?, projectId: String?): Flow<WorkspaceFs?> = if (sessionId != null) forChat(sessionId)
-        else projectForTools(null, projectId).map { project -> project?.let { runCatching { fsFor(it) }.getOrNull() } }
+        else combine(projectForTools(null, projectId), storageGrant) { project, _ ->
+            project?.let { runCatching { fsFor(it) }.getOrNull() }
+        }
 
     suspend fun projectForSession(sessionId: String): ProjectEntity =
         projectForChat(sessionId).first() ?: error("This chat's workspace is unavailable. Choose a workspace for this chat.")
@@ -239,7 +251,7 @@ class WorkspaceManager(
         // migrate: first access creates the app workspace project
         val project = existing.firstOrNull() ?: ProjectEntity(
             id = UUID.randomUUID().toString(),
-            name = "App workspace",
+            name = DEFAULT_APP_WORKSPACE_NAME,
             kind = KIND_APP,
             uri = null,
             lastUsedAt = System.currentTimeMillis(),
@@ -427,6 +439,16 @@ class WorkspaceManager(
     }
 
     /**
+     * Plain-language name for a workspace. The built-in default is a moving target: it
+     * reads the phone's shared storage once all-files access is granted and the private
+     * app folder before that, so it is derived instead of trusting the stored row name.
+     * Other workspaces keep their stored name, and a renamed default keeps its custom
+     * name because it no longer matches [DEFAULT_APP_WORKSPACE_NAME].
+     */
+    fun displayName(project: ProjectEntity, granted: Boolean = storageGrant.value): String =
+        displayName(project.name, project.kind, granted)
+
+    /**
      * Plain-language description + shell capability for the workspace list UI.
      */
     fun describe(project: ProjectEntity): WorkspaceDescription {
@@ -440,11 +462,10 @@ class WorkspaceManager(
                 shellCapable = true
             }
             KIND_APP -> {
-                if (phoneStorageGranted()) {
-                    kindLabel = "Phone storage"
+                kindLabel = displayName(project)
+                if (storageGrant.value) {
                     kindSub = "Shared storage (${phoneStorageRoot.path}): file tools and shell, gated by permissions"
                 } else {
-                    kindLabel = "App workspace"
                     kindSub = "Private app folder: shell always works, safest option"
                 }
                 shellCapable = true
@@ -504,6 +525,21 @@ class WorkspaceManager(
         const val KIND_SHELL = "SHELL"
         const val KIND_SSH = "SSH"
         const val SHARED_FOLDER_NAME = "AndroidHarness"
+
+        /** Name stored on the built-in workspace when it is created. */
+        const val DEFAULT_APP_WORKSPACE_NAME = "App workspace"
+
+        /**
+         * Display name of the built-in workspace. Pure so it is unit-testable without a
+         * Context. A stored name that differs from [DEFAULT_APP_WORKSPACE_NAME] is a user
+         * rename and is preserved. Other kinds always keep their stored name.
+         */
+        fun displayName(name: String, kind: String, storageGranted: Boolean): String = when {
+            kind != KIND_APP -> name
+            name != DEFAULT_APP_WORKSPACE_NAME -> name
+            storageGranted -> "Phone storage"
+            else -> "App storage"
+        }
 
         /**
          * A mapped path alone does not grant permission to read or write it. Without the

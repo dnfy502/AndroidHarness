@@ -278,6 +278,7 @@ private fun ChatScreenContent(
     }
     val desktopLayout = com.androidharness.app.ui.LocalDesktopLayout.current
     val currentProject by viewModel.activeWorkspace.collectAsStateWithLifecycle(initialValue = null)
+    val workspaceDisplayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(viewModel.container)
     // Projects are optional. The default phone-storage/App workspace stays unlabelled.
     val attachedProject by remember(state.sessionId) {
         viewModel.container.workspace.workProjectForChat(state.sessionId)
@@ -1567,7 +1568,7 @@ private fun ChatScreenContent(
                 canOpenGitHub = currentProject != null,
                 onOpenGitHub = {
                     // Keep the review tied to the workspace selected when opened.
-                    currentProject?.let { githubProject = it.id to it.name }
+                    currentProject?.let { githubProject = it.id to workspaceDisplayName(it) }
                 },
                 showWebPreviewShortcut = webPreviewAvailable,
                 onOpenWebPreview = { webPreviewUrl = null; showWebPreview = true },
@@ -2777,7 +2778,7 @@ private fun ChatScreenContent(
                         currentProject?.let { project ->
                             scheduleDraft = com.androidharness.app.automation.AutomationTask(
                                 title = composerText.trim().lineSequence().first().take(64), prompt = composerText.trim(),
-                                projectId = project.id, projectName = project.name, targetSessionId = state.sessionId,
+                                projectId = project.id, projectName = workspaceDisplayName(project), targetSessionId = state.sessionId,
                                 providerId = state.activeProvider?.id, model = state.effectiveModel,
                                 schedule = com.androidharness.app.automation.AutomationSchedule.ONCE,
                                 unmeteredOnly = toastContext.getSharedPreferences("schedule_preferences", android.content.Context.MODE_PRIVATE).getBoolean("unmetered", false))

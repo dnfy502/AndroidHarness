@@ -126,6 +126,7 @@ fun WorkProjectScreen(
 ) {
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val projects by container.workspace.workProjects.collectAsStateWithLifecycle(initialValue = null)
     val workspaces by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     val sessions by container.sessions.sessions.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -177,7 +178,7 @@ fun WorkProjectScreen(
                     val grants = selection?.grants.orEmpty()
                     itemsIndexed(grants, key = { _, it -> "workspace-${it.projectId}" }) { index, grant ->
                         val workspace = workspaces.firstOrNull { it.id == grant.projectId }
-                        ExpressiveListRow(index, grants.size + 1, workspace?.name ?: context.getString(R.string.wp_editor_unavailable),
+                        ExpressiveListRow(index, grants.size + 1, workspace?.let(displayName) ?: context.getString(R.string.wp_editor_unavailable),
                             subtitle = workspace?.let { container.workspace.describe(it).kindLabel },
                             onClick = workspace?.let { { onOpenWorkspace(it.id) } },
                             modifier = Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec()),

@@ -90,6 +90,7 @@ fun ProjectEditorSheet(
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val workspaces by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     var name by rememberSaveable(project?.id) { mutableStateOf(project?.name.orEmpty()) }
     var chatNames by rememberSaveable(project?.id) { mutableStateOf(project?.chatNamePattern.orEmpty()) }
@@ -177,7 +178,7 @@ fun ProjectEditorSheet(
                         val grant = draft.grants.firstOrNull { it.projectId == workspace.id }
                         val primary = grant != null && draft.primaryId == workspace.id
                         Column(Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec())) {
-                            ExpressiveListRow(0, 1, workspace.name, subtitle = container.workspace.describe(workspace).kindLabel,
+                            ExpressiveListRow(0, 1, displayName(workspace), subtitle = container.workspace.describe(workspace).kindLabel,
                                 selected = grant != null, enabled = !saving,
                                 onClick = {
                                     update(draft.copy(grants = if (grant == null) draft.grants + ChatWorkspaceGrant(workspace.id, true)

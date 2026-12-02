@@ -59,7 +59,7 @@ internal fun SyncSettingsSection(c: AppContainer) {
     val fs = remember(project) { project?.let { runCatching { c.workspace.fsFor(it) }.getOrNull() } }
     SettingsPanel(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            WorkspaceChoice(projects, project, !locked) { selectedProject = it }
+            WorkspaceChoice(projects, project, !locked, com.androidharness.app.ui.common.rememberWorkspaceDisplayName(c)) { selectedProject = it }
             Text(stringResource(R.string.sync_local_hint), style = MaterialTheme.typography.bodySmall)
             if (fs?.shellRoot == null) Text(stringResource(R.string.transfer_local_required), color = MaterialTheme.colorScheme.error)
             var choosing by remember { mutableStateOf(false) }
@@ -213,7 +213,7 @@ internal fun FtpServerSection(c: AppContainer) {
                 Text(stringResource(R.string.ftp_server_background_hint), style = MaterialTheme.typography.bodySmall)
                 Button(onClick = { c.ftpShare.stop() }) { Text(stringResource(R.string.ftp_server_stop)) }
             } else {
-                WorkspaceChoice(projects, project, true) { projectId = it }
+                WorkspaceChoice(projects, project, true, com.androidharness.app.ui.common.rememberWorkspaceDisplayName(c)) { projectId = it }
                 if (fs?.shellRoot == null) Text(stringResource(R.string.transfer_local_required), color = MaterialTheme.colorScheme.error)
                 TransferField(port, { port = it.filter(Char::isDigit).take(5) }, R.string.transfer_port, false, number = true)
                 TransferField(username, { username = it.take(100) }, R.string.transfer_username, false)
@@ -239,13 +239,13 @@ internal fun FtpServerSection(c: AppContainer) {
 }
 
 @Composable
-private fun WorkspaceChoice(projects: List<ProjectEntity>, selected: ProjectEntity?, enabled: Boolean, onSelect: (String) -> Unit) {
+private fun WorkspaceChoice(projects: List<ProjectEntity>, selected: ProjectEntity?, enabled: Boolean, displayName: (ProjectEntity) -> String, onSelect: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Text(stringResource(R.string.transfer_workspace), style = MaterialTheme.typography.labelMedium)
     Box {
-        OutlinedButton(enabled = enabled && projects.isNotEmpty(), onClick = { open = true }) { Text(selected?.name ?: stringResource(R.string.transfer_choose_workspace)) }
+        OutlinedButton(enabled = enabled && projects.isNotEmpty(), onClick = { open = true }) { Text(selected?.let(displayName) ?: stringResource(R.string.transfer_choose_workspace)) }
         ExpressiveDropdownMenu(open, { open = false }) {
-            projects.forEach { project -> ExpressiveDropdownMenuItem(text = { Text(project.name) }, onClick = { open = false; onSelect(project.id) }) }
+            projects.forEach { project -> ExpressiveDropdownMenuItem(text = { Text(displayName(project)) }, onClick = { open = false; onSelect(project.id) }) }
         }
     }
 }

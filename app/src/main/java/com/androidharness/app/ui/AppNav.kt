@@ -105,6 +105,15 @@ import com.androidharness.app.ui.common.TextButton
 @Composable
 fun AppNav(container: AppContainer) {
     androidx.compose.runtime.LaunchedEffect(container) { container.sessions.repairChatTitles() }
+    androidx.compose.runtime.LaunchedEffect(container) { container.workspace.refreshStorageGrant() }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(container, lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) container.workspace.refreshStorageGrant()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     com.androidharness.app.ui.settings.LocalModelWarningDialog(container.localModels)
     val nav = rememberNavController()
@@ -219,14 +228,15 @@ fun AppNav(container: AppContainer) {
         ?: currentEntry?.arguments?.getString("project")?.takeIf { it.isNotBlank() }
     val currentWorkspace by remember(workspaceSessionId, workspaceProjectId) { container.workspace.projectForTools(workspaceSessionId, workspaceProjectId) }
         .collectAsStateWithLifecycle(initialValue = null)
+    val workspaceDisplayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val chatWorkspaceSelection by remember(workspaceSessionId) { container.workspace.selectionForChat(workspaceSessionId) }
         .collectAsStateWithLifecycle(initialValue = null)
     val chatWorkspaceContext = workspaceSessionId != null || workspaceChatViewModel != null
     val workspaceSummary = if (chatWorkspaceContext) {
         val count = chatWorkspaceSelection?.grants?.size ?: 1
         "$count workspace${if (count == 1) "" else "s"}" +
-            currentWorkspace?.name?.let { " · Primary: $it" }.orEmpty()
-    } else currentWorkspace?.name ?: uiContext.getString(R.string.ui_choose_workspace)
+            currentWorkspace?.let { " · Primary: ${workspaceDisplayName(it)}" }.orEmpty()
+    } else currentWorkspace?.let(workspaceDisplayName) ?: uiContext.getString(R.string.ui_choose_workspace)
     val activeFs by remember(workspaceSessionId, workspaceProjectId) { container.workspace.forTools(workspaceSessionId, workspaceProjectId) }
         .collectAsStateWithLifecycle(initialValue = null)
     var workspaceError by remember { mutableStateOf<String?>(null) }
@@ -1080,7 +1090,7 @@ fun AppNav(container: AppContainer) {
 
     val detailTargets = sessions.filter { it.id in batchDetails }
     if (detailTargets.isNotEmpty()) ChatBatchDetailsDialog(detailTargets,
-        workspace = { session -> allWorkspaces.firstOrNull { it.id == session.projectId }?.name ?: uiContext.getString(R.string.sidebar_other_chats) },
+        workspace = { session -> allWorkspaces.firstOrNull { it.id == session.projectId }?.let(workspaceDisplayName) ?: uiContext.getString(R.string.sidebar_other_chats) },
         model = { session ->
             val choice = if (settings.sameModelAcrossChats) com.androidharness.app.data.ChatModelSelection.from(settings, providers).active
                 else runCatching { com.androidharness.app.data.ChatModelSelection.decode(session.modelSelectionJson)?.active
@@ -1132,7 +1142,7 @@ fun AppNav(container: AppContainer) {
         AlertDialog(onDismissRequest = { detailsSession = null }, title = { Text(uiContext.getString(R.string.ui_chat_details)) },
             text = { Column(Modifier.heightIn(max = 340.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(session.title, style = MaterialTheme.typography.titleSmall)
-                Text(uiContext.getString(R.string.ui_workspace_1707, (allWorkspaces.firstOrNull { it.id == session.projectId }?.name ?: "Other chats").toString()))
+                Text(uiContext.getString(R.string.ui_workspace_1707, (allWorkspaces.firstOrNull { it.id == session.projectId }?.let(workspaceDisplayName) ?: "Other chats").toString()))
                 Text(uiContext.getString(R.string.ui_model_1708, (choice?.model ?: "Unavailable").toString()))
                 Text(uiContext.getString(R.string.ui_tokens_used, (formatTokens(session.totalInputTokens + session.totalOutputTokens)).toString()))
                 Text(uiContext.getString(R.string.ui_updated_1710, (formatRelativeTime(session.updatedAt)).toString()))

@@ -59,6 +59,7 @@ internal fun ScheduleMessageSheet(
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val sessions by container.sessions.sessions.collectAsStateWithLifecycle(initialValue = emptyList())
     val providers by container.providers.providers.collectAsStateWithLifecycle(initialValue = emptyList())
     val catalogs by container.providers.catalogs.collectAsStateWithLifecycle(initialValue = emptyMap())
@@ -110,8 +111,8 @@ internal fun ScheduleMessageSheet(
         scope.launch {
             try {
                 val task = (initial ?: AutomationTask(title = prompt.trim().lineSequence().first().take(64),
-                    prompt = prompt.trim(), projectId = requireNotNull(projectId), projectName = requireNotNull(project).name)).copy(
-                    prompt = prompt.trim(), projectId = requireNotNull(projectId), projectName = requireNotNull(project).name,
+                    prompt = prompt.trim(), projectId = requireNotNull(projectId), projectName = displayName(requireNotNull(project)))).copy(
+                    prompt = prompt.trim(), projectId = requireNotNull(projectId), projectName = displayName(requireNotNull(project)),
                     targetSessionId = sessionId, providerId = providerId, model = model, schedule = schedule,
                     scheduledAt = if (schedule == AutomationSchedule.ONCE) at else null, hour = date.hour, minute = date.minute,
                     unmeteredOnly = unmetered, enabled = initial?.enabled ?: true)
@@ -214,7 +215,7 @@ internal fun ScheduleMessageSheet(
                             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large) {
                                 Column {
                                     ScheduleRow(Icons.AutoMirrored.Outlined.Chat, uiContext.getString(R.string.ui_chat), if (sessionId == null) uiContext.getString(R.string.settings_telegram_new_chat) else session?.title ?: uiContext.getString(R.string.ui_chat_unavailable)) { page = SchedulePage.CHAT }
-                                    ScheduleRow(Icons.Outlined.Folder, uiContext.getString(R.string.ui_workspace), project?.name ?: uiContext.getString(R.string.ui_choose_workspace), enabled = sessionId == null) { page = SchedulePage.WORKSPACE }
+                                    ScheduleRow(Icons.Outlined.Folder, uiContext.getString(R.string.ui_workspace), project?.let(displayName) ?: uiContext.getString(R.string.ui_choose_workspace), enabled = sessionId == null) { page = SchedulePage.WORKSPACE }
                                     ScheduleRow(Icons.Outlined.AutoAwesome, uiContext.getString(R.string.ui_model), model ?: uiContext.getString(R.string.settings_provider_choose_model_title)) { page = SchedulePage.MODEL }
                                 }
                             }
@@ -238,14 +239,14 @@ internal fun ScheduleMessageSheet(
                         if (page == SchedulePage.CHAT) {
                             item { ScheduleRow(Icons.Outlined.Add, uiContext.getString(R.string.settings_telegram_new_chat), uiContext.getString(R.string.ui_start_a_fresh_conversation)) { sessionId = null; page = SchedulePage.DETAILS } }
                             items(sessions.filter { it.title.contains(query, ignoreCase = true) }, key = { it.id }) { chat ->
-                                ScheduleRow(Icons.AutoMirrored.Outlined.Chat, chat.title, projects.firstOrNull { it.id == chat.projectId }?.name ?: "Workspace unavailable",
+                                ScheduleRow(Icons.AutoMirrored.Outlined.Chat, chat.title, projects.firstOrNull { it.id == chat.projectId }?.let(displayName) ?: "Workspace unavailable",
                                     enabled = projects.any { it.id == chat.projectId }) {
                                     sessionId = chat.id; projectId = chat.projectId; page = SchedulePage.DETAILS
                                 }
                             }
                         } else if (page == SchedulePage.WORKSPACE) {
-                            items(projects.filter { it.name.contains(query, ignoreCase = true) }, key = { it.id }) { workspace ->
-                                ScheduleRow(Icons.Outlined.Folder, workspace.name, "") { projectId = workspace.id; page = SchedulePage.DETAILS }
+                            items(projects.filter { displayName(it).contains(query, ignoreCase = true) }, key = { it.id }) { workspace ->
+                                ScheduleRow(Icons.Outlined.Folder, displayName(workspace), "") { projectId = workspace.id; page = SchedulePage.DETAILS }
                             }
                         } else {
                             items(providers.filter { (it.enabled || query.isNotBlank()) && it.name.contains(query, ignoreCase = true) }, key = { it.id }) { p ->

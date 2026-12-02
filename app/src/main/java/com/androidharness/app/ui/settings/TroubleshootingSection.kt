@@ -53,6 +53,7 @@ internal fun TroubleshootingSection(container: AppContainer, onOpen: (SettingsPa
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val providers by container.providers.providers.collectAsStateWithLifecycle(initialValue = emptyList())
     val project by container.workspace.currentProject.collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val env by container.linuxEnv.state.collectAsStateWithLifecycle()
     val shizuku by container.shizuku.state.collectAsStateWithLifecycle()
     val service by container.shizuku.serviceState.collectAsStateWithLifecycle()
@@ -171,7 +172,7 @@ internal fun TroubleshootingSection(container: AppContainer, onOpen: (SettingsPa
         if (storage.granted) uiContext.getString(R.string.ui_the_app_has_storage_permission) else uiContext.getString(R.string.ui_grant_storage_access_to_complete_setup_and)) {
         if (!storage.granted) TextButton(onClick = storage.request) { Text(stringResource(R.string.settings_troubleshooting_grant)) }
     }
-    DiagnosticCard(localizedOption(DiagnosticArea.WORKSPACE.label), folder, (project?.name?.let { "$it\n" } ?: "") + when (folder) {
+    DiagnosticCard(localizedOption(DiagnosticArea.WORKSPACE.label), folder, (project?.let { "${displayName(it)}\n" } ?: "") + when (folder) {
         DiagnosticState.READY -> uiContext.getString(R.string.ui_the_folder_can_be_read_write_access)
         DiagnosticState.ISSUE -> uiContext.getString(R.string.ui_the_folder_is_unavailable_choose_it_again)
         DiagnosticState.CHECKING -> uiContext.getString(R.string.ui_checking_folder_access)

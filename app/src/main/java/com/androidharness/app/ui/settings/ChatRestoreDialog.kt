@@ -24,6 +24,7 @@ internal fun ChatRestoreDialog(container: AppContainer, missingWorkspaces: List<
     onDismiss: () -> Unit, onConfirm: (Map<String, String>) -> Unit) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     var mapping by remember(missingWorkspaces) { mutableStateOf(emptyMap<String, String>()) }
     var error by remember { mutableStateOf<String?>(null) }
     var adding by remember { mutableStateOf(false) }
@@ -50,10 +51,10 @@ internal fun ChatRestoreDialog(container: AppContainer, missingWorkspaces: List<
                     Text(source.name, style = MaterialTheme.typography.titleSmall)
                     Box {
                         OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-                            Text(projects.firstOrNull { it.id == mapping[source.id] }?.name ?: uiContext.getString(R.string.ui_choose_workspace))
+                            Text(projects.firstOrNull { it.id == mapping[source.id] }?.let(displayName) ?: uiContext.getString(R.string.ui_choose_workspace))
                         }
                         DropdownMenu(expanded, { expanded = false }) {
-                            projects.forEach { project -> DropdownMenuItem(text = { Text(project.name) }, onClick = {
+                            projects.forEach { project -> DropdownMenuItem(text = { Text(displayName(project)) }, onClick = {
                                 mapping = mapping + (source.id to project.id); expanded = false; error = null
                             }) }
                         }

@@ -53,6 +53,7 @@ internal fun PluginManagerSection(container: AppContainer, managerOverride: Plug
     val manager = managerOverride ?: container.pluginManager
     val current by container.workspace.current.collectAsStateWithLifecycle(initialValue = null)
     val project by container.workspace.currentProject.collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val fs = workspaceOverride ?: current
     val scope = rememberCoroutineScope()
     val revision by manager.revision.collectAsStateWithLifecycle()
@@ -161,7 +162,7 @@ internal fun PluginManagerSection(container: AppContainer, managerOverride: Plug
         if (busy) return
         val captured = fs
         reviewWorkspace = captured
-        reviewLabel = replacing?.scopeLabel ?: project?.name ?: captured?.displayPath.orEmpty()
+        reviewLabel = replacing?.scopeLabel ?: project?.let(displayName) ?: captured?.displayPath.orEmpty()
         busy = true; error = null; notice = null
         preparingOrigin = origin; preparingInput = fromInput
         operation = scope.launch {

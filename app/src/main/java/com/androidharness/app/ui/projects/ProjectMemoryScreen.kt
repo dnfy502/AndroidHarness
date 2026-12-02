@@ -27,6 +27,7 @@ import com.androidharness.app.ui.common.TextButton
 @Composable
 fun ProjectMemoryScreen(container: AppContainer, projectId: String, onBack: () -> Unit) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
+    val workspaceName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     val project = projects.firstOrNull { it.id == projectId }
     var baseline by rememberSaveable(projectId) { mutableStateOf("") }
@@ -59,7 +60,7 @@ fun ProjectMemoryScreen(container: AppContainer, projectId: String, onBack: () -
     com.androidharness.app.ui.settings.SettingsExpressiveTheme {
     Scaffold(topBar = {
         Column {
-            AppHeader(uiContext.getString(R.string.ui_memory), subtitle = project?.name, onBack = ::leave)
+            AppHeader(uiContext.getString(R.string.ui_memory), subtitle = project?.let(workspaceName), onBack = ::leave)
             com.androidharness.app.ui.common.SshWorkspaceBar(container, ssh, includeStatusBarPadding = false)
         }
     }) { padding ->

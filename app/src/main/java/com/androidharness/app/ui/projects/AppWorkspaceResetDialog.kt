@@ -42,6 +42,7 @@ internal fun AppWorkspaceResetDialog(
     onReset: (Set<String>) -> Unit,
 ) {
     val uiContext = LocalContext.current
+    val workspaceName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     var preview by remember(project.id) { mutableStateOf<AppWorkspaceResetPreview?>(null) }
     var error by remember(project.id) { mutableStateOf<String?>(null) }
     var resetting by remember(project.id) { mutableStateOf(false) }
@@ -57,7 +58,7 @@ internal fun AppWorkspaceResetDialog(
         title = { Text(uiContext.getString(R.string.wp_app_workspace_reset_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(project.name, style = MaterialTheme.typography.titleSmall)
+                Text(workspaceName(project), style = MaterialTheme.typography.titleSmall)
                 val review = preview
                 if (review == null && error == null) Text(uiContext.getString(R.string.wp_workspace_delete_checking))
                 if (review != null) {

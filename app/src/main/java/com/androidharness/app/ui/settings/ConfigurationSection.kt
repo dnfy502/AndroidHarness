@@ -41,6 +41,7 @@ import com.androidharness.app.ui.common.TextButton
 internal fun ConfigurationSection(container: AppContainer, workspaceOverride: WorkspaceFs? = null) {
     val workspace by container.workspace.current.collectAsStateWithLifecycle(initialValue = null)
     val project by container.workspace.currentProject.collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val fs = workspaceOverride ?: workspace
     val scope = rememberCoroutineScope()
     var global by rememberSaveable { mutableStateOf(false) }
@@ -108,7 +109,7 @@ internal fun ConfigurationSection(container: AppContainer, workspaceOverride: Wo
                         Icon(Icons.Rounded.DataObject, null, Modifier.size(32.dp))
                         Text(stringResource(if (global) R.string.config_global_title else R.string.config_project_title), style = MaterialTheme.typography.headlineSmall)
                         Text(stringResource(if (global) R.string.config_global_hint else R.string.config_project_hint), style = MaterialTheme.typography.bodyMedium)
-                        if (!global) Text(if (workspaceOverride == null) project?.name ?: stringResource(R.string.config_no_workspace)
+                        if (!global) Text(if (workspaceOverride == null) project?.let(displayName) ?: stringResource(R.string.config_no_workspace)
                             else fs?.displayPath?.substringAfterLast('/') ?: stringResource(R.string.config_no_workspace),
                             style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }

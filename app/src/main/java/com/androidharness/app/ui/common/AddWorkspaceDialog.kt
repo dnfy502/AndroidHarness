@@ -89,6 +89,12 @@ fun AddWorkspaceDialog(
     }
 
     val storageAccess = rememberStorageAccess()
+    // The built-in workspace is named from the current grant, not its stored row name.
+    val appWorkspaceName = com.androidharness.app.workspace.WorkspaceManager.displayName(
+        appProject?.name ?: com.androidharness.app.workspace.WorkspaceManager.DEFAULT_APP_WORKSPACE_NAME,
+        com.androidharness.app.workspace.WorkspaceManager.KIND_APP,
+        storageAccess.granted,
+    )
     // Set when the shared folder was tapped before all files access was on; the
     // folder is added as soon as the grant arrives (the screen refreshes on resume).
     var sharedPending by remember { mutableStateOf(false) }
@@ -132,7 +138,7 @@ fun AddWorkspaceDialog(
                         }, leading = { ExpressiveIconBadge(Icons.Outlined.FolderShared) })
                     ExpressiveListRow(2, 4, uiContext.getString(R.string.wp_add_picker), subtitle = uiContext.getString(R.string.wp_add_picker_sub),
                         onClick = onPickSaf, leading = { ExpressiveIconBadge(Icons.Outlined.FolderOpen) })
-                    ExpressiveListRow(3, 4, uiContext.getString(R.string.wp_add_app), subtitle = uiContext.getString(R.string.wp_add_app_sub),
+                    ExpressiveListRow(3, 4, appWorkspaceName, subtitle = uiContext.getString(R.string.wp_add_app_sub),
                         onClick = {
                             if (appProject != null) scope.launch {
                                 if (activateWorkspace) container.workspace.setActiveProject(appProject.id)

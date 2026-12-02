@@ -143,6 +143,7 @@ fun BuildTestScreen(
     val terminalState by terminal.state.collectAsStateWithLifecycle()
     val workspace by remember(sessionId, projectId) { container.workspace.forTools(sessionId, projectId) }.collectAsStateWithLifecycle(initialValue = null)
     val project by remember(sessionId, projectId) { container.workspace.projectForTools(sessionId, projectId) }.collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val scheme = MaterialTheme.colorScheme
     val statusColors = LocalStatusColors.current
     val store = remember { BuildCommandStore(container.appContext) }
@@ -257,7 +258,7 @@ fun BuildTestScreen(
         topBar = {
             AppHeader(
                 title = uiContext.getString(R.string.ui_build_test),
-                subtitle = project?.name ?: uiContext.getString(R.string.ui_project_checks),
+                subtitle = project?.let(displayName) ?: uiContext.getString(R.string.ui_project_checks),
                 onBack = onBack,
                 actions = {
                     IconButton(onClick = onOpenTerminal) {

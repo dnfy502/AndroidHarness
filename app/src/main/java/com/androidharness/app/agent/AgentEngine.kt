@@ -2636,7 +2636,9 @@ class AgentEngine(
         countMemoryUse: Boolean = true,
         onUsed: (List<com.androidharness.app.data.db.MemoryEntity>) -> Unit = {},
     ): String {
-        val sb = StringBuilder(com.androidharness.app.core.ChatExperience.systemPrompt())
+        val sb = StringBuilder(com.androidharness.app.core.ChatExperience.systemPrompt(
+            sharedStorageDefault = workspace is com.androidharness.app.workspace.PhoneStorageFs,
+        ))
         sb.append("\n\n# Research depth\n")
             .append(com.androidharness.app.core.ChatExperience.researchDepthPrompt(searchDepth))
         val effectiveImageFrequency = com.androidharness.app.core.ChatExperience

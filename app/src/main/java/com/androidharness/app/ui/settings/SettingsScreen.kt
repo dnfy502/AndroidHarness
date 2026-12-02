@@ -215,6 +215,7 @@ private fun SettingsScreenContent(
     val workspace by container.workspace.current.collectAsStateWithLifecycle(initialValue = null)
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     val currentProject by container.workspace.currentProject.collectAsStateWithLifecycle(initialValue = null)
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val envState by container.linuxEnv.state.collectAsStateWithLifecycle()
     val shizukuState by container.shizuku.state.collectAsStateWithLifecycle(initialValue = ShizukuState.NOT_INSTALLED)
     val serviceState by container.shizuku.serviceState.collectAsStateWithLifecycle(initialValue = UserServiceState.NOT_BOUND)
@@ -600,7 +601,7 @@ private fun SettingsScreenContent(
             title = { Text(stringResource(R.string.settings_workspace_delete_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.settings_workspace_delete_message, project.name))
+                    Text(stringResource(R.string.settings_workspace_delete_message, displayName(project)))
                     deleteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
@@ -645,6 +646,7 @@ private fun WorkspaceSection(
     onSelectWorkspace: (String) -> Unit,
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     com.androidharness.app.ui.common.ShizukuWorkspaceWarningEffect(container.shizuku)
     SettingsHeader(uiContext.getString(R.string.ui_workspace))
 
@@ -669,7 +671,7 @@ private fun WorkspaceSection(
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.settings_workspace_active), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
-                    Text(current.name, style = MaterialTheme.typography.titleMedium)
+                    Text(displayName(current), style = MaterialTheme.typography.titleMedium)
                     Text(
                         workspacePath ?: desc.kindLabel,
                         style = MaterialTheme.typography.bodySmall,
@@ -692,7 +694,7 @@ private fun WorkspaceSection(
                 val isActive = project.id == currentProject?.id
                 SettingRow(
                     icon = if (project.kind == "APP") Icons.Rounded.Folder else Icons.Rounded.FolderOpen,
-                    title = project.name,
+                    title = displayName(project),
                     subtitle = desc.kindLabel + " · " + if (desc.shellCapable) uiContext.getString(R.string.ui_full_shell_1091) else uiContext.getString(R.string.ui_file_tools_only_1092),
                     onClick = { onSelectWorkspace(project.id) }.takeIf { !isActive },
                     divider = index != projects.lastIndex,
@@ -701,7 +703,7 @@ private fun WorkspaceSection(
                             Icon(Icons.Rounded.CheckCircle, contentDescription = stringResource(R.string.settings_workspace_active), tint = MaterialTheme.colorScheme.primary)
                         } else if (project.kind != "APP") {
                             IconButton(onClick = { onDeleteWorkspace(project) }) {
-                                Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.settings_workspace_delete_cd, project.name), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
+                                Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.settings_workspace_delete_cd, displayName(project)), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
                             }
                         }
                     },
@@ -828,6 +830,7 @@ private fun CodeIntelligenceSection(
     currentProject: ProjectEntity?,
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
+    val displayName = com.androidharness.app.ui.common.rememberWorkspaceDisplayName(container)
     val codeGraphState by container.codeGraph.state.collectAsStateWithLifecycle()
     val workspaceRun by container.codeGraph.workspaceState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -934,7 +937,7 @@ private fun CodeIntelligenceSection(
                 Icon(Icons.Rounded.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(currentProject?.name ?: uiContext.getString(R.string.ui_no_workspace), style = MaterialTheme.typography.titleSmall)
+                    Text(currentProject?.let(displayName) ?: uiContext.getString(R.string.ui_no_workspace), style = MaterialTheme.typography.titleSmall)
                     Text(
                         rootPath ?: uiContext.getString(R.string.ui_this_workspace_does_not_expose_a_real),
                         style = MaterialTheme.typography.bodySmall,

@@ -501,9 +501,9 @@ class ChatViewModel(
             }
         }
         viewModelScope.launch {
-            activeWorkspace.collect { project ->
+            combine(activeWorkspace, c.workspace.storageGranted) { project, _ -> project }.collect { project ->
                 mentionCacheKey = null
-                _state.update { it.copy(workspaceName = project?.name ?: "Workspace unavailable", mentionFiles = emptyList()) }
+                _state.update { it.copy(workspaceName = project?.let { p -> c.workspace.displayName(p) } ?: "Workspace unavailable", mentionFiles = emptyList()) }
             }
         }
         viewModelScope.launch {
