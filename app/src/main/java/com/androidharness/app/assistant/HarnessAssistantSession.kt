@@ -25,9 +25,7 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.androidharness.app.AgentService
 import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
 import com.androidharness.app.R
 import com.androidharness.app.ui.common.RefreshRate
 import com.androidharness.app.ui.common.DialogHost
@@ -120,16 +118,7 @@ internal class HarnessAssistantSession(context: Context) : VoiceInteractionSessi
         setContent {
             CompositionLocalProvider(LocalDialogHost provides dialogs) {
                 AssistantPanelRoot(container, controller, showCount.intValue, visible.value, onDismiss = ::hide,
-                    onContinue = ::continueInApp, onOpenUrl = ::openUrl,
-                    onOpenSettings = {
-                        container.pendingSettingsScroll.value = com.androidharness.app.ui.settings.settingsTarget(
-                            com.androidharness.app.ui.settings.SettingsPage.AGENT,
-                            R.string.settings_permissions_title,
-                        )
-                        context.startActivity(Intent(context, MainActivity::class.java)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                        hide()
-                    })
+                    onOpenUrl = ::openUrl)
             }
         }
     }
@@ -186,17 +175,6 @@ internal class HarnessAssistantSession(context: Context) : VoiceInteractionSessi
         val uri = runCatching { Uri.parse(url.trim()) }.getOrNull()
         if (uri?.scheme?.lowercase() !in setOf("http", "https")) return
         val intent = Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        val opened = runCatching { context.startActivity(intent) }.isSuccess ||
-            runCatching { startAssistantActivity(intent) }.isSuccess
-        if (opened) hide() else Toast.makeText(context, R.string.assistant_open_failed, Toast.LENGTH_SHORT).show()
-    }
-
-    private fun continueInApp() {
-        val sid = controller.state.value.sessionId
-        val intent = Intent(context, MainActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            .apply { if (sid != null) putExtra(AgentService.EXTRA_SESSION_ID, sid) }
-        // The visible panel lets this app start an activity; the assistant stack is only a fallback.
         val opened = runCatching { context.startActivity(intent) }.isSuccess ||
             runCatching { startAssistantActivity(intent) }.isSuccess
         if (opened) hide() else Toast.makeText(context, R.string.assistant_open_failed, Toast.LENGTH_SHORT).show()

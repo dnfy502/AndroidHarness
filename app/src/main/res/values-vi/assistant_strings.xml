@@ -6,8 +6,6 @@
     <string name="assistant_send">"Gửi"</string>
     <string name="assistant_stop">"Dừng"</string>
     <string name="assistant_close">"Đóng"</string>
-    <string name="assistant_continue_in_app">"Tiếp tục trong ứng dụng"</string>
-    <string name="assistant_new_chat">"Câu hỏi mới"</string>
     <string name="assistant_drag_handle">"Kéo để đổi kích thước"</string>
     <string name="assistant_screen_this_screen">"Màn hình này"</string>
     <string name="assistant_mic">"Nói"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"Hãy kết nối %1$s trong AndroidHarness trước."</string>
     <string name="assistant_failed">"Không gửi được câu hỏi. Hãy thử lại."</string>
     <string name="assistant_open_failed">"Không mở được AndroidHarness."</string>
-    <string name="assistant_thinking_level">"Suy luận: %1$s"</string>
-    <string name="assistant_thinking_auto">"Tự quyết định suy luận"</string>
-    <string name="assistant_thinking_pick">"Chọn mức suy luận"</string>
     <string name="assistant_reading_screen">"Đang xem màn hình của bạn"</string>
     <string name="assistant_read_screen">"Đã xem màn hình của bạn"</string>
     <string name="assistant_sources_hide">"Ẩn nguồn"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"Chọn ứng dụng trợ lý"</string>
     <string name="assistant_settings_steps">"Trong cài đặt Android, mở Ứng dụng trợ lý số và chọn AndroidHarness. Bật Dùng văn bản trên màn hình và Dùng ảnh chụp màn hình để trợ lý thấy những gì bạn thấy."</string>
     <string name="assistant_settings_privacy">"Màn hình chỉ được chụp khi bạn gọi trợ lý, và chỉ được gửi tới mô hình khi câu hỏi của bạn liên quan đến nó. Các ứng dụng chặn ảnh chụp luôn được ẩn."</string>
-    <string name="assistant_settings_voice_first">"Bắt đầu bằng giọng nói"</string>
-    <string name="assistant_settings_voice_first_desc">"Nghe ngay khi trợ lý mở. Bạn vẫn có thể chuyển sang bàn phím."</string>
     <string name="assistant_settings_model">"Mô hình"</string>
     <string name="assistant_settings_model_follow">"Giống Trò chuyện"</string>
     <string name="assistant_settings_model_choose">"Chọn mô hình của trợ lý"</string>

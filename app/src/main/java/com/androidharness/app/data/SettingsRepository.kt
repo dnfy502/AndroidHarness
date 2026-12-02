@@ -146,8 +146,6 @@ data class AppSettings(
     val voiceAutoSendShowInPlus: Boolean = true,
     /** Silence before auto-sending dictation, in milliseconds (1000..5000, 100ms steps). */
     val voiceAutoSendTimeoutMs: Int = 2000,
-    /** The assistant panel over other apps starts listening as soon as it opens. */
-    val assistantVoiceFirst: Boolean = false,
     /** How hard the assistant panel thinks; each model maps it to its own levels or ignores it. */
     val assistantThinking: ThinkingLevel = ThinkingLevel.LOW,
     /** The assistant panel reads its answer aloud when the question was spoken. */
@@ -416,7 +414,6 @@ class SettingsRepository(private val context: Context) {
         val TTS_ALWAYS_SPEAK = booleanPreferencesKey("tts_always_speak")
         val VOICE_PROMO_SEEN = booleanPreferencesKey("voice_promo_seen")
         val VOICE_AUTO_SEND = booleanPreferencesKey("voice_auto_send")
-        val ASSISTANT_VOICE_FIRST = booleanPreferencesKey("assistant_voice_first")
         val ASSISTANT_THINKING = stringPreferencesKey("assistant_thinking")
         val ASSISTANT_SPEAK_REPLIES = booleanPreferencesKey("assistant_speak_replies")
         val ASSISTANT_PROVIDER = stringPreferencesKey("assistant_provider_id")
@@ -583,7 +580,6 @@ class SettingsRepository(private val context: Context) {
             ttsAlwaysSpeak = prefs[Keys.TTS_ALWAYS_SPEAK] ?: false,
             voicePromoSeen = prefs[Keys.VOICE_PROMO_SEEN] ?: false,
             voiceAutoSend = prefs[Keys.VOICE_AUTO_SEND] ?: false,
-            assistantVoiceFirst = prefs[Keys.ASSISTANT_VOICE_FIRST] ?: false,
             assistantThinking = prefs[Keys.ASSISTANT_THINKING]
                 ?.let { runCatching { ThinkingLevel.valueOf(it) }.getOrNull() }
                 ?: ThinkingLevel.LOW,
@@ -712,7 +708,6 @@ class SettingsRepository(private val context: Context) {
             p[Keys.TTS_SPEED] = s.ttsSpeed
             p[Keys.TTS_ALWAYS_SPEAK] = s.ttsAlwaysSpeak
             p[Keys.VOICE_AUTO_SEND] = s.voiceAutoSend
-            p[Keys.ASSISTANT_VOICE_FIRST] = s.assistantVoiceFirst
             p[Keys.ASSISTANT_THINKING] = s.assistantThinking.name
             p[Keys.ASSISTANT_SPEAK_REPLIES] = s.assistantSpeakReplies
             p[Keys.VOICE_AUTO_SEND_SHOW_IN_PLUS] = s.voiceAutoSendShowInPlus
@@ -1107,10 +1102,6 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setVoiceAutoSend(enabled: Boolean) {
         context.settingsStore.edit { it[Keys.VOICE_AUTO_SEND] = enabled }
-    }
-
-    suspend fun setAssistantVoiceFirst(enabled: Boolean) {
-        context.settingsStore.edit { it[Keys.ASSISTANT_VOICE_FIRST] = enabled }
     }
 
     suspend fun setAssistantThinking(level: ThinkingLevel) {

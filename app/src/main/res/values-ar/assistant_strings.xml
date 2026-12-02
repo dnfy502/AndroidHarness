@@ -6,8 +6,6 @@
     <string name="assistant_send">"إرسال"</string>
     <string name="assistant_stop">"إيقاف"</string>
     <string name="assistant_close">"إغلاق"</string>
-    <string name="assistant_continue_in_app">"المتابعة في التطبيق"</string>
-    <string name="assistant_new_chat">"سؤال جديد"</string>
     <string name="assistant_drag_handle">"اسحب لتغيير الحجم"</string>
     <string name="assistant_screen_this_screen">"هذه الشاشة"</string>
     <string name="assistant_mic">"تحدث"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"اربط %1$s في AndroidHarness أولاً."</string>
     <string name="assistant_failed">"تعذر إرسال سؤالك. حاول مرة أخرى."</string>
     <string name="assistant_open_failed">"تعذر فتح AndroidHarness."</string>
-    <string name="assistant_thinking_level">"التفكير: %1$s"</string>
-    <string name="assistant_thinking_auto">"يفكر من تلقاء نفسه"</string>
-    <string name="assistant_thinking_pick">"اختر مقدار التفكير"</string>
     <string name="assistant_reading_screen">"ينظر إلى شاشتك"</string>
     <string name="assistant_read_screen">"نظر إلى شاشتك"</string>
     <string name="assistant_sources_hide">"إخفاء المصادر"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"اختر تطبيق المساعد"</string>
     <string name="assistant_settings_steps">"في إعدادات Android، افتح تطبيق المساعد الرقمي واختر AndroidHarness. فعّل استخدام النص من الشاشة واستخدام لقطة الشاشة ليرى ما تراه."</string>
     <string name="assistant_settings_privacy">"تُلتقط الشاشة فقط عند استدعاء المساعد، ولا تُرسل إلى النموذج إلا عندما يكون سؤالك عنها. التطبيقات التي تمنع لقطات الشاشة تبقى مخفية."</string>
-    <string name="assistant_settings_voice_first">"البدء بالصوت"</string>
-    <string name="assistant_settings_voice_first_desc">"يستمع فور فتح المساعد. ما زال بإمكانك التبديل إلى لوحة المفاتيح."</string>
     <string name="assistant_settings_model">"النموذج"</string>
     <string name="assistant_settings_model_follow">"مثل الدردشة"</string>
     <string name="assistant_settings_model_choose">"اختر نموذج المساعد"</string>

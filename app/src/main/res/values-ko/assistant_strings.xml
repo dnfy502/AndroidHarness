@@ -6,8 +6,6 @@
     <string name="assistant_send">"보내기"</string>
     <string name="assistant_stop">"중지"</string>
     <string name="assistant_close">"닫기"</string>
-    <string name="assistant_continue_in_app">"앱에서 계속"</string>
-    <string name="assistant_new_chat">"새 질문"</string>
     <string name="assistant_drag_handle">"끌어서 크기 조절"</string>
     <string name="assistant_screen_this_screen">"이 화면"</string>
     <string name="assistant_mic">"말하기"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"먼저 AndroidHarness에서 %1$s을(를) 연결하세요."</string>
     <string name="assistant_failed">"질문을 보내지 못했습니다. 다시 시도하세요."</string>
     <string name="assistant_open_failed">"AndroidHarness를 열지 못했습니다."</string>
-    <string name="assistant_thinking_level">"사고: %1$s"</string>
-    <string name="assistant_thinking_auto">"스스로 판단"</string>
-    <string name="assistant_thinking_pick">"사고 강도 선택"</string>
     <string name="assistant_reading_screen">"화면을 보는 중"</string>
     <string name="assistant_read_screen">"화면을 봄"</string>
     <string name="assistant_sources_hide">"출처 숨기기"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"어시스턴트 앱 선택"</string>
     <string name="assistant_settings_steps">"Android 설정에서 디지털 어시스턴트 앱을 열고 AndroidHarness를 선택하세요. 화면의 텍스트 사용과 스크린샷 사용을 켜면 보이는 것을 인식합니다."</string>
     <string name="assistant_settings_privacy">"화면은 어시스턴트를 부를 때만 캡처되고, 질문이 화면에 관한 것일 때만 모델로 전송됩니다. 스크린샷을 막는 앱은 표시되지 않습니다."</string>
-    <string name="assistant_settings_voice_first">"음성으로 시작"</string>
-    <string name="assistant_settings_voice_first_desc">"어시스턴트가 열리면 바로 듣습니다. 언제든 키보드로 바꿀 수 있습니다."</string>
     <string name="assistant_settings_model">"모델"</string>
     <string name="assistant_settings_model_follow">"채팅과 동일"</string>
     <string name="assistant_settings_model_choose">"어시스턴트 모델 선택"</string>

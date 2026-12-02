@@ -6,8 +6,6 @@
     <string name="assistant_send">"ارسال"</string>
     <string name="assistant_stop">"توقف"</string>
     <string name="assistant_close">"بستن"</string>
-    <string name="assistant_continue_in_app">"ادامه در برنامه"</string>
-    <string name="assistant_new_chat">"سؤال جدید"</string>
     <string name="assistant_drag_handle">"برای تغییر اندازه بکشید"</string>
     <string name="assistant_screen_this_screen">"این صفحه"</string>
     <string name="assistant_mic">"صحبت"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"ابتدا %1$s را در AndroidHarness متصل کنید."</string>
     <string name="assistant_failed">"سؤال شما ارسال نشد. دوباره تلاش کنید."</string>
     <string name="assistant_open_failed">"AndroidHarness باز نشد."</string>
-    <string name="assistant_thinking_level">"تفکر: %1$s"</string>
-    <string name="assistant_thinking_auto">"خودش فکر می‌کند"</string>
-    <string name="assistant_thinking_pick">"میزان تفکر را انتخاب کنید"</string>
     <string name="assistant_reading_screen">"در حال نگاه به صفحه شما"</string>
     <string name="assistant_read_screen">"به صفحه شما نگاه کرد"</string>
     <string name="assistant_sources_hide">"پنهان کردن منابع"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"انتخاب برنامه دستیار"</string>
     <string name="assistant_settings_steps">"در تنظیمات Android، برنامه دستیار دیجیتال را باز کنید و AndroidHarness را انتخاب کنید. استفاده از متن صفحه و استفاده از تصویر صفحه را روشن کنید تا آنچه می‌بینید را ببیند."</string>
     <string name="assistant_settings_privacy">"صفحه فقط هنگام فراخوانی دستیار گرفته می‌شود و تنها وقتی سؤال شما درباره آن باشد به مدل فرستاده می‌شود. برنامه‌هایی که تصویر صفحه را مسدود می‌کنند پنهان می‌مانند."</string>
-    <string name="assistant_settings_voice_first">"شروع با صدا"</string>
-    <string name="assistant_settings_voice_first_desc">"به‌محض باز شدن دستیار گوش می‌دهد. هنوز می‌توانید به صفحه‌کلید بروید."</string>
     <string name="assistant_settings_model">"مدل"</string>
     <string name="assistant_settings_model_follow">"مانند چت"</string>
     <string name="assistant_settings_model_choose">"مدل دستیار را انتخاب کنید"</string>

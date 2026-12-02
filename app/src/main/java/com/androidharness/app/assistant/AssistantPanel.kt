@@ -29,8 +29,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -52,11 +50,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Public
@@ -70,8 +65,6 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -120,13 +113,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role as SemanticsRole
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -141,9 +131,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.AppContainer
 import com.androidharness.app.R
 import com.androidharness.app.agent.ApprovalChoice
-import com.androidharness.app.agent.PermissionMode
-import com.androidharness.app.agent.ThinkingLevel
-import com.androidharness.app.agent.ThinkingSpecs
 import com.androidharness.app.core.ChatActivityPresentation
 import com.androidharness.app.core.ChatExperience
 import com.androidharness.app.core.ChatMessage
@@ -171,14 +158,11 @@ import com.androidharness.app.ui.chat.components.ChatActivity
 import com.androidharness.app.ui.chat.components.LiveSourceChips
 import com.androidharness.app.ui.chat.components.LocalChatImageOpen
 import com.androidharness.app.ui.chat.components.LocalChatImageSources
-import com.androidharness.app.ui.chat.components.PermissionModeBadge
-import com.androidharness.app.ui.chat.components.PermissionModeSheet
 import com.androidharness.app.ui.chat.components.QuestionCard
 import com.androidharness.app.ui.chat.keepLiveHeight
 import com.androidharness.app.ui.chat.rememberPacedText
 import com.androidharness.app.ui.chat.rememberVoiceInputController
 import com.androidharness.app.ui.common.FilledIconButton
-import com.androidharness.app.ui.common.FilledTonalButton
 import com.androidharness.app.ui.common.IconButton
 import com.androidharness.app.ui.common.TextButton
 import com.androidharness.app.ui.common.RumbleFlow
@@ -201,9 +185,7 @@ internal fun AssistantPanelRoot(
     showKey: Int,
     visible: Boolean,
     onDismiss: () -> Unit,
-    onContinue: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    onOpenSettings: () -> Unit = {},
 ) {
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
     val s = settings ?: return
@@ -219,7 +201,7 @@ internal fun AssistantPanelRoot(
         val state by controller.state.collectAsStateWithLifecycle()
         val tts by container.tts.state.collectAsStateWithLifecycle()
         val voice = rememberVoiceInputController(container)
-        AssistantPanel(state, s, tts, voice, controller, showKey, visible, onDismiss, onContinue, onOpenUrl, onOpenSettings)
+        AssistantPanel(state, s, tts, voice, controller, showKey, visible, onDismiss, onOpenUrl)
     }
 }
 
@@ -303,9 +285,7 @@ private fun AssistantPanel(
     showKey: Int,
     visible: Boolean,
     onDismiss: () -> Unit,
-    onContinue: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    onOpenSettings: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val density = LocalDensity.current
@@ -321,7 +301,8 @@ private fun AssistantPanel(
     var draft by remember(showKey) { mutableStateOf("") }
     // Typing or dragging means the user is busy with the panel, so the halo settles down.
     var engaged by remember(showKey) { mutableStateOf(false) }
-    var voiceMode by remember(showKey) { mutableStateOf(settings.assistantVoiceFirst) }
+    // Voice is the way in on every open; the keyboard toggle switches this panel to typing.
+    var voiceMode by remember(showKey) { mutableStateOf(true) }
     val focus = remember { FocusRequester() }
     var wantsKeyboard by remember(showKey) { mutableStateOf(false) }
     // The user sized the panel by hand; it stops following its content until the next question.
@@ -365,9 +346,11 @@ private fun AssistantPanel(
             grow.animateTo(1f, spring(dampingRatio = 0.8f, stiffness = 380f))
         }
     }
-    // Voice first: start listening once the pill has opened.
+    // Voice first: start listening once the pill has opened. Without the microphone
+    // permission the panel falls back to typing and shows why.
     LaunchedEffect(showKey) {
-        if (settings.assistantVoiceFirst) { delay(if (reduceMotion) 0 else 350); voice.start() }
+        delay(if (reduceMotion) 0 else 350)
+        voice.start()
     }
     // Android hid the panel (back, home, another app): let go of the microphone.
     LaunchedEffect(visible) { if (!visible) voice.cancel() }
@@ -593,15 +576,11 @@ private fun AssistantPanel(
                                         onQuestionTop = { questionTop = it },
                                         onAsk = { send(it) },
                                         onOpenUrl = onOpenUrl,
-                                        onContinue = onContinue,
-                                        onOpenSettings = onOpenSettings,
-                                        onNewQuestion = { voice.cancel(); controller.newQuestion() },
                                     )
                                 } else {
                                     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 4.dp),
                                         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                        ModelLine(state, controller::setThinking, controller::setPermissionMode,
-                                            settings.permissionMode, onOpenSettings)
+                                        ModelLine(state)
                                         ScreenPreview(state, Modifier.weight(1f).fillMaxWidth())
                                     }
                                 }
@@ -755,83 +734,13 @@ private fun VoiceLine(voice: PanelVoice) {
     }
 }
 
-/** The model that answers here, and how hard it thinks, which the user can change in place. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
+/** The model that answers here. */
 @Composable
-private fun ModelLine(
-    state: AssistantUiState,
-    onThinking: (ThinkingLevel) -> Unit,
-    onPermission: (PermissionMode) -> Unit,
-    globalPermission: PermissionMode,
-    onOpenSettings: () -> Unit,
-) {
-    val scheme = MaterialTheme.colorScheme
-    var permissionSheet by remember { mutableStateOf(false) }
-    val thinking = state.thinking
-    val levels = thinking?.spec?.levels.orEmpty()
-    val pickable = thinking != null && thinking.customLevel == null && levels.size > 1
-    var picking by remember { mutableStateOf(false) }
-    val chip = when {
-        thinking == null || thinking.spec.style == ThinkingSpecs.Style.NONE -> null
-        thinking.customLevel != null -> stringResource(R.string.assistant_thinking_level, thinking.label)
-        thinking.spec.style == ThinkingSpecs.Style.AUTOMATIC ->
-            if (thinking.spec.reasoningSupported) stringResource(R.string.assistant_thinking_auto) else null
-        else -> stringResource(R.string.assistant_thinking_level, thinking.label)
-    }
-    if (state.modelLabel == null && chip == null) return
-    if (permissionSheet) PermissionModeSheet(
-        mode = state.permissionMode,
-        globalMode = globalPermission,
-        onSetMode = onPermission,
-        onOpenSettings = onOpenSettings,
-        onDismiss = { permissionSheet = false },
-    )
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 32.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(state.modelLabel.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
-                color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            PermissionModeBadge(state.permissionMode, onClick = { permissionSheet = true })
-            if (chip != null) {
-                val turn by animateFloatAsState(if (picking) 180f else 0f, spring(dampingRatio = 0.6f, stiffness = 420f), label = "thinkingChevron")
-                val pickLabel = stringResource(R.string.assistant_thinking_pick)
-                Surface(
-                    onClick = { picking = !picking },
-                    enabled = pickable,
-                    shape = CircleShape,
-                    color = if (thinking!!.active) scheme.secondaryContainer else scheme.surfaceContainerHighest,
-                    contentColor = if (thinking.active) scheme.onSecondaryContainer else scheme.onSurfaceVariant,
-                    modifier = Modifier.semantics { if (pickable) contentDescription = "$chip. $pickLabel" },
-                ) {
-                    Row(Modifier.padding(start = 10.dp, end = if (pickable) 6.dp else 12.dp, top = 6.dp, bottom = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Icon(painterResource(R.drawable.ic_brain), null, Modifier.size(16.dp))
-                        Text(chip, style = MaterialTheme.typography.labelLarge, maxLines = 1)
-                        if (pickable) Icon(Icons.Rounded.ExpandMore, null, Modifier.size(18.dp).graphicsLayer { rotationZ = turn })
-                    }
-                }
-            }
-        }
-        AnimatedVisibility(
-            picking && pickable,
-            enter = fadeIn(tween(160)) + expandVertically(spring(dampingRatio = 0.85f, stiffness = 520f)),
-            exit = fadeOut(tween(110)) + shrinkVertically(spring(dampingRatio = 1f, stiffness = 620f)),
-        ) {
-            val options = remember(thinking, levels) { levels.map { it to thinking!!.optionLabel(it) }.distinctBy { it.second } }
-            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                options.forEach { (level, label) ->
-                    val chosen = level == thinking!!.level ||
-                        (thinking.spec.style == ThinkingSpecs.Style.TOGGLE && level != ThinkingLevel.OFF && thinking.level != ThinkingLevel.OFF)
-                    ToggleButton(
-                        checked = chosen,
-                        onCheckedChange = { onThinking(level); picking = false },
-                        modifier = Modifier.semantics { role = SemanticsRole.RadioButton },
-                        colors = ToggleButtonDefaults.toggleButtonColors(containerColor = scheme.surfaceContainerHighest),
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                    ) { Text(label, maxLines = 1) }
-                }
-            }
-        }
+private fun ModelLine(state: AssistantUiState) {
+    val label = state.modelLabel ?: return
+    Box(Modifier.fillMaxWidth().heightIn(min = 32.dp), contentAlignment = Alignment.CenterStart) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -901,9 +810,6 @@ private fun PanelBody(
     onQuestionTop: (Int) -> Unit,
     onAsk: (String) -> Unit,
     onOpenUrl: (String) -> Unit,
-    onContinue: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onNewQuestion: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val messages = state.messages
@@ -961,8 +867,7 @@ private fun PanelBody(
                 .padding(horizontal = 16.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ModelLine(state, controller::setThinking, controller::setPermissionMode,
-                settings.permissionMode, onOpenSettings)
+            ModelLine(state)
 
             turns.forEach { (turnId, items) ->
                 key(turnId ?: "none") {
@@ -1037,26 +942,6 @@ private fun PanelBody(
                                 Text(stringResource(R.string.assistant_ask_again))
                             }
                         }
-                    }
-                }
-            }
-
-            AnimatedVisibility(
-                state.sessionId != null && !state.busy,
-                enter = fadeIn(tween(200, delayMillis = 120)) + expandVertically(spring(dampingRatio = 0.9f, stiffness = 420f)),
-                exit = fadeOut(tween(90)) + shrinkVertically(spring(dampingRatio = 1f, stiffness = 700f)),
-            ) {
-                Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    FilledTonalButton(onClick = onContinue) {
-                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.assistant_continue_in_app))
-                    }
-                    TextButton(onClick = onNewQuestion) {
-                        Icon(Icons.Rounded.Add, null, Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.assistant_new_chat))
                     }
                 }
             }

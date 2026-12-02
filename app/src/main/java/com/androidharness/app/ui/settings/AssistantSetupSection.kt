@@ -86,8 +86,6 @@ internal fun openAssistantPicker(context: Context) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun AssistantSetupSection(
-    voiceFirst: Boolean,
-    onVoiceFirst: (Boolean) -> Unit,
     thinking: ThinkingLevel,
     onThinking: (ThinkingLevel) -> Unit,
     speakReplies: Boolean,
@@ -150,19 +148,6 @@ internal fun AssistantSetupSection(
                 if (!active) TextButton(onClick = { copyAssistantReport(context, facts) }) {
                     Text(stringResource(R.string.assistant_check_copy))
                 }
-            }
-        }
-    }
-    SettingsAnchor(R.string.assistant_settings_voice_first) {
-        SettingsPanel(Modifier.fillMaxWidth()) {
-            Row(Modifier.fillMaxWidth().toggleable(voiceFirst, role = Role.Switch, onValueChange = onVoiceFirst).padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.assistant_settings_voice_first), style = MaterialTheme.typography.titleSmall)
-                    Text(stringResource(R.string.assistant_settings_voice_first_desc), style = MaterialTheme.typography.bodySmall,
-                        color = scheme.onSurfaceVariant)
-                }
-                Switch(voiceFirst, onCheckedChange = null)
             }
         }
     }

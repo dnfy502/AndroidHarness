@@ -6,8 +6,6 @@
     <string name="assistant_send">"அனுப்பு"</string>
     <string name="assistant_stop">"நிறுத்து"</string>
     <string name="assistant_close">"மூடு"</string>
-    <string name="assistant_continue_in_app">"ஆப்பில் தொடரவும்"</string>
-    <string name="assistant_new_chat">"புதிய கேள்வி"</string>
     <string name="assistant_drag_handle">"அளவை மாற்ற இழுக்கவும்"</string>
     <string name="assistant_screen_this_screen">"இந்தத் திரை"</string>
     <string name="assistant_mic">"பேசு"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"முதலில் AndroidHarness-இல் %1$s ஐ இணைக்கவும்."</string>
     <string name="assistant_failed">"உங்கள் கேள்வியை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்."</string>
     <string name="assistant_open_failed">"AndroidHarness-ஐத் திறக்க முடியவில்லை."</string>
-    <string name="assistant_thinking_level">"சிந்தனை: %1$s"</string>
-    <string name="assistant_thinking_auto">"தானாகவே சிந்திக்கிறது"</string>
-    <string name="assistant_thinking_pick">"எவ்வளவு சிந்திக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்"</string>
     <string name="assistant_reading_screen">"உங்கள் திரையைப் பார்க்கிறது"</string>
     <string name="assistant_read_screen">"உங்கள் திரையைப் பார்த்தது"</string>
     <string name="assistant_sources_hide">"மூலங்களை மறை"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"உதவியாளர் ஆப்பைத் தேர்ந்தெடு"</string>
     <string name="assistant_settings_steps">"Android அமைப்புகளில் டிஜிட்டல் உதவியாளர் ஆப்பைத் திறந்து AndroidHarness-ஐத் தேர்ந்தெடுக்கவும். திரையின் உரையைப் பயன்படுத்து மற்றும் ஸ்கிரீன்ஷாட்டைப் பயன்படுத்து ஆகியவற்றை இயக்கவும், அப்போது நீங்கள் பார்ப்பதை அதுவும் பார்க்கும்."</string>
     <string name="assistant_settings_privacy">"நீங்கள் உதவியாளரை அழைக்கும்போது மட்டுமே திரை படமெடுக்கப்படும், உங்கள் கேள்வி அதைப் பற்றியதாக இருந்தால் மட்டுமே மாதிரிக்கு அனுப்பப்படும். ஸ்கிரீன்ஷாட்டைத் தடுக்கும் ஆப்கள் மறைவாகவே இருக்கும்."</string>
-    <string name="assistant_settings_voice_first">"குரலுடன் தொடங்கு"</string>
-    <string name="assistant_settings_voice_first_desc">"உதவியாளர் திறந்தவுடன் கேட்கிறது. இருந்தாலும் விசைப்பலகைக்கு மாறலாம்."</string>
     <string name="assistant_settings_model">"மாதிரி"</string>
     <string name="assistant_settings_model_follow">"அரட்டையைப் போல"</string>
     <string name="assistant_settings_model_choose">"உதவியாளரின் மாதிரியைத் தேர்ந்தெடு"</string>

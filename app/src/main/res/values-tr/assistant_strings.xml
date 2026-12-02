@@ -6,8 +6,6 @@
     <string name="assistant_send">"Gönder"</string>
     <string name="assistant_stop">"Durdur"</string>
     <string name="assistant_close">"Kapat"</string>
-    <string name="assistant_continue_in_app">"Uygulamada devam et"</string>
-    <string name="assistant_new_chat">"Yeni soru"</string>
     <string name="assistant_drag_handle">"Yeniden boyutlandırmak için sürükle"</string>
     <string name="assistant_screen_this_screen">"Bu ekran"</string>
     <string name="assistant_mic">"Konuş"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"Önce AndroidHarness içinde %1$s bağla."</string>
     <string name="assistant_failed">"Sorun gönderilemedi. Tekrar dene."</string>
     <string name="assistant_open_failed">"AndroidHarness açılamadı."</string>
-    <string name="assistant_thinking_level">"Düşünme: %1$s"</string>
-    <string name="assistant_thinking_auto">"Kendi karar verir"</string>
-    <string name="assistant_thinking_pick">"Ne kadar düşüneceğini seç"</string>
     <string name="assistant_reading_screen">"Ekranına bakıyor"</string>
     <string name="assistant_read_screen">"Ekranına baktı"</string>
     <string name="assistant_sources_hide">"Kaynakları gizle"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"Asistan uygulamasını seç"</string>
     <string name="assistant_settings_steps">"Android ayarlarında Dijital asistan uygulaması'nı aç ve AndroidHarness'ı seç. Senin gördüğünü görmesi için Ekrandaki metni kullan ve Ekran görüntüsünü kullan seçeneklerini aç."</string>
     <string name="assistant_settings_privacy">"Ekran yalnızca asistanı çağırdığında yakalanır ve yalnızca sorun onunla ilgiliyse modele gönderilir. Ekran görüntüsünü engelleyen uygulamalar gizli kalır."</string>
-    <string name="assistant_settings_voice_first">"Sesle başla"</string>
-    <string name="assistant_settings_voice_first_desc">"Asistan açılır açılmaz dinler. Yine de klavyeye geçebilirsin."</string>
     <string name="assistant_settings_model">"Model"</string>
     <string name="assistant_settings_model_follow">"Sohbetle aynı"</string>
     <string name="assistant_settings_model_choose">"Asistanın modelini seç"</string>

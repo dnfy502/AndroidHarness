@@ -6,8 +6,6 @@
     <string name="assistant_send">"Enviar"</string>
     <string name="assistant_stop">"Parar"</string>
     <string name="assistant_close">"Fechar"</string>
-    <string name="assistant_continue_in_app">"Continuar no app"</string>
-    <string name="assistant_new_chat">"Nova pergunta"</string>
     <string name="assistant_drag_handle">"Arraste para redimensionar"</string>
     <string name="assistant_screen_this_screen">"Esta tela"</string>
     <string name="assistant_mic">"Falar"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"Conecte %1$s no AndroidHarness primeiro."</string>
     <string name="assistant_failed">"Não foi possível enviar sua pergunta. Tente de novo."</string>
     <string name="assistant_open_failed">"Não foi possível abrir o AndroidHarness."</string>
-    <string name="assistant_thinking_level">"Raciocínio: %1$s"</string>
-    <string name="assistant_thinking_auto">"Pensa por conta própria"</string>
-    <string name="assistant_thinking_pick">"Escolha o quanto ele pensa"</string>
     <string name="assistant_reading_screen">"Olhando sua tela"</string>
     <string name="assistant_read_screen">"Olhou sua tela"</string>
     <string name="assistant_sources_hide">"Ocultar fontes"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"Escolher app de assistente"</string>
     <string name="assistant_settings_steps">"Nas configurações do Android, abra App de assistente digital e escolha o AndroidHarness. Ative Usar texto da tela e Usar captura de tela para que ele veja o que você vê."</string>
     <string name="assistant_settings_privacy">"A tela só é capturada quando você chama o assistente, e só é enviada ao modelo quando sua pergunta é sobre ela. Apps que bloqueiam capturas ficam ocultos."</string>
-    <string name="assistant_settings_voice_first">"Começar com voz"</string>
-    <string name="assistant_settings_voice_first_desc">"Escuta assim que o assistente abre. Você ainda pode mudar para o teclado."</string>
     <string name="assistant_settings_model">"Modelo"</string>
     <string name="assistant_settings_model_follow">"Igual ao Chat"</string>
     <string name="assistant_settings_model_choose">"Escolher o modelo do assistente"</string>

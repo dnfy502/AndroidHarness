@@ -6,8 +6,6 @@
     <string name="assistant_send">"යවන්න"</string>
     <string name="assistant_stop">"නවත්වන්න"</string>
     <string name="assistant_close">"වසන්න"</string>
-    <string name="assistant_continue_in_app">"යෙදුමේ දිගටම කරගෙන යන්න"</string>
-    <string name="assistant_new_chat">"නව ප්‍රශ්නයක්"</string>
     <string name="assistant_drag_handle">"ප්‍රමාණය වෙනස් කිරීමට අදින්න"</string>
     <string name="assistant_screen_this_screen">"මෙම තිරය"</string>
     <string name="assistant_mic">"කතා කරන්න"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"පළමුව AndroidHarness තුළ %1$s සම්බන්ධ කරන්න."</string>
     <string name="assistant_failed">"ඔබේ ප්‍රශ්නය යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න."</string>
     <string name="assistant_open_failed">"AndroidHarness විවෘත කළ නොහැකි විය."</string>
-    <string name="assistant_thinking_level">"සිතීම: %1$s"</string>
-    <string name="assistant_thinking_auto">"තමන්ම සිතයි"</string>
-    <string name="assistant_thinking_pick">"කොතරම් සිතිය යුතුද තෝරන්න"</string>
     <string name="assistant_reading_screen">"ඔබේ තිරය දෙස බලමින්"</string>
     <string name="assistant_read_screen">"ඔබේ තිරය දෙස බැලීය"</string>
     <string name="assistant_sources_hide">"මූලාශ්‍ර සඟවන්න"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"සහායක යෙදුම තෝරන්න"</string>
     <string name="assistant_settings_steps">"Android සැකසුම් තුළ ඩිජිටල් සහායක යෙදුම විවෘත කර AndroidHarness තෝරන්න. තිරයේ පෙළ භාවිතා කරන්න සහ තිර රුව භාවිතා කරන්න සක්‍රීය කරන්න, එවිට ඔබ දකින දේ එයට ද පෙනේ."</string>
     <string name="assistant_settings_privacy">"ඔබ සහායක අමතන විට පමණක් තිරය ග්‍රහණය කරන අතර, ඔබේ ප්‍රශ්නය ඒ ගැන නම් පමණක් එය ආකෘතියට යවයි. තිර රූ අවහිර කරන යෙදුම් සැඟවී තිබේ."</string>
-    <string name="assistant_settings_voice_first">"හඬෙන් ආරම්භ කරන්න"</string>
-    <string name="assistant_settings_voice_first_desc">"සහායක විවෘත වූ විගස අසයි. යතුරුපුවරුවට තවමත් මාරු විය හැක."</string>
     <string name="assistant_settings_model">"ආකෘතිය"</string>
     <string name="assistant_settings_model_follow">"කතාබස් මෙන්"</string>
     <string name="assistant_settings_model_choose">"සහායකයේ ආකෘතිය තෝරන්න"</string>

@@ -446,8 +446,6 @@ private fun SettingsScreenContent(
                         ) }
                         SettingsPage.LANGUAGE -> LanguageSection()
                         SettingsPage.ASSISTANT -> AssistantSetupSection(
-                            voiceFirst = settings.assistantVoiceFirst,
-                            onVoiceFirst = { value -> scope.launch { container.settings.setAssistantVoiceFirst(value) } },
                             thinking = settings.assistantThinking,
                             onThinking = { value -> scope.launch { container.settings.setAssistantThinking(value) } },
                             speakReplies = settings.assistantSpeakReplies,

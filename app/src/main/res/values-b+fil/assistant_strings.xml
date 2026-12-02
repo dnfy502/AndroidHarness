@@ -6,8 +6,6 @@
     <string name="assistant_send">"Ipadala"</string>
     <string name="assistant_stop">"Itigil"</string>
     <string name="assistant_close">"Isara"</string>
-    <string name="assistant_continue_in_app">"Magpatuloy sa app"</string>
-    <string name="assistant_new_chat">"Bagong tanong"</string>
     <string name="assistant_drag_handle">"I-drag para baguhin ang laki"</string>
     <string name="assistant_screen_this_screen">"Ang screen na ito"</string>
     <string name="assistant_mic">"Magsalita"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"Ikonekta muna ang %1$s sa AndroidHarness."</string>
     <string name="assistant_failed">"Hindi naipadala ang tanong mo. Subukan ulit."</string>
     <string name="assistant_open_failed">"Hindi mabuksan ang AndroidHarness."</string>
-    <string name="assistant_thinking_level">"Pag-iisip: %1$s"</string>
-    <string name="assistant_thinking_auto">"Nag-iisip nang sarili"</string>
-    <string name="assistant_thinking_pick">"Piliin kung gaano kalalim mag-isip"</string>
     <string name="assistant_reading_screen">"Tinitingnan ang screen mo"</string>
     <string name="assistant_read_screen">"Tiningnan ang screen mo"</string>
     <string name="assistant_sources_hide">"Itago ang mga source"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"Pumili ng assistant app"</string>
     <string name="assistant_settings_steps">"Sa settings ng Android, buksan ang Digital assistant app at piliin ang AndroidHarness. I-on ang Gumamit ng text mula sa screen at Gumamit ng screenshot para makita nito ang nakikita mo."</string>
     <string name="assistant_settings_privacy">"Kino-capture lang ang screen kapag tinawag mo ang assistant, at ipinapadala lang ito sa model kapag tungkol dito ang tanong mo. Ang mga app na humaharang sa screenshot ay nananatiling nakatago."</string>
-    <string name="assistant_settings_voice_first">"Magsimula sa boses"</string>
-    <string name="assistant_settings_voice_first_desc">"Nakikinig agad pagbukas ng assistant. Pwede ka pa ring lumipat sa keyboard."</string>
     <string name="assistant_settings_model">"Model"</string>
     <string name="assistant_settings_model_follow">"Tulad ng Chat"</string>
     <string name="assistant_settings_model_choose">"Piliin ang model ng assistant"</string>

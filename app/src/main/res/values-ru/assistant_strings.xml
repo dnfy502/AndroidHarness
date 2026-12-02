@@ -6,8 +6,6 @@
     <string name="assistant_send">"Отправить"</string>
     <string name="assistant_stop">"Остановить"</string>
     <string name="assistant_close">"Закрыть"</string>
-    <string name="assistant_continue_in_app">"Продолжить в приложении"</string>
-    <string name="assistant_new_chat">"Новый вопрос"</string>
     <string name="assistant_drag_handle">"Потяните, чтобы изменить размер"</string>
     <string name="assistant_screen_this_screen">"Этот экран"</string>
     <string name="assistant_mic">"Говорить"</string>
@@ -20,9 +18,6 @@
     <string name="assistant_no_key">"Сначала подключите %1$s в AndroidHarness."</string>
     <string name="assistant_failed">"Не удалось отправить вопрос. Попробуйте ещё раз."</string>
     <string name="assistant_open_failed">"Не удалось открыть AndroidHarness."</string>
-    <string name="assistant_thinking_level">"Размышление: %1$s"</string>
-    <string name="assistant_thinking_auto">"Думает сам"</string>
-    <string name="assistant_thinking_pick">"Выберите силу размышления"</string>
     <string name="assistant_reading_screen">"Смотрю на ваш экран"</string>
     <string name="assistant_read_screen">"Посмотрел ваш экран"</string>
     <string name="assistant_sources_hide">"Скрыть источники"</string>
@@ -37,8 +32,6 @@
     <string name="assistant_settings_open">"Выбрать ассистента"</string>
     <string name="assistant_settings_steps">"В настройках Android откройте «Приложение цифрового ассистента» и выберите AndroidHarness. Включите «Использовать текст экрана» и «Использовать снимок экрана», чтобы он видел то же, что вы."</string>
     <string name="assistant_settings_privacy">"Экран снимается только при вызове ассистента и отправляется модели только тогда, когда вопрос о нём. Приложения, блокирующие снимки, остаются скрыты."</string>
-    <string name="assistant_settings_voice_first">"Начинать с голоса"</string>
-    <string name="assistant_settings_voice_first_desc">"Слушать сразу при открытии. К клавиатуре можно переключиться в любой момент."</string>
     <string name="assistant_settings_model">"Модель"</string>
     <string name="assistant_settings_model_follow">"Как в чате"</string>
     <string name="assistant_settings_model_choose">"Выберите модель ассистента"</string>

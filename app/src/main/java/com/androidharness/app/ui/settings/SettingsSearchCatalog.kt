@@ -53,8 +53,6 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         "rumble code coding tools haptic vibration", anchor = R.string.rumble_where_title, needsVibrator = true),
     control(SettingsPage.MODELS, R.string.settings_read_image_text, R.string.settings_read_image_text_desc,
         "ocr read text image images picture photo screenshot vision no vision text only model recognize scan ml kit offline"),
-    control(SettingsPage.ASSISTANT, R.string.assistant_settings_voice_first, R.string.assistant_settings_voice_first_desc,
-        "assistant voice first default microphone mic talk speak listen on open hands free keyboard"),
     control(SettingsPage.ASSISTANT, R.string.assistant_settings_open, R.string.assistant_settings_steps,
         "choose pick set default digital assistant app android settings use text from screen use screenshot voice input"),
     control(SettingsPage.ASSISTANT, R.string.assistant_settings_model, R.string.assistant_settings_model_desc,
