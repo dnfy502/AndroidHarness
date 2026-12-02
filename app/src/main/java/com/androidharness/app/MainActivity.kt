@@ -238,6 +238,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
+        RunResultNotifications.setMainActivityResumed(false)
         container.browser.unbindReadCaptureHost(window.decorView as android.view.ViewGroup)
         super.onPause()
         lastPausedTimestamp = System.currentTimeMillis()
@@ -245,6 +246,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        RunResultNotifications.setMainActivityResumed(true)
         RunResultNotifications.clearAll(this)
         requestFastestRefreshRate()
         com.androidharness.app.data.env.adb.WirelessAdbService.resume(this)

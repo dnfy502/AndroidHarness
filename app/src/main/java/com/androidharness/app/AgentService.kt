@@ -136,7 +136,19 @@ data class RunResultNotification(
 
 /** Posts completed-run notifications even when [AgentService] has already stopped. */
 object RunResultNotifications {
+    /**
+     * True while MainActivity is resumed: the result is already on screen, so a
+     * heads-up alert would only duplicate it. The assistant panel does not count.
+     */
+    @Volatile
+    private var mainActivityResumed = false
+
+    fun setMainActivityResumed(resumed: Boolean) {
+        mainActivityResumed = resumed
+    }
+
     fun post(context: Context, result: RunResultNotification) {
+        if (mainActivityResumed) return
         if (!AppNotifications.enabled(context)) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         createChannels(context, manager)
