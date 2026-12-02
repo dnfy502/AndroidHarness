@@ -886,13 +886,6 @@
     <string name="memory_shared">"பகிரப்பட்டது"</string>
     <string name="memory_all_sections">"அனைத்து"</string>
     <string name="memory_section_label">"நினைவக பிரிவு"</string>
-    <string name="memory_chat_enabled">"Chat நினைவகம்"</string>
-    <string name="memory_chat_enabled_desc">"Chat இல் நினைவுகளைப் பயன்படுத்தி சேமிக்கவும்."</string>
-    <string name="memory_code_enabled">"Code நினைவகம்"</string>
-    <string name="memory_code_enabled_desc">"Code இல் நினைவுகள் மற்றும் திட்டக் குறிப்புகளைப் பயன்படுத்தி சேமிக்கவும்."</string>
-    <string name="memory_chat_cross">"Chat Code நினைவுகளைப் பார்க்கட்டும்"</string>
-    <string name="memory_code_cross">"Code Chat நினைவுகளைப் பார்க்கட்டும்"</string>
-    <string name="memory_cross_desc">"உதவியாளர் தேவைப்படும் போது மற்ற பிரிவில் இருந்து தொடர்புடைய உண்மைகளைப் பார்க்கலாம்."</string>
     <string name="memory_shared_explanation">"இருக்கும் நினைவுகள் பகிரப்படுகின்றன. திருத்தும் போது ஒவ்வொன்றையும் Chat அல்லது Code க்கு நகர்த்தலாம்."</string>
     <string name="memory_entry_unlimited">"வரம்பற்ற நினைவக உள்ளீடுகள்"</string>
     <string name="memory_entry_unlimited_desc">"எந்த நீளத்தின் நினைவுகளையும் சேமிக்கவும். இயல்பாக ஆஃப்."</string>

@@ -885,13 +885,6 @@
     <string name="memory_shared">"共有"</string>
     <string name="memory_all_sections">"すべて"</string>
     <string name="memory_section_label">"メモリセクション"</string>
-    <string name="memory_chat_enabled">"チャットメモリ"</string>
-    <string name="memory_chat_enabled_desc">"チャットでメモリを使用・保存します。"</string>
-    <string name="memory_code_enabled">"コードメモリ"</string>
-    <string name="memory_code_enabled_desc">"Codeでメモリとプロジェクトノートを使用・保存します。"</string>
-    <string name="memory_chat_cross">"チャットがCodeのメモリを参照できるようにする"</string>
-    <string name="memory_code_cross">"Codeがチャットのメモリを参照できるようにする"</string>
-    <string name="memory_cross_desc">"必要に応じて、アシスタントが他のセクションの関連情報を参照できます。"</string>
     <string name="memory_shared_explanation">"既存のメモリは共有されています。編集時にそれぞれをチャットまたはCodeに移動できます。"</string>
     <string name="memory_consolidate">"メモリを統合"</string>
     <string name="memory_cleanup_suggestion">"メモリを整理する時期です"</string>

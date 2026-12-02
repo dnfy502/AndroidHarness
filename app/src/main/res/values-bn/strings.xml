@@ -886,13 +886,6 @@
     <string name="memory_shared">"শেয়ার করা হয়েছে"</string>
     <string name="memory_all_sections">"সব"</string>
     <string name="memory_section_label">"মেমরি বিভাগ"</string>
-    <string name="memory_chat_enabled">"Chat মেমরি"</string>
-    <string name="memory_chat_enabled_desc">"Chat-এ স্মৃতি ব্যবহার করুন এবং সংরক্ষণ করুন।"</string>
-    <string name="memory_code_enabled">"Code মেমরি"</string>
-    <string name="memory_code_enabled_desc">"Code-এ স্মৃতি এবং প্রকল্প নোটগুলি ব্যবহার করুন এবং সংরক্ষণ করুন।"</string>
-    <string name="memory_chat_cross">"Chat Code স্মৃতিগুলি সন্ধান করুন৷"</string>
-    <string name="memory_code_cross">"Code Chat স্মৃতিগুলি সন্ধান করুন৷"</string>
-    <string name="memory_cross_desc">"প্রয়োজনে সহকারী অন্য বিভাগ থেকে প্রাসঙ্গিক তথ্য দেখতে পারেন।"</string>
     <string name="memory_shared_explanation">"বিদ্যমান স্মৃতি শেয়ার করা হয়. এটি সম্পাদনা করার সময় আপনি প্রতিটিকে Chat বা Code এ সরাতে পারেন৷"</string>
     <string name="memory_entry_unlimited">"সীমাহীন মেমরি এন্ট্রি"</string>
     <string name="memory_entry_unlimited_desc">"যেকোনো দৈর্ঘ্যের স্মৃতি সংরক্ষণ করুন। ডিফল্টরূপে বন্ধ।"</string>

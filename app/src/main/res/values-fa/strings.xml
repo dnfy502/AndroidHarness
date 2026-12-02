@@ -886,13 +886,6 @@
     <string name="memory_shared">"به اشتراک گذاشته شده است"</string>
     <string name="memory_all_sections">"همه"</string>
     <string name="memory_section_label">"بخش حافظه"</string>
-    <string name="memory_chat_enabled">"حافظه گفتگو"</string>
-    <string name="memory_chat_enabled_desc">"استفاده و ذخیره خاطرات در گفتگو."</string>
-    <string name="memory_code_enabled">"حافظه کد"</string>
-    <string name="memory_code_enabled_desc">"از حافظه ها و یادداشت های پروژه در کد استفاده و ذخیره."</string>
-    <string name="memory_chat_cross">"به Chat اجازه دهید حافظه های کد را جستجو کند"</string>
-    <string name="memory_code_cross">"به Code اجازه دهید خاطرات گفتگوی را جستجو کند"</string>
-    <string name="memory_cross_desc">"دستیار می تواند در صورت نیاز، حقایق مرتبط را از بخش دیگر جستجو کند."</string>
     <string name="memory_shared_explanation">"خاطرات موجود به اشتراک گذاشته می شوند. هنگام ویرایش می‌توانید هر کدام را به گفتگوی یا کد منتقل کنید."</string>
     <string name="memory_consolidate">"خاطرات را تثبیت کنید"</string>
     <string name="memory_cleanup_suggestion">"زمان سازماندهی خاطراتتان است"</string>

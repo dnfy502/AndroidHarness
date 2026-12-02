@@ -886,13 +886,6 @@
     <string name="memory_shared">"බෙදාහැරීම"</string>
     <string name="memory_all_sections">"සියලු"</string>
     <string name="memory_section_label">"මතකය කොටස"</string>
-    <string name="memory_chat_enabled">"චැට් මතකය"</string>
-    <string name="memory_chat_enabled_desc">"චැට් එකේ මතකයන් ගබඩා කරන්න."</string>
-    <string name="memory_code_enabled">"කේත මතකය"</string>
-    <string name="memory_code_enabled_desc">"කේතය තුළ මතකයන් සහ ව්‍යාපෘති සටහන් භාවිතා කිරීම සහ ඉතිරි කිරීම."</string>
-    <string name="memory_chat_cross">"චැට් බලන්න Code Memories"</string>
-    <string name="memory_code_cross">"කේතය බලන්න චැට් මතකය"</string>
-    <string name="memory_cross_desc">"අවශ් ය නම් අනිත් කොටසින් අදාළ කරුණු සොයා ගත හැකිය."</string>
     <string name="memory_shared_explanation">"පවතින මතකයන් හුවමාරු කර ඇත.ඔබ එය සංස්කරණය කරන විට චැට් හෝ කේතය වෙත සෑම කෙනෙකුම මාරු කළ හැකිය."</string>
     <string name="memory_consolidate">"මතකයන් ශක්තිමත් කිරීම"</string>
     <string name="memory_cleanup_suggestion">"ඔබේ මතකය සකස් කිරීමට කාලය"</string>

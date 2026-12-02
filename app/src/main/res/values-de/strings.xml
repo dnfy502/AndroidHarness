@@ -886,13 +886,6 @@
     <string name="memory_shared">"Geteilt"</string>
     <string name="memory_all_sections">"Alle"</string>
     <string name="memory_section_label">"Erinnerungsbereich"</string>
-    <string name="memory_chat_enabled">"Chat-Erinnerungen"</string>
-    <string name="memory_chat_enabled_desc">"Erinnerungen in Chat verwenden und speichern."</string>
-    <string name="memory_code_enabled">"Code-Erinnerungen"</string>
-    <string name="memory_code_enabled_desc">"Erinnerungen und Projektnotizen in Code verwenden und speichern."</string>
-    <string name="memory_chat_cross">"Chat kann Code-Erinnerungen nachschlagen"</string>
-    <string name="memory_code_cross">"Code kann Chat-Erinnerungen nachschlagen"</string>
-    <string name="memory_cross_desc">"Der Assistent kann bei Bedarf relevante Fakten aus dem anderen Bereich nachschlagen."</string>
     <string name="memory_shared_explanation">"Bestehende Erinnerungen sind geteilt. Du kannst jede beim Bearbeiten nach Chat oder Code verschieben."</string>
     <string name="memory_consolidate">"Erinnerungen zusammenfassen"</string>
     <string name="memory_cleanup_suggestion">"Zeit, deine Erinnerungen zu organisieren"</string>

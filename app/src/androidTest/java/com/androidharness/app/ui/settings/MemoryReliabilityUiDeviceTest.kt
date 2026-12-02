@@ -104,45 +104,6 @@ class MemoryReliabilityUiDeviceTest {
         }
     }
 
-    @Test fun memorySettingsKeepChatCodeAndCrossLookupIndependent() = runBlocking {
-        val before = c.settings.settings.first()
-        try {
-            c.settings.setMemoryEnabled(true)
-            c.settings.setSectionMemoryEnabled(MemorySection.CHAT, true)
-            c.settings.setSectionMemoryEnabled(MemorySection.CODE, true)
-            c.settings.setCrossSectionMemory(MemorySection.CHAT, false)
-            c.settings.setCrossSectionMemory(MemorySection.CODE, false)
-            ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
-                scenario.onActivity { activity -> activity.setContent {
-                    HarnessTheme(themeMode = ThemeMode.LIGHT, dynamicColor = false) {
-                        val prefs by c.settings.settings.collectAsStateWithLifecycle(initialValue = before)
-                        val work = rememberCoroutineScope()
-                        Surface(Modifier.fillMaxSize().systemBarsPadding()) {
-                            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                                MemoryOptionsSection(c, prefs, onEnabled = { value -> work.launch { c.settings.setMemoryEnabled(value) } }, onOpen = {}, showManage = false)
-                            }
-                        }
-                    }
-                } }
-                click(context.getString(R.string.memory_chat_cross))
-                await { runBlocking { c.settings.settings.first().chatRecallCodeMemory } }
-                assertFalse(c.settings.settings.first().codeRecallChatMemory)
-                click(context.getString(R.string.memory_code_enabled))
-                await { runBlocking { !c.settings.settings.first().codeMemoryEnabled } }
-                assertTrue(c.settings.settings.first().chatMemoryEnabled)
-                screenshot("memory-separate-settings")
-                click(context.getString(R.string.memory_chat_enabled))
-                await { runBlocking { !c.settings.settings.first().chatMemoryEnabled } }
-            }
-        } finally {
-            c.settings.setMemoryEnabled(before.memoryEnabled)
-            c.settings.setSectionMemoryEnabled(MemorySection.CHAT, before.chatMemoryEnabled)
-            c.settings.setSectionMemoryEnabled(MemorySection.CODE, before.codeMemoryEnabled)
-            c.settings.setCrossSectionMemory(MemorySection.CHAT, before.chatRecallCodeMemory)
-            c.settings.setCrossSectionMemory(MemorySection.CODE, before.codeRecallChatMemory)
-        }
-    }
-
     @Test fun updatedReceiptUsesReadableSheetAndEditsPersistAtLargeFonts() = runBlocking {
         val original = requireNotNull(c.memory.add("Receipt fixture ${System.nanoTime()}: prefers accessible replies with useful spacing. " +
             "Keep source paths and technical identifiers intact. ".repeat(5), MemoryCategory.PREFERENCE, MemoryScope.GLOBAL, null, MemorySection.CHAT))

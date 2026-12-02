@@ -916,13 +916,6 @@
     <string name="memory_shared">共享</string>
     <string name="memory_all_sections">全部</string>
     <string name="memory_section_label">记忆分区</string>
-    <string name="memory_chat_enabled">Chat 记忆</string>
-    <string name="memory_chat_enabled_desc">在 Chat 中使用并保存记忆。</string>
-    <string name="memory_code_enabled">Code 记忆</string>
-    <string name="memory_code_enabled_desc">在 Code 中使用并保存记忆和项目笔记。</string>
-    <string name="memory_chat_cross">允许 Chat 查询 Code 记忆</string>
-    <string name="memory_code_cross">允许 Code 查询 Chat 记忆</string>
-    <string name="memory_cross_desc">助手在需要时可以查询另一分区的相关事实。</string>
     <string name="memory_shared_explanation">现有记忆属于共享。编辑时可以将其移动到 Chat 或 Code。</string>
     <string name="memory_consolidate">整理记忆</string>
     <string name="memory_cleanup_suggestion">该整理一下记忆了</string>

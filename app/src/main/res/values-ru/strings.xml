@@ -888,13 +888,6 @@
     <string name="memory_shared">"Общие"</string>
     <string name="memory_all_sections">"Все"</string>
     <string name="memory_section_label">"Раздел памяти"</string>
-    <string name="memory_chat_enabled">"Память Chat"</string>
-    <string name="memory_chat_enabled_desc">"Использовать и сохранять память в Chat."</string>
-    <string name="memory_code_enabled">"Память Code"</string>
-    <string name="memory_code_enabled_desc">"Использовать и сохранять память и заметки проекта в Code."</string>
-    <string name="memory_chat_cross">"Разрешить Chat искать память Code"</string>
-    <string name="memory_code_cross">"Разрешить Code искать память Chat"</string>
-    <string name="memory_cross_desc">"При необходимости ассистент может искать подходящие факты в другом разделе."</string>
     <string name="memory_shared_explanation">"Существующие воспоминания относятся к общим. При редактировании каждое можно перенести в Chat или Code."</string>
     <string name="memory_consolidate">"Объединить воспоминания"</string>
     <string name="memory_cleanup_suggestion">"Пора разобрать воспоминания"</string>

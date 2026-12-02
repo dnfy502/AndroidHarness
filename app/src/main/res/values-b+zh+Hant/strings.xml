@@ -885,13 +885,6 @@
     <string name="memory_shared">"共享"</string>
     <string name="memory_all_sections">"全部"</string>
     <string name="memory_section_label">"記憶分割槽"</string>
-    <string name="memory_chat_enabled">"Chat 記憶"</string>
-    <string name="memory_chat_enabled_desc">"在 Chat 中使用並儲存記憶。"</string>
-    <string name="memory_code_enabled">"Code 記憶"</string>
-    <string name="memory_code_enabled_desc">"在 Code 中使用並儲存記憶和專案筆記。"</string>
-    <string name="memory_chat_cross">"允許 Chat 查詢 Code 記憶"</string>
-    <string name="memory_code_cross">"允許 Code 查詢 Chat 記憶"</string>
-    <string name="memory_cross_desc">"助手在需要時可以查詢另一分割槽的相關事實。"</string>
     <string name="memory_shared_explanation">"現有記憶屬於共享。編輯時可以將其移動到 Chat 或 Code。"</string>
     <string name="memory_consolidate">"整理記憶"</string>
     <string name="memory_cleanup_suggestion">"該整理一下記憶了"</string>

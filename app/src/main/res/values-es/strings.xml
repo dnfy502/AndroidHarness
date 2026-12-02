@@ -886,13 +886,6 @@
     <string name="memory_shared">"Compartido"</string>
     <string name="memory_all_sections">"Todo"</string>
     <string name="memory_section_label">"Sección de memoria"</string>
-    <string name="memory_chat_enabled">"Memoria de Chat"</string>
-    <string name="memory_chat_enabled_desc">"Usa y guarda recuerdos en Chat."</string>
-    <string name="memory_code_enabled">"Memoria de Code"</string>
-    <string name="memory_code_enabled_desc">"Usa y guarda recuerdos y notas de proyecto en Code."</string>
-    <string name="memory_chat_cross">"Permite que Chat consulte recuerdos de Code"</string>
-    <string name="memory_code_cross">"Permite que Code consulte recuerdos de Chat"</string>
-    <string name="memory_cross_desc">"El asistente puede consultar datos relevantes de la otra sección cuando sea necesario."</string>
     <string name="memory_shared_explanation">"Los recuerdos existentes son Compartidos. Puedes mover cada uno a Chat o Code al editarlo."</string>
     <string name="memory_consolidate">"Consolidar recuerdos"</string>
     <string name="memory_cleanup_suggestion">"Es hora de organizar tus recuerdos"</string>

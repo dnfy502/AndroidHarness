@@ -890,13 +890,6 @@
     <string name="memory_shared">"مشترك"</string>
     <string name="memory_all_sections">"الكل"</string>
     <string name="memory_section_label">"قسم الذاكرة"</string>
-    <string name="memory_chat_enabled">"ذاكرة Chat"</string>
-    <string name="memory_chat_enabled_desc">"استخدام وحفظ الذكريات في Chat."</string>
-    <string name="memory_code_enabled">"ذاكرة Code"</string>
-    <string name="memory_code_enabled_desc">"استخدام وحفظ الذكريات وملاحظات المشروع في Code."</string>
-    <string name="memory_chat_cross">"السماح لـ Chat بالبحث في ذاكرة Code"</string>
-    <string name="memory_code_cross">"السماح لـ Code بالبحث في ذاكرة Chat"</string>
-    <string name="memory_cross_desc">"يمكن للمساعد البحث عن حقائق ذات صلة في القسم الآخر عند الحاجة."</string>
     <string name="memory_shared_explanation">"الذكريات الحالية مشتركة. يمكنك نقل كل واحدة إلى Chat أو Code عند تحريرها."</string>
     <string name="memory_consolidate">"توحيد الذكريات"</string>
     <string name="memory_cleanup_suggestion">"حان وقت تنظيم ذكرياتك"</string>

@@ -885,13 +885,6 @@
     <string name="memory_shared">"Đã chia sẻ"</string>
     <string name="memory_all_sections">"Tất cả"</string>
     <string name="memory_section_label">"Phần bộ nhớ"</string>
-    <string name="memory_chat_enabled">"Bộ nhớ Chat"</string>
-    <string name="memory_chat_enabled_desc">"Sử dụng và lưu giữ kỷ niệm trong Chat."</string>
-    <string name="memory_code_enabled">"Bộ nhớ Code"</string>
-    <string name="memory_code_enabled_desc">"Sử dụng và lưu lại kỷ niệm cũng như ghi chú dự án trong Code."</string>
-    <string name="memory_chat_cross">"Hãy để Chat tra cứu ký ức Code"</string>
-    <string name="memory_code_cross">"Hãy để Code tra cứu ký ức Chat"</string>
-    <string name="memory_cross_desc">"Trợ lý có thể tra cứu thông tin liên quan từ phần khác khi cần."</string>
     <string name="memory_shared_explanation">"Những kỷ niệm hiện có được chia sẻ. Bạn có thể di chuyển từng cái sang Chat hoặc Code khi chỉnh sửa nó."</string>
     <string name="memory_entry_unlimited">"Mục bộ nhớ không giới hạn"</string>
     <string name="memory_entry_unlimited_desc">"Lưu giữ những kỷ niệm có độ dài bất kỳ. Tắt theo mặc định."</string>
