@@ -291,9 +291,8 @@ internal fun ProjectNavigationSidebar(
                             }
                         })
                     SidebarCollectionButtons(
-                        savedCount = savedAnswers.size, showSaved = showSaved, showArchived = showArchived,
+                        savedCount = savedAnswers.size, showSaved = showSaved,
                         onToggleSaved = { onQueryChange(""); showArchived = false; showSaved = !showSaved },
-                        onToggleArchived = { onQueryChange(""); showSaved = false; showArchived = !showArchived },
                     )
                     Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically) {
@@ -305,7 +304,7 @@ internal fun ProjectNavigationSidebar(
                             height = 46.dp,
                             modifier = Modifier.weight(1f),
                         )
-                        ExpressiveIconButton(onClick = { onQueryChange(""); showArchived = !showArchived }) {
+                        ExpressiveIconButton(onClick = { onQueryChange(""); showSaved = false; showArchived = !showArchived }) {
                             Icon(if (showArchived) Icons.AutoMirrored.Outlined.ArrowBack else Icons.Outlined.Archive,
                                 if (showArchived) uiContext.getString(R.string.ui_back_to_active, (if (projectsView) "projects" else "chats").toString()) else uiContext.getString(R.string.ui_show_archived, (if (projectsView) "projects" else "chats").toString()),
                                 Modifier.size(19.dp), tint = if (showArchived) scheme.primary else scheme.onSurfaceVariant)

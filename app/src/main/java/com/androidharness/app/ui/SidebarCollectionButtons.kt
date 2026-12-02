@@ -23,9 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -52,19 +50,16 @@ import com.androidharness.app.ui.theme.expressiveEffectsSpec
 import com.androidharness.app.ui.theme.expressiveSpatialSpec
 
 /**
- * The Chat sidebar's two collections as Material 3 Expressive toggle buttons: the shape morphs
+ * The Chat sidebar's saved collection as a Material 3 Expressive toggle button: the shape morphs
  * on press and on selection, and the colors, icon and count animate with the expressive springs.
- * Saved only exists while something is saved, so it grows in and shrinks away with the list;
- * Archived is always reachable.
+ * Saved only exists while something is saved, so it grows in and shrinks away with the list.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun SidebarCollectionButtons(
     savedCount: Int,
     showSaved: Boolean,
-    showArchived: Boolean,
     onToggleSaved: () -> Unit,
-    onToggleArchived: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -97,17 +92,6 @@ internal fun SidebarCollectionButtons(
                     checkedContainer = scheme.tertiary, checkedContent = scheme.onTertiary,
                 )
             }
-            CollectionToggle(
-                checked = showArchived,
-                onCheckedChange = { onToggleArchived() },
-                label = context.getString(R.string.ui_archived),
-                description = context.getString(R.string.ui_archived_chats),
-                icon = Icons.Outlined.Archive,
-                checkedIcon = Icons.Filled.Archive,
-                count = null,
-                container = scheme.secondaryContainer, content = scheme.onSecondaryContainer,
-                checkedContainer = scheme.secondary, checkedContent = scheme.onSecondary,
-            )
         }
     }
 }
