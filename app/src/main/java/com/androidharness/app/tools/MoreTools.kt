@@ -652,6 +652,7 @@ class TodoWriteTool(
         required = listOf("todos"),
     )
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     private val json = Json { ignoreUnknownKeys = true }
 

@@ -85,6 +85,7 @@ class BrowserNavigateTool(
         required = listOf("url"),
     )
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val url = args["url"]?.jsonPrimitive?.content
@@ -119,6 +120,7 @@ class BrowserClickTool(
         ),
     )
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val id = args["id"]?.jsonPrimitive?.intOrNull
@@ -159,6 +161,7 @@ class BrowserTypeTool(
         required = listOf("text"),
     )
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val text = args["text"]?.jsonPrimitive?.content
@@ -197,6 +200,7 @@ class BrowserScrollTool(
         ),
     )
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val direction = args["direction"]?.jsonPrimitive?.content ?: "down"
@@ -587,6 +591,7 @@ class BrowserBackTool(
         "state better than re-navigating."
     override val parametersSchema = Schema.obj(emptyMap())
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         return try {
@@ -605,6 +610,7 @@ class BrowserForwardTool(
     override val description = "Go forward one page in browser history (after a browser_back)."
     override val parametersSchema = Schema.obj(emptyMap())
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         return try {
@@ -625,6 +631,7 @@ class BrowserRefreshTool(
         "(history entry, scroll anchor) behaves like a normal reload, and console logs are preserved."
     override val parametersSchema = Schema.obj(emptyMap())
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         return try {

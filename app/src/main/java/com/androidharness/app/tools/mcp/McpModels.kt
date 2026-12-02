@@ -41,6 +41,9 @@ data class McpToolInfo(
     val name: String,
     val description: String,
     val inputSchema: JsonObject,
+    /** MCP annotation hints; absent means the client made no claim. */
+    val readOnlyHint: Boolean? = null,
+    val destructiveHint: Boolean? = null,
 )
 
 /** Connection state reported in Settings. */

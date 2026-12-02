@@ -47,6 +47,9 @@ class TaskTool : Tool {
     )
     override val isReadOnly = true
 
+    // Spawning a subagent is not itself a read; the child's calls are gated.
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.WRITE
+
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult =
         ToolResult(false, "task is handled by the engine and cannot be executed directly.")
 }

@@ -229,10 +229,13 @@ class McpConnection(
         return arr.mapNotNull { el ->
             val o = el as? JsonObject ?: return@mapNotNull null
             val name = o["name"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+            val annotations = o["annotations"] as? JsonObject
             McpToolInfo(
                 name = name,
                 description = o["description"]?.jsonPrimitive?.contentOrNull ?: "",
                 inputSchema = o["inputSchema"] as? JsonObject ?: buildJsonObject {},
+                readOnlyHint = annotations?.get("readOnlyHint")?.jsonPrimitive?.booleanOrNull,
+                destructiveHint = annotations?.get("destructiveHint")?.jsonPrimitive?.booleanOrNull,
             )
         }
     }

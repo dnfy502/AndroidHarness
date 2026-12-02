@@ -39,6 +39,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
+@kotlinx.serialization.Serializable
 enum class PermissionMode(val label: String) {
     CONFIRM_ALL("Confirm everything"),
     CONFIRM_RISKY("Confirm risky actions"),
@@ -50,12 +51,38 @@ enum class PermissionMode(val label: String) {
 /** ACT executes tools; PLAN only allows inspection and must end with a plan. */
 enum class AgentMode { ACT, PLAN }
 
+/** What the user picked on an approval card. */
+enum class ApprovalChoice {
+    ONCE,
+    /** Remember this tool globally (or the command signature for shell). */
+    ALWAYS,
+    /** Remember edits inside [ApprovalRequest.folder]. */
+    FOLDER,
+    /** Remember every tool from [ApprovalRequest.mcpServer]. */
+    SERVER,
+}
+
+/** The next looser default a normal card may offer. Never Full access. */
+val PermissionMode.nextLooserMode: PermissionMode?
+    get() = when (this) {
+        PermissionMode.CONFIRM_ALL -> PermissionMode.CONFIRM_RISKY
+        PermissionMode.CONFIRM_RISKY -> PermissionMode.FULL_AUTO
+        else -> null
+    }
+
 class ApprovalRequest(
     val call: ToolCallData,
     val toolDescription: String,
     val diffPreview: String? = null,
     /** What "Always" remembers: a shell command signature, or the tool name. */
     val grantKey: String = call.name,
+    val tier: com.androidharness.app.tools.RiskTier = com.androidharness.app.tools.RiskTier.WRITE,
+    /** Absolute folder the call targets, when it targets one. */
+    val folder: String? = null,
+    /** MCP server that owns this tool, when it is one. */
+    val mcpServer: String? = null,
+    /** Mode the run is in, for the "stop asking" line. */
+    val looserMode: PermissionMode? = null,
 ) {
     val response = CompletableDeferred<Boolean>()
 }
@@ -1376,6 +1403,11 @@ class AgentEngine(
             "${call.name} needs approval here, and side questions never ask for it. Answer from the context you already have.")
         val args = try { json.parseToJsonElement(call.argumentsJson).jsonObject }
             catch (e: Exception) { return ToolResult(false, "Invalid tool arguments: ${e.message}") }
+        // A side question never writes, even when a tool's read-only label is
+        // broader than the call (http_request POST, an MCP tool, ...).
+        if (com.androidharness.app.tools.ToolRisk.tier(tool, args) != com.androidharness.app.tools.RiskTier.READ) {
+            return ToolResult(false, refusal(call.name))
+        }
         val route = try { WorkspaceToolRouting.route(tool, args, context.workspace, ToolContext(context.workspace, context.sandboxOff, context.sessionId))
                 .also { WorkspaceToolRouting.requireStorage(tool, args, it) } }
             catch (e: CancellationException) { throw e }
@@ -1770,6 +1802,17 @@ class AgentEngine(
         val grantKey = route.binding?.let { "workspace:${it.id}:$baseGrantKey" } ?: baseGrantKey
         val isSdkInstall = call.name == com.androidharness.app.tools.AndroidSdkInstallTool.NAME
         val isPkgInstall = call.name == "pkg_install" || isSdkInstall
+        val tier = com.androidharness.app.tools.ToolRisk.tier(tool, parsedArgs)
+        val mcpServer = com.androidharness.app.tools.ToolRisk.mcpServerOf(call.name)
+        val folder = com.androidharness.app.tools.ToolRisk.folderTarget(route, tool, parsedArgs)
+        val folderGranted = folder?.let { target ->
+            sessionAllowedTools.any { key ->
+                key.startsWith("folder:") && com.androidharness.app.tools.ToolRisk.folderCovers(key.removePrefix("folder:"), target)
+            }
+        } == true
+        val toolGranted = "tool:${call.name}" in sessionAllowedTools
+        val serverGranted = mcpServer?.let { "mcp:$it" in sessionAllowedTools } == true
+        val looserMode = mode.nextLooserMode
         // Claude Code's PermissionRequest hook can answer an approval prompt; Notification hooks hear that one is shown.
         suspend fun askUser(request: ApprovalRequest): Boolean {
             if (hooked) {
@@ -1790,17 +1833,20 @@ class AgentEngine(
         val approved = when {
             hookAsk != null && !isPkgInstall && tool !is com.androidharness.app.tools.AppSettingsChangeTool &&
                 tool !is com.androidharness.app.tools.AppPluginsTool -> askUser(ApprovalRequest(call,
-                "Plugin hook asks for approval (${hookAsk.take(300)}) · ${tool.description}", computeDiffPreview(call, workspace) ?: command?.take(400), "hook:${call.id}"))
+                "Plugin hook asks for approval (${hookAsk.take(300)}) · ${tool.description}", computeDiffPreview(call, workspace) ?: command?.take(400), "hook:${call.id}",
+                tier = com.androidharness.app.tools.RiskTier.DANGEROUS))
             configPermission == "ask" -> {
                 val request = ApprovalRequest(call, "Project configuration requires confirmation · ${tool.description}",
-                    computeDiffPreview(call, workspace) ?: command?.take(400), "config:${runConfig?.config?.fingerprint}:$grantKey")
+                    computeDiffPreview(call, workspace) ?: command?.take(400), "config:${runConfig?.config?.fingerprint}:$grantKey",
+                    tier = com.androidharness.app.tools.RiskTier.DANGEROUS)
                 askUser(request)
             }
             tool is com.androidharness.app.tools.AppSettingsChangeTool -> {
                 // The tool decides: sensitive settings ask in every mode, the rest follow the user's choice.
                 val preview = tool.approvalPreview(parsedArgs, mode)
                 if (preview == null) true else {
-                    val request = ApprovalRequest(call, "Change app settings", preview, "app_settings:${call.id}")
+                    val request = ApprovalRequest(call, "Change app settings", preview, "app_settings:${call.id}",
+                        tier = com.androidharness.app.tools.RiskTier.DANGEROUS)
                     emitEvent(AgentEvent.ApprovalNeeded(request))
                     request.response.await()
                 }
@@ -1809,7 +1855,8 @@ class AgentEngine(
                 // Installing, switching on, auto-updating and uninstalling can start or remove code, so they ask in every mode.
                 val preview = tool.approvalPreview(parsedArgs, mode)
                 if (preview == null) true else {
-                    val request = ApprovalRequest(call, "Manage plugins", preview, "app_plugins:${call.id}")
+                    val request = ApprovalRequest(call, "Manage plugins", preview, "app_plugins:${call.id}",
+                        tier = com.androidharness.app.tools.RiskTier.DANGEROUS)
                     emitEvent(AgentEvent.ApprovalNeeded(request))
                     request.response.await()
                 }
@@ -1827,13 +1874,15 @@ class AgentEngine(
                     com.androidharness.app.tools.ReminderTools.TIMER -> "Start a timer"
                     else -> "Set a reminder"
                 }
-                val request = ApprovalRequest(call, label, preview, "reminder:${call.id}")
+                val request = ApprovalRequest(call, label, preview, "reminder:${call.id}",
+                    tier = com.androidharness.app.tools.RiskTier.DANGEROUS)
                 emitEvent(AgentEvent.ApprovalNeeded(request))
                 request.response.await()
             }
             tool is com.androidharness.app.tools.AutomationCreateTool -> {
                 // A schedule later runs unattended, so it is confirmed in every mode and never remembered.
-                val request = ApprovalRequest(call, "Schedule a message in this chat", tool.approvalPreview(parsedArgs), "automation:${call.id}")
+                val request = ApprovalRequest(call, "Schedule a message in this chat", tool.approvalPreview(parsedArgs), "automation:${call.id}",
+                    tier = com.androidharness.app.tools.RiskTier.DANGEROUS)
                 emitEvent(AgentEvent.ApprovalNeeded(request))
                 request.response.await()
             }
@@ -1845,22 +1894,30 @@ class AgentEngine(
                     isSdkInstall -> com.androidharness.app.tools.AndroidSdkInstallTool.preview(call.argumentsJson)
                     else -> computePkgInstallPreview(call)
                 }
-                val request = ApprovalRequest(call, route.label?.let { "$it · ${tool.description}" } ?: tool.description, preview, grantKey)
+                val request = ApprovalRequest(call, route.label?.let { "$it · ${tool.description}" } ?: tool.description, preview, grantKey,
+                    tier = com.androidharness.app.tools.RiskTier.DANGEROUS)
                 emitEvent(AgentEvent.ApprovalNeeded(request))
                 request.response.await()
             }
+            // Dangerous actions ask in every mode, including Full access. They
+            // come before every auto-allow path so hooks and grants cannot skip them.
+            tier == com.androidharness.app.tools.RiskTier.DANGEROUS -> {
+                val preview = computeDiffPreview(call, workspace)
+                    ?: command?.take(400)
+                askUser(ApprovalRequest(call, route.label?.let { "$it · ${tool.description}" } ?: tool.description, preview, grantKey,
+                    tier = tier, folder = folder, mcpServer = mcpServer))
+            }
             mode == PermissionMode.FULL_ACCESS -> true
             hookAllow -> true
-            (if (route.binding != null) grantKey in sessionAllowedTools else com.androidharness.app.tools.ShellPolicy.isGranted(call.name, command, sessionAllowedTools)) -> true
+            (if (route.binding != null) grantKey in sessionAllowedTools else com.androidharness.app.tools.ShellPolicy.isGranted(call.name, command, sessionAllowedTools)) ||
+                toolGranted || serverGranted || folderGranted -> true
             mode == PermissionMode.FULL_AUTO -> true
-            // Saving a short memory touches only the app's memory table, never
-            // the workspace. It should not interrupt a normal conversation.
-            call.name == "remember" -> true
-            mode == PermissionMode.CONFIRM_RISKY && tool.isReadOnly -> true
+            !com.androidharness.app.tools.RiskDecisions.asks(mode, tier) -> true
             else -> {
                 val preview = computeDiffPreview(call, workspace)
                     ?: command?.take(400)
-                val request = ApprovalRequest(call, route.label?.let { "$it · ${tool.description}" } ?: tool.description, preview, grantKey)
+                val request = ApprovalRequest(call, route.label?.let { "$it · ${tool.description}" } ?: tool.description, preview, grantKey,
+                    tier = tier, folder = folder, mcpServer = mcpServer, looserMode = looserMode)
                 askUser(request)
             }
         }

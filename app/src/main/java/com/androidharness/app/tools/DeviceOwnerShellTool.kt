@@ -16,6 +16,8 @@ class DeviceOwnerShellTool(private val manager: DhizukuManager, private val acce
         "timeout_seconds" to Schema.integer("Timeout in seconds; default 30, maximum 120."),
     ), required = listOf("command"))
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier =
+        ShellRisk.tier(args["command"]?.jsonPrimitive?.content.orEmpty())
     override fun isAvailable(ctx: ToolContext) = ctx.workspace !is com.androidharness.app.workspace.SshFs &&
         manager.state.value.status == DhizukuStatus.GRANTED
 

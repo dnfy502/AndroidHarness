@@ -53,6 +53,7 @@ class RememberTool(private val memory: MemoryRepository) : Tool {
         required = listOf("text"),
     )
     override val isReadOnly = false
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         if (!memory.isEnabled(ctx.sessionId)) throw ToolFailure("Memory is off for this section in Settings > Memory.")

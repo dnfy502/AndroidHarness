@@ -28,7 +28,12 @@ class McpToolAdapter(
             "Tool provided by the '$serverName' MCP server."
         }
     override val parametersSchema: JsonObject = normalizeMcpSchema(info.inputSchema)
-    override val isReadOnly: Boolean = false
+    override val isReadOnly: Boolean = info.readOnlyHint == true
+    override fun riskTier(args: JsonObject): RiskTier = when {
+        info.destructiveHint == true -> RiskTier.DANGEROUS
+        info.readOnlyHint == true -> RiskTier.READ
+        else -> RiskTier.WRITE
+    }
     override fun isAvailable(ctx: ToolContext): Boolean = connection.isAlive
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {

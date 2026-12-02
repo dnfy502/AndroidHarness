@@ -49,6 +49,13 @@ interface Tool {
     val parametersSchema: JsonObject
     val isReadOnly: Boolean
 
+    /**
+     * Permission tier for this call. Arguments matter: a GET is not a DELETE,
+     * and `ls` is not `rm`. The default follows [isReadOnly]; tools that can
+     * act destructively override [RiskTier.WRITE]/[RiskTier.DANGEROUS].
+     */
+    fun riskTier(args: JsonObject): RiskTier = if (isReadOnly) RiskTier.READ else RiskTier.WRITE
+
     fun isAvailable(ctx: ToolContext): Boolean = true
 
     suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult

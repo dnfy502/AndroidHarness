@@ -67,6 +67,8 @@ class AutomationCreateTool(private val host: AutomationToolHost) : Tool {
         required = listOf("prompt", "schedule"),
     )
 
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.DANGEROUS
+
     /** What the user sees on the approval card, or a reason the request is malformed. */
     fun approvalPreview(args: JsonObject): String {
         val draft = runCatching { draft(args, now = System.currentTimeMillis()) }
@@ -182,6 +184,10 @@ class AutomationManageTool(private val host: AutomationToolHost) : Tool {
         ),
         required = listOf("id", "action"),
     )
+
+    // Deleting or pausing a schedule changes what runs unattended later.
+    override fun riskTier(args: JsonObject): RiskTier =
+        if (args.str("action")?.lowercase() in setOf("delete", "pause")) RiskTier.DANGEROUS else RiskTier.WRITE
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val id = args.str("id") ?: return ToolResult(false, "id is required")

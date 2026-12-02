@@ -479,6 +479,11 @@ class HttpRequestTool(
     )
     override val isReadOnly = true
 
+    override fun riskTier(args: JsonObject): RiskTier {
+        val method = (args["method"]?.jsonPrimitive?.content ?: "GET").uppercase()
+        return if (method == "GET" || method == "HEAD") RiskTier.READ else RiskTier.DANGEROUS
+    }
+
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult =
         withContext(Dispatchers.IO) {
             val url = args["url"]?.jsonPrimitive?.content

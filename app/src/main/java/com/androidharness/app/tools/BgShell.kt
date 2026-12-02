@@ -29,6 +29,9 @@ class ShellBackgroundTool(
     )
     override val isReadOnly = false
 
+    override fun riskTier(args: JsonObject): RiskTier =
+        ShellRisk.tier(args["command"]?.jsonPrimitive?.content.orEmpty())
+
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult =
         withContext(Dispatchers.IO) {
             val rawCommand = args["command"]?.jsonPrimitive?.content

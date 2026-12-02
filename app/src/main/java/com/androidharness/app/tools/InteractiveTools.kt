@@ -64,6 +64,8 @@ class MemoryWriteTool : Tool {
         required = listOf("content"),
     )
     override val isReadOnly = false
+    // Project notes live only inside the app's .harness memory file.
+    override fun riskTier(args: JsonObject): RiskTier = RiskTier.READ
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val content = args["content"]?.jsonPrimitive?.content
