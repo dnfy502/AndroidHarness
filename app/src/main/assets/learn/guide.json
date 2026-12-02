@@ -5394,7 +5394,7 @@
       "id": "updates-and-about",
       "category": "help",
       "title": "Updates, setup, and app information",
-      "summary": "Find your version, reconnect setup, and understand support options.",
+      "summary": "Find your version, reconnect setup, and app information.",
       "location": "Settings → Updates, Setup guide, or About.",
       "before": [
         "A network connection for update checks and external support pages."
@@ -5413,8 +5413,8 @@
           "body": "Use Setup to review the onboarding choices and required permissions/connections. Check each choice rather than assuming a reinstall is necessary."
         },
         {
-          "title": "Find credits and support",
-          "body": "About lists source/licence/credits and available support or donation links. A donation supports the app; it does not buy API credits or a provider subscription."
+          "title": "Find credits and licence",
+          "body": "About lists the app's source, licence and credits for the open-source projects it builds on."
         }
       ],
       "outcome": "You know the installed version, available update/setup path, and where the app’s own information lives.",

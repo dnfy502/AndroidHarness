@@ -97,7 +97,6 @@ class DesktopInputDeviceTest {
         tap("Delete"); tap("Delete chat")
         await { runBlocking { c.sessions.session(first) == null } }
         await { find("What is on your mind?") != null }
-        assertNotNull(find("Donate"))
         assertNotNull(find("Native other chat"))
     }
 
