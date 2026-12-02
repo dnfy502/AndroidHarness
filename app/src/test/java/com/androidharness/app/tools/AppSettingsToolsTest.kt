@@ -236,9 +236,9 @@ class AppSettingsToolsTest {
     }
 
     @Test fun moreAreasAreReachableAndPrivacyOrReachChangesAsk() {
-        listOf("chat_search_code_chats", "code_search_chat_chats", "stream_stall_timeout", "stream_file_writes_as_text", "live_mode",
+        listOf("stream_stall_timeout", "stream_file_writes_as_text", "live_mode",
             "live_mode_abilities", "local_model_experimental", "storage_cards").forEach { assertNotNull("$it is in the catalog", AgentSettingsCatalog[it]) }
-        listOf("chat_search_code_chats", "code_search_chat_chats", "speech_to_text", "text_to_speech", "live_mode_abilities").forEach {
+        listOf("speech_to_text", "text_to_speech", "live_mode_abilities").forEach {
             assertTrue("$it asks first", AgentSettingsCatalog[it]!!.sensitive)
         }
         val experimental = tool().plan(args("""{"changes":[{"key":"local_model_experimental","value":"true"}]}"""), defaults)

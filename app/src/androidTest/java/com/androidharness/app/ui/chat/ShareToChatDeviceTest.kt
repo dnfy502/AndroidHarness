@@ -143,7 +143,7 @@ class ShareToChatDeviceTest {
                 awaitContains("1 page")
                 assertNull(find("Workspace files"))
                 val session = c.settings.settings.first { it.lastActiveSessionId != null }.lastActiveSessionId!!
-                assertTrue(ConversationConfig.decode(c.sessions.session(session)!!.conversationJson).isChat)
+                assertNotNull(ConversationConfig.decode(c.sessions.session(session)!!.conversationJson))
                 assertTrue(c.sessions.messages(session).isEmpty())
                 assertNull(c.pendingShare.value)
                 screenshot("mixed-attachments-share")

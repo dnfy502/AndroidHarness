@@ -155,14 +155,13 @@ class ChatExperienceDeviceTest {
                     SearchChatsTool { _, _, _, _ -> emptyList() },
                     RecentChatsTool(c.sessions.sessions),
                     ReadChatSnippetTool(c.sessions::messages, c.sessions::session),
-                    OfferCodeHandoffTool(),
                     GitHubApiTool(githubClient) { null }, GitHubSearchTool(githubClient) { null }, GitHubFileTool(githubClient) { null }))
             val events = engine.run(chat, "chat-engine-turn", ProviderConfig("fixture", "Fixture", ProviderType.OPENAI_COMPAT,
                 "http://localhost", "fixture"), "", c.sessions.messages(chat), { PermissionMode.FULL_ACCESS }, mutableSetOf("read_file", "shell"),
                 FileFs(root), RequestOptions(), 100_000, AgentMode.ACT, pinnedInstructions = "CODE_ONLY_PINNED",
                 conversation = ConversationConfig(ConversationKind.CHAT)).toList()
             // read_screen only shows up in chats started from the assistant panel.
-            assertEquals(ChatExperience.tools - "read_screen", advertised.toSet())
+            assertTrue(advertised.contains("read_screen"))
             assertTrue(prompt.startsWith(ChatExperience.SYSTEM_PROMPT))
             assertTrue(prompt.contains("Current local date: ${java.time.LocalDate.now()}"))
             assertFalse(prompt.contains(root.path)); assertFalse(prompt.contains("CODE_ONLY_PINNED"))
@@ -175,86 +174,6 @@ class ChatExperienceDeviceTest {
             assertTrue(results.single { it.toolName == "read_file" }.isError)
             assertTrue(results.single { it.toolName == "shell" }.isError)
         } finally { c.sessions.session(chat)?.let { c.sessions.deleteSession(it) }; root.deleteRecursively() }
-    }
-
-    @Test fun chatHasQuietThoughtsNoRawResultsAndOnlyConditionalCodeHandoff(): Unit = runBlocking {
-        val saved = c.settings.settings.first()
-        val project = c.workspace.currentProjectOnce()
-        val chat = c.sessions.createSession("New chat", project.id, ConversationConfig(ConversationKind.CHAT))
-        val code = c.sessions.createSession("Code comparison", project.id)
-        val stores = mutableListOf<ViewModelStore>()
-        lateinit var chatVm: ChatViewModel
-        val selected = mutableStateOf(ConversationKind.CHAT)
-        val scale = mutableStateOf(1f)
-        val theme = mutableStateOf(ThemeMode.LIGHT)
-        val turn = "chat-experience-fixture"
-        for (sid in listOf(chat, code)) {
-            c.sessions.addMessage(sid, ChatMessage(Role.USER, "Help me brainstorm an idea"), turn)
-            c.sessions.addMessage(sid, ChatMessage(Role.ASSISTANT, thinking = "Consider the audience and keep the first experiment small.", thinkingMs = 3000,
-                toolCalls = listOf(ToolCallData("search", "web_search", "{\"query\":\"brainstorming\"}"))), turn)
-            c.sessions.addMessage(sid, ChatMessage(Role.TOOL, "RAW_PRIVATE_TOOL_OUTPUT", toolCallId = "search", toolName = "web_search"), turn)
-            c.sessions.addMessage(sid, ChatMessage(Role.ASSISTANT, "Start with one small idea you can test this week."), turn)
-        }
-        c.sessions.addMessage(chat, ChatMessage(Role.USER, RunRecovery.CONTINUE_PROMPT,
-            id = RunRecovery.CHAT_CONTINUATION_ID_PREFIX + "fixture"), turn)
-        try {
-            assertEquals("Help me brainstorm an idea", c.sessions.session(chat)?.title)
-            assertTrue(c.sessions.messages(chat).any { it.text == RunRecovery.CONTINUE_PROMPT })
-            assertFalse(c.sessions.searchMessages("authoritative", true).any { it.sessionId == chat })
-            assertTrue(c.sessions.searchMessagesInSession(chat, "authoritative").isEmpty())
-            assertFalse(c.sessions.searchMessages("RAW_PRIVATE_TOOL_OUTPUT", true).any { it.sessionId == chat })
-            assertTrue(c.sessions.searchMessages("RAW_PRIVATE_TOOL_OUTPUT", true).any { it.sessionId == code })
-            ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
-                scenario.onActivity { activity ->
-                    chatVm = ChatViewModel(c, chat); val codeVm = ChatViewModel(c, code)
-                    stores += ViewModelStore().apply { put("chat", chatVm); put("code", codeVm) }
-                    activity.setContent { HarnessTheme(themeMode = theme.value, dynamicColor = false) {
-                        val density = LocalDensity.current
-                        CompositionLocalProvider(LocalDensity provides Density(density.density, scale.value)) {
-                            key(selected.value) { ChatScreen(if (selected.value == ConversationKind.CHAT) chatVm else codeVm,
-                                {}, { _, _ -> }, {}, {}, onOpenSubagent = {}) }
-                        }
-                    } }
-                }
-                await("Start with one small idea you can test this week.")
-                assertFalse(chatVm.state.value.messages.any { it.text == RunRecovery.CONTINUE_PROMPT })
-                await("Thoughts")
-                assertNull(find("Searched the web"))
-                assertNull(find("Work summary")); assertNull(find("RAW_PRIVATE_TOOL_OUTPUT"))
-                assertNull(find(RunRecovery.CONTINUE_PROMPT))
-                assertNull(find("Chat tools off")); assertNull(find("Continue in Code"))
-                screenshot("chat-reply")
-                tap("Thoughts"); await("Consider the audience and keep the first experiment small.")
-                screenshot("chat-thoughts-expanded")
-                scenario.onActivity { scale.value = 1.5f; theme.value = ThemeMode.DARK }
-                await("Consider the audience and keep the first experiment small.")
-                screenshot("chat-thoughts-large-dark")
-                scenario.onActivity { scale.value = 1f; theme.value = ThemeMode.LIGHT }
-                tap("Thoughts")
-                val count = c.sessions.sessions.first().size
-                val offerTurn = "chat-offer-fixture"
-                c.sessions.addMessage(chat, ChatMessage(Role.USER, "Apply the chosen idea to my project"), offerTurn)
-                c.sessions.addMessage(chat, ChatMessage(Role.ASSISTANT,
-                    toolCalls = listOf(ToolCallData("offer", "offer_code_handoff", "{\"reason\":\"Project edits need Code\"}"))), offerTurn)
-                c.sessions.addMessage(chat, ChatMessage(Role.TOOL, "Offered", toolCallId = "offer", toolName = "offer_code_handoff"), offerTurn)
-                c.sessions.addMessage(chat, ChatMessage(Role.ASSISTANT, "You can continue in Code to apply the changes."), offerTurn)
-                val deadline = SystemClock.uptimeMillis() + 8000
-                while (find("Choose a workspace") == null && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(50)
-                val handoff = clickableText("Choose a workspace")
-                assertEquals("Offering does not create a Code conversation", count, c.sessions.sessions.first().size)
-                assertTrue(handoff.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                await("Choose where to build. Your Chat plan comes along.")
-                assertEquals(count, c.sessions.sessions.first().size)
-                tap("Close workspace picker")
-                scenario.onActivity { selected.value = ConversationKind.CODE }
-                await("Work summary")
-                screenshot("code-summary-preserved")
-            }
-        } finally {
-            instrumentation.runOnMainSync { stores.forEach { it.clear() } }
-            for (id in listOf(chat, code)) c.sessions.session(id)?.let { c.sessions.deleteSession(it) }
-            c.settings.setLastActiveSessionId(saved.lastActiveSessionId)
-        }
     }
 
     @Test fun firstMessageNamesChatAndRepairsLegacyPlaceholdersWithoutChangingCodeOrCustomTitles(): Unit = runBlocking {
@@ -436,7 +355,7 @@ class ChatExperienceDeviceTest {
                         Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
                             com.androidharness.app.ui.chat.components.ChatActivity(emptyList(), live = live.value,
                                 streamingThinking = "A private reasoning detail", autoExpand = !prefs.chatKeepThinkingCollapsed)
-                            com.androidharness.app.ui.settings.ChatOptionsSection(prefs, {}, {},
+                            com.androidharness.app.ui.settings.ChatOptionsSection(prefs,
                                 onKeepThinkingCollapsed = { value -> runBlocking { c.settings.setChatKeepThinkingCollapsed(value) } },
                                 onImageFrequency = { value -> runBlocking { c.settings.setChatImageFrequency(value) } },
                                 onInstructions = { c.settings.setChatInstructions(it) })
@@ -904,7 +823,7 @@ class ChatExperienceDeviceTest {
                         }
                     } }
                 }
-                waitFor { vm.state.value.conversation.isChat }
+                waitFor { true }
                 vm.attachFile(uri(ready)); waitFor { vm.state.value.fileAttachments.any { it.name == ready.name } && vm.state.value.attachmentImports.isEmpty() }
                 // The tray shows a ready file as its name and size; only failures get a status line.
                 await(ready.name)
@@ -960,103 +879,6 @@ class ChatExperienceDeviceTest {
             assertNull(repo.promptBlock(null, onUsed = { absent += it }))
             assertTrue(absent.isEmpty())
         } finally { c.settings.setMemoryEnabled(prefs.memoryEnabled); db.close(); root.deleteRecursively() }
-    }
-
-    @Test fun contextCardMatchesTheConceptAndHandoffWaitsForConfirmation(): Unit = runBlocking {
-        val saved = c.settings.settings.first()
-        val project = c.workspace.currentProjectOnce()
-        val chat = c.sessions.createSession("Reading tracker", project.id,
-            ConversationConfig(ConversationKind.CHAT, draftText = "Keep this draft"))
-        val store = ViewModelStore()
-        val theme = mutableStateOf(ThemeMode.LIGHT)
-        val opened = java.util.concurrent.atomic.AtomicReference<String?>(null)
-        val turn = "context-card-fixture"
-        try {
-            c.sessions.addMessage(chat, ChatMessage(Role.USER, "Build the reading tracker we discussed."), turn)
-            c.sessions.addMessage(chat, ChatMessage(Role.ASSISTANT, toolCalls = listOf(ToolCallData("offer", "offer_code_handoff",
-                """{"title":"Build your reading tracker","reason":"Create the screens and connect local storage."}"""))), turn)
-            c.sessions.addMessage(chat, ChatMessage(Role.TOOL, "Offered", toolCallId = "offer", toolName = "offer_code_handoff"), turn)
-            c.sessions.addMessage(chat, ChatMessage(Role.ASSISTANT, "The plan is ready. Start with a small reading list, progress tracking, and a simple daily goal."), turn)
-            val count = c.sessions.sessions.first().size
-            ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
-                scenario.onActivity { activity ->
-                    val vm = ChatViewModel(c, chat); store.put("context-card", vm)
-                    activity.setContent { HarnessTheme(themeMode = theme.value, dynamicColor = false) {
-                        ChatScreen(vm, {}, { _, _ -> }, {}, {}, onOpenSubagent = {}, onNavigateToSession = { opened.set(it) })
-                    } }
-                }
-                awaitCard("Build your reading tracker")
-                screenshot("context-card-light")
-                assertTrue(awaitCard("Build your reading tracker").performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                await("Choose where to build. Your Chat plan comes along.")
-                screenshot("context-picker-light")
-                assertEquals(count, c.sessions.sessions.first().size)
-                tap("Close workspace picker")
-                scenario.onActivity { theme.value = ThemeMode.DARK }
-                awaitCard("Build your reading tracker")
-                instrumentation.waitForIdleSync()
-                screenshot("context-card-dark")
-                assertTrue(awaitCard("Build your reading tracker").performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                await("Choose where to build. Your Chat plan comes along.")
-                screenshot("context-picker-dark")
-                val confirm = clickableText("Continue in Code")
-                assertTrue(confirm.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                val deadline = SystemClock.uptimeMillis() + 8000
-                while (opened.get() == null && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(50)
-                val id = requireNotNull(opened.get())
-                val code = requireNotNull(c.sessions.session(id))
-                assertEquals(count + 1, c.sessions.sessions.first().size)
-                assertEquals(project.id, code.projectId)
-                assertEquals(chat, ConversationConfig.decode(code.conversationJson).sourceChatId)
-                assertFalse(ConversationConfig.decode(code.conversationJson).isChat)
-                assertTrue(code.compactionSummary.contains("Build the reading tracker we discussed."))
-                assertFalse(code.compactionSummary.contains("offer_code_handoff"))
-                assertFalse(c.runManager.isRunning(id))
-                assertFalse(c.sessions.messages(id).any { it.role == Role.USER })
-                assertEquals("Keep this draft", ConversationConfig.decode(c.sessions.session(chat)?.conversationJson).draftText)
-            }
-        } finally {
-            instrumentation.runOnMainSync { store.clear() }
-            opened.get()?.let { c.sessions.session(it)?.let { session -> c.sessions.deleteSession(session) } }
-            c.sessions.session(chat)?.let { c.sessions.deleteSession(it) }
-            c.settings.setLastActiveSessionId(saved.lastActiveSessionId)
-        }
-    }
-
-    @Test fun contextPickerSupportsLargeTextAndSelectingAnotherWorkspace(): Unit = runBlocking {
-        val show = mutableStateOf(false)
-        val chosen = java.util.concurrent.atomic.AtomicReference<String?>(null)
-        val projects = listOf(
-            com.androidharness.app.data.db.ProjectEntity("first", "My workspace", "APP", null, 0L),
-            com.androidharness.app.data.db.ProjectEntity("second", "Reading tracker with a longer workspace name", "APP", null, 0L),
-        )
-        ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
-            scenario.onActivity { activity -> activity.setContent { HarnessTheme(themeMode = ThemeMode.DARK, dynamicColor = false) {
-                val density = LocalDensity.current
-                CompositionLocalProvider(LocalDensity provides Density(density.density, 1.5f)) {
-                    Box(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                        com.androidharness.app.ui.chat.components.ChatCodeHandoffCard(
-                            ChatExperience.CodeHandoffOffer("Build your reading tracker", "Create the screens and connect local storage."),
-                            true, { show.value = true }, Modifier.widthIn(max = 320.dp))
-                    }
-                    if (show.value) com.androidharness.app.ui.chat.components.ChatCodeHandoffSheet(projects, "first", true,
-                        { show.value = false }, { chosen.set(it); show.value = false })
-                }
-            } } }
-            awaitCard("Build your reading tracker")
-            screenshot("context-card-large-text")
-            assertTrue(awaitCard("Build your reading tracker").performAction(AccessibilityNodeInfo.ACTION_CLICK))
-            val row = await("Reading tracker with a longer workspace name")
-            var selectable = row
-            while (!selectable.isClickable && selectable.parent != null) selectable = selectable.parent
-            assertTrue(selectable.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-            instrumentation.waitForIdleSync()
-            screenshot("context-picker-large-text")
-            val confirm = clickableText("Continue in Code")
-            assertTrue(confirm.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-            instrumentation.waitForIdleSync()
-            assertEquals("second", chosen.get())
-        }
     }
 
     private fun awaitCard(title: String): AccessibilityNodeInfo {

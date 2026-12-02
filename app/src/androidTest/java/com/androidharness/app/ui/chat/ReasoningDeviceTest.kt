@@ -60,8 +60,7 @@ class ReasoningDeviceTest {
         engine.run("thinking-metrics-fixture", "turn",
             ProviderConfig("fixture", "Fixture", ProviderType.OPENAI_COMPAT, "https://fixture.invalid", "fixture-model"),
             "fixture", listOf(ChatMessage(Role.USER, "Question")), { PermissionMode.CONFIRM_ALL }, mutableSetOf(),
-            com.androidharness.app.workspace.FileFs(context.cacheDir), RequestOptions(), 32_000, AgentMode.ACT,
-            repoMapEnabled = false).collect { events += it }
+            com.androidharness.app.workspace.FileFs(context.cacheDir), RequestOptions(), 32_000, AgentMode.ACT, repoMapEnabled = false).collect { events += it }
         val message = events.filterIsInstance<AgentEvent.AssistantCommitted>().single().message
         assertEquals(42, message.generation.reasoningTokens)
         assertEquals(42, events.filterIsInstance<AgentEvent.Usage>().single().reasoningTokens)
@@ -118,13 +117,12 @@ class ReasoningDeviceTest {
                 ) {
                     Surface(Modifier.fillMaxSize()) {
                         Column {
-                            MainHeader("Long model", false, label, AgentMode.ACT,
-                                thinkingLevel = ThinkingLevel.MAX,
+                            MainHeader("Long model", false, label,                                 thinkingLevel = ThinkingLevel.MAX,
                                 thinkingLevels = listOf(ThinkingLevel.LOW, ThinkingLevel.HIGH, ThinkingLevel.MAX),
                                 permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                                 conversation = ConversationConfig(ConversationKind.CHAT),
                                 onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {}, onSetThinking = {},
-                                onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {},
+                                onSetPermission = {}, onOpenContext = {}, onOpenUndo = {},
                                 onOpenFiles = {}, onOpenGitHub = {})
                         }
                     }
@@ -156,12 +154,11 @@ class ReasoningDeviceTest {
                 ) {
                     Surface(Modifier.fillMaxSize()) {
                         Column {
-                            MainHeader("Popup position", false, label.value, AgentMode.ACT,
-                                thinkingLevel = ThinkingLevel.MAX,
+                            MainHeader("Popup position", false, label.value,                                 thinkingLevel = ThinkingLevel.MAX,
                                 thinkingLevels = listOf(ThinkingLevel.LOW, ThinkingLevel.HIGH, ThinkingLevel.MAX),
                                 permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                                 onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {}, onSetThinking = {},
-                                onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {},
+                                onSetPermission = {}, onOpenContext = {}, onOpenUndo = {},
                                 onOpenFiles = {}, onOpenGitHub = {}, onCustomizeThinking = {}, onAddThinkingLevel = {})
                         }
                     }
@@ -250,11 +247,10 @@ class ReasoningDeviceTest {
                         customReasoning = state.reasoningConfigs, customThinkingLevels = state.customThinkingLevels)
                     val resolved = options.resolveThinking(config)
                     Surface(Modifier.fillMaxSize()) { Column {
-                        MainHeader("Detected reasoning", false, config.model, AgentMode.ACT,
-                            thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
+                        MainHeader("Detected reasoning", false, config.model,                             thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
                             permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                             onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {}, onSetThinking = model::setThinkingLevel,
-                            onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {},
+                            onSetPermission = {}, onOpenContext = {}, onOpenUndo = {},
                             onOpenFiles = {}, onOpenGitHub = {}, thinkingResolved = resolved, onCustomizeThinking = { editing.value = true },
                             onSetCustomThinking = { model.setCustomThinking(config, it) })
                         if (editing.value) CustomReasoningSheet(config, state.reasoningConfigs[CustomReasoning.key(config)],
@@ -410,11 +406,10 @@ class ReasoningDeviceTest {
                         val resolved = ThinkingSpecs.resolve(provider.value, selected.value)
                         androidx.compose.runtime.CompositionLocalProvider(com.androidharness.app.ui.LocalDesktopLayout provides
                             (InstrumentationRegistry.getArguments().getString("desktop") == "true")) {
-                        MainHeader("Reasoning controls", true, provider.value.model, AgentMode.ACT,
-                            thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
+                        MainHeader("Reasoning controls", true, provider.value.model,                             thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
                             permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                             onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {}, onSetThinking = { selected.value = it },
-                            onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {},
+                            onSetPermission = {}, onOpenContext = {}, onOpenUndo = {},
                             onOpenFiles = {}, onOpenGitHub = {}, thinkingResolved = resolved)
                         }
                         ThinkingBlock("Short summary")
@@ -468,11 +463,10 @@ class ReasoningDeviceTest {
                         val resolved = options.resolveThinking(config)
                         androidx.compose.runtime.CompositionLocalProvider(com.androidharness.app.ui.LocalDesktopLayout provides
                             (InstrumentationRegistry.getArguments().getString("desktop") == "true")) {
-                        MainHeader("Custom reasoning", false, "DeepSeek", AgentMode.ACT,
-                            thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
+                        MainHeader("Custom reasoning", false, "DeepSeek",                             thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
                             permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                             onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {}, onSetThinking = {},
-                            onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {},
+                            onSetPermission = {}, onOpenContext = {}, onOpenUndo = {},
                             onOpenFiles = {}, onOpenGitHub = { githubOpens.value++ }, thinkingResolved = resolved,
                             onCustomizeThinking = { adding.value = false; editing.value = true },
                             onAddThinkingLevel = { adding.value = true; editing.value = true },

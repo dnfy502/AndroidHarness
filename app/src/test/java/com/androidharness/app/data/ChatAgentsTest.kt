@@ -21,30 +21,6 @@ class ChatAgentsTest {
         assertEquals(original, Json.decodeFromString(ChatAgentProfile.serializer(), Json.encodeToString(ChatAgentProfile.serializer(), original)))
     }
 
-    @Test fun agentToolsAreASubsetOfChatAndCannotGrantCodeOrUnselectedSkills() {
-        val tools = ChatAgentPolicy.tools(agent.copy(capabilities = emptySet(), memory = AgentMemory.OFF))
-        assertFalse(tools.any { it in setOf("shell", "read_file", "write_file", "task", "skill_view", "remember", "recall", "web_search", "github_api", "view_chat_image") })
-        assertTrue(tools.containsAll(setOf("read_chat_text", "search_chats")))
-        assertTrue(ChatAgentPolicy.tools(agent).contains("web_search"))
-        assertTrue(ChatAgentPolicy.tools(agent.copy(skills = listOf(AgentSkill("test", "Instructions")))).contains("skill_view"))
-        assertTrue(ChatAgentPolicy.tools(agent.copy(knowledge = listOf(AgentKnowledge(name = "a", text = "b")))).contains("search_agent_knowledge"))
-        assertNull(ConversationConfig().allowedTools)
-    }
-
-    @Test fun historyRequiresMatchingAgentOrExplicitSharedAccess() {
-        val regular = ConversationConfig(ConversationKind.CHAT)
-        val code = ConversationConfig()
-        val own = regular.copy(agent = agent)
-        val foreign = regular.copy(agent = agent.copy(id = "writer"))
-        assertTrue(ChatAgentPolicy.canReadHistory(own, own.copy(draftText = "other")))
-        for (target in listOf(regular, code, foreign)) assertFalse(ChatAgentPolicy.canReadHistory(own, target))
-        assertFalse(ChatAgentPolicy.canReadHistory(regular, own))
-        val shared = own.copy(agent = agent.copy(sharedHistory = true))
-        assertTrue(ChatAgentPolicy.canReadHistory(shared, regular))
-        assertTrue(ChatAgentPolicy.canReadHistory(shared, code))
-        assertFalse(ChatAgentPolicy.canReadHistory(shared, foreign))
-    }
-
     @Test fun privateMemoriesDoNotEnterOrdinaryOrOtherAgentsPrompts() {
         val private = memory("own", "tutor")
         assertTrue(MemoryAccess.belongsTo(private, MemorySection.CHAT, "tutor"))

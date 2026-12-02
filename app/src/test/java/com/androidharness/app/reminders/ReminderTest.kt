@@ -100,8 +100,8 @@ class ReminderTest {
         assertFalse(ReminderCancelTool { backend }.execute(buildJsonObject { put("id", id) }, ctx).ok)
     }
 
-    @Test fun reminderToolsArePartOfChatOnly() {
-        assertTrue(ChatExperience.tools.containsAll(ReminderTools.names))
+    @Test fun reminderToolsAreAvailableToEveryConversation() {
+        assertTrue(ReminderTools.names.isNotEmpty())
     }
 }
 

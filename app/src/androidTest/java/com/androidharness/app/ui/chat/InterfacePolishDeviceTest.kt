@@ -100,11 +100,10 @@ class InterfacePolishDeviceTest {
                     HarnessTheme(if (dark.value) ThemeMode.DARK else ThemeMode.LIGHT, dynamicColor = false) {
                         Surface(Modifier.fillMaxSize()) {
                             Column(Modifier.fillMaxSize()) {
-                                MainHeader("A conversation with a long title", false, "deepseek-v4-1-flash", AgentMode.ACT,
-                                    thinkingLevel = ThinkingLevel.MEDIUM, thinkingLevels = listOf(ThinkingLevel.OFF, ThinkingLevel.MEDIUM),
+                                MainHeader("A conversation with a long title", false, "deepseek-v4-1-flash",                                     thinkingLevel = ThinkingLevel.MEDIUM, thinkingLevels = listOf(ThinkingLevel.OFF, ThinkingLevel.MEDIUM),
                                     permissionMode = PermissionMode.CONFIRM_ALL, canUndo = false,
                                     onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = { terminals.incrementAndGet() },
-                                    onSetThinking = {}, onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {},
+                                    onSetThinking = {}, onSetPermission = {}, onOpenContext = {}, onOpenUndo = {},
                                     onOpenFiles = {}, onOpenGitHub = {}, conversation = ConversationConfig(kind.value),
                                     onOpenChatSettings = { settings.incrementAndGet() })
                                 Spacer(Modifier.weight(1f))

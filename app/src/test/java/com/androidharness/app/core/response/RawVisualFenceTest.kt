@@ -81,6 +81,5 @@ class RawVisualFenceTest {
             assertTrue(prompt.contains("visual_guide"))
             assertTrue(prompt.contains("hx-card"))
         }
-        assertTrue("visual_guide" in ChatExperience.tools)
     }
 }

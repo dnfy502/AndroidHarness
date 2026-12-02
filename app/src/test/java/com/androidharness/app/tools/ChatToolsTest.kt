@@ -25,14 +25,4 @@ class ChatToolsTest {
             try { tool.execute(buildJsonObject { put("offset", 0) }, ctx); fail() } catch (_: ToolFailure) { }
         } finally { root.deleteRecursively() }
     }
-
-    @Test fun handoffToolOnlyOffersItNeverStartsExecution(): Unit = runBlocking {
-        val root = Files.createTempDirectory("chat-handoff").toFile()
-        try {
-            val result = OfferCodeHandoffTool().execute(buildJsonObject { put("title", "Apply the project changes"); put("reason", "Editing the project needs Code") }, ToolContext(FileFs(root), sessionId = "chat"))
-            assertTrue(result.ok)
-            assertTrue(root.listFiles().orEmpty().isEmpty())
-            assertTrue(result.output.contains("must choose"))
-        } finally { root.deleteRecursively() }
-    }
 }

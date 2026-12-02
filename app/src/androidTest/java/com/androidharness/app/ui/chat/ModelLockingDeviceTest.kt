@@ -96,14 +96,6 @@ class ModelLockingDeviceTest {
             awaitRun(b, "Beta request")
             assertEquals(listOf("alpha-model", "beta-model"), requests.toList())
             assertFalse(c.runManager.controls.flow(a).value.allowModelFallback)
-            onMain { vmA.toggleDualPlanning() }
-            assertEquals(AgentMode.PLAN, vmA.state.value.mode)
-            onMain { vmA.send("Plan request") }
-            awaitRun(a, "Plan request")
-            assertEquals("plan-model", requests.last())
-            onMain { vmA.executePendingPlan() }
-            awaitRun(a, "The plan above is approved. Execute it step by step now.")
-            assertEquals("exec-model", requests.last())
             // Shared choices and automation defaults are not rewritten by private chat picks.
             assertEquals("alpha-model", c.settings.settings.first().activeModel)
             c.chatModels.setShared(b, true)

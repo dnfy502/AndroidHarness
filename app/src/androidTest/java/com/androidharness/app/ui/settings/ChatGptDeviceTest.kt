@@ -89,12 +89,11 @@ class ChatGptDeviceTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> activity.setContent { MaterialTheme {
                 val effort = remember { mutableStateOf(ChatGptThinking.selected(model, ThinkingLevel.ULTRA)!!) }
-                MainHeader(sessionTitle = "ChatGPT check", busy = false, pickerLabel = model.id, mode = AgentMode.ACT,
-                    thinkingLevel = effort.value,
+                MainHeader(sessionTitle = "ChatGPT check", busy = false, pickerLabel = model.id, thinkingLevel = effort.value,
                     thinkingLevels = ChatGptThinking.levels(model), permissionMode = PermissionMode.CONFIRM_RISKY,
                     canUndo = false, onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {},
                     onSetThinking = { effort.value = it; picked.set(it) },
-                    onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {}, onOpenFiles = {},
+                    onSetPermission = {}, onOpenContext = {}, onOpenUndo = {}, onOpenFiles = {},
                     onOpenGitHub = {})
             } } }
             val level = waitForText("Max")
@@ -215,8 +214,7 @@ class ChatGptDeviceTest {
                 container.engine.run(sessionId = "chatgpt-live-fixture", turnId = "chatgpt-live-turn", config = config,
                     apiKey = "managed-oauth", history = listOf(ChatMessage(Role.USER, "Use read_file to read fixture.txt. Reply only with the exact file contents.")),
                     permissionMode = { PermissionMode.CONFIRM_RISKY }, sessionAllowedTools = mutableSetOf(), workspace = FileFs(root),
-                    options = RequestOptions(thinking = ThinkingLevel.OFF), maxContextTokens = 128_000, mode = AgentMode.ACT,
-                    maxIterations = 3, repoMapEnabled = false,
+                    options = RequestOptions(thinking = ThinkingLevel.OFF), maxContextTokens = 128_000, mode = AgentMode.ACT, maxIterations = 3, repoMapEnabled = false,
                 ).collect { events += it }
             }
             assertFalse("${events.filterIsInstance<AgentEvent.Error>()}; failureType=${(ProviderFactory.chatGptProvider as? ChatGptProvider)?.lastFailureType}", events.any { it is AgentEvent.Error })
@@ -277,8 +275,7 @@ data: {"type":"response.completed","response":{"status":"completed","output":[]}
                 container.engine.run(sessionId = "chatgpt-device-fixture", turnId = "chatgpt-device-turn", config = config,
                     apiKey = "managed-oauth", history = listOf(ChatMessage(Role.USER, "Read fixture.txt")),
                     permissionMode = { PermissionMode.CONFIRM_RISKY }, sessionAllowedTools = mutableSetOf(),
-                    workspace = FileFs(root), options = RequestOptions(), maxContextTokens = 128_000, mode = AgentMode.ACT,
-                    maxIterations = 3, repoMapEnabled = false,
+                    workspace = FileFs(root), options = RequestOptions(), maxContextTokens = 128_000, mode = AgentMode.ACT, maxIterations = 3, repoMapEnabled = false,
                 ).collect { events += it }
             }
             assertFalse(events.filterIsInstance<AgentEvent.Error>().toString(), events.any { it is AgentEvent.Error })

@@ -59,7 +59,7 @@ class ChatSelectionDeviceTest {
                                     activity = { null }, onNewChat = {}, onChat = {}, onMessage = {}, onProjectChat = {}, onProjects = {},
                                     onChatActions = {}, onAction = { _, _ -> }, onBuild = {}, onTerminal = {}, onAutomation = {}, onProviders = {}, onSettings = {},
                                     workspaceLabel = "Workspaces", workspaceSummary = "", onWorkspaces = {}, onCollapse = {}, currentRoute = null,
-                                    chatOnly = chatOnly, selectedChats = selection, onSelectedChatsChange = { selection = it },
+                                     selectedChats = selection, onSelectedChatsChange = { selection = it },
                                     onSelectedChatsAction = { ids, action -> if (action == SidebarChatAction.DETAILS) details.set(ids) })
                             }
                             }

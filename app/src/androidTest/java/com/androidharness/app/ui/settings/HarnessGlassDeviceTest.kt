@@ -153,7 +153,7 @@ class HarnessGlassDeviceTest {
                     host.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     host.setContent {
                         HarnessTheme(themeMode = ThemeMode.DARK, dynamicColor = false, glassEnabled = true, liquidGlass = true) {
-                            com.androidharness.app.ui.theme.HarnessCanvasBackdrop(com.androidharness.app.data.HarnessCanvasSettings(enabled = false), true, Modifier.fillMaxSize()) {
+                            com.androidharness.app.ui.theme.HarnessCanvasBackdrop(com.androidharness.app.data.HarnessCanvasSettings(enabled = false), Modifier.fillMaxSize()) {
                             val rasterScene = requireNotNull(com.androidharness.app.ui.theme.rememberHarnessGlassScene())
                             val rasterBackdrop = rememberCombinedBackdrop(requireNotNull(LocalHarnessGlassBackdrop.current), rasterScene)
                             Box(Modifier.fillMaxSize().safeDrawingPadding().recordHarnessGlassScene(LocalHarnessGlassScene.current)) {

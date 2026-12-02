@@ -104,11 +104,10 @@ class WebPreviewShortcutDeviceTest {
                             Surface(Modifier.fillMaxSize().statusBarsPadding()) {
                                 Column {
                                     MainHeader(sessionTitle = "Website preview", busy = false,
-                                        pickerLabel = "Provider / long-model-name", mode = AgentMode.ACT,
-                                        thinkingLevel = ThinkingLevel.MEDIUM, thinkingLevels = listOf(ThinkingLevel.OFF, ThinkingLevel.MEDIUM),
+                                        pickerLabel = "Provider / long-model-name", thinkingLevel = ThinkingLevel.MEDIUM, thinkingLevels = listOf(ThinkingLevel.OFF, ThinkingLevel.MEDIUM),
                                         permissionMode = PermissionMode.CONFIRM_RISKY, canUndo = false,
                                         onOpenDrawer = {}, onPickModel = {}, onOpenTerminal = {}, onSetThinking = {},
-                                        onSetPermission = {}, onSetMode = {}, onOpenContext = {}, onOpenUndo = {},
+                                        onSetPermission = {}, onOpenContext = {}, onOpenUndo = {},
                                         onOpenFiles = {}, onOpenGitHub = {}, showWebPreviewShortcut = show.value,
                                         onOpenWebPreview = { clicked.value = true })
                                 }

@@ -141,7 +141,7 @@ class PersonalThemeDeviceTest {
             for (kind in listOf(ConversationKind.CODE, ConversationKind.CHAT)) {
                 ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                     scenario.onActivity { activity ->
-                        val vm = ChatViewModel(c, null, kind)
+                        val vm = ChatViewModel(c, null)
                         models.put(kind.name, vm)
                         activity.setContent {
                             val current by repository.settings.collectAsState(initial = saved)
