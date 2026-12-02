@@ -253,7 +253,7 @@ internal fun ApprovalCard(
                         Text(uiContext.getString(R.string.approval_always_mcp_server, server))
                     }
                 }
-                if (com.androidharness.app.agent.GrantPolicy.canSave(approval.grantKey) || folder != null || approval.mcpServer != null) {
+                if (com.androidharness.app.agent.GrantPolicy.canSave(approval.grantKey) || approval.folder != null || approval.mcpServer != null) {
                     TextButton(onClick = { onApprove(ApprovalChoice.ALWAYS) }) {
                         Text(uiContext.getString(if (isShell) R.string.approval_always_command else R.string.approval_always_tool))
                     }

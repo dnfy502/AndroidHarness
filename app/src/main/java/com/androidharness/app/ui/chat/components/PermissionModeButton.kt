@@ -192,13 +192,14 @@ internal fun PermissionModeBadge(
 ) {
     val tint = mode.tint()
     val label = mode.shortLabel()
+    val context = LocalContext.current
     androidx.compose.material3.Surface(
         onClick = onClick,
         shape = RoundedCornerShape(50),
         color = tint.copy(alpha = .12f),
         contentColor = tint,
         modifier = modifier.heightIn(min = 32.dp).semantics {
-            contentDescription = androidx.compose.ui.platform.LocalContext.current.getString(R.string.ui_permission, label)
+            contentDescription = context.getString(R.string.ui_permission, label)
         },
     ) {
         Row(

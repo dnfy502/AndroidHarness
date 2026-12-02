@@ -1,5 +1,6 @@
 package com.androidharness.app.tools.mcp
 
+import com.androidharness.app.tools.RiskTier
 import com.androidharness.app.tools.Tool
 import com.androidharness.app.tools.ToolContext
 import com.androidharness.app.tools.ToolFailure

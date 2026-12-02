@@ -351,7 +351,7 @@ private fun DesktopConversationHeader(
     title: String, busy: Boolean, model: String, thinking: ThinkingLevel, levels: List<ThinkingLevel>,
     mode: AgentMode, permission: PermissionMode,
     onModel: () -> Unit, onThinking: (ThinkingLevel) -> Unit, onMode: (AgentMode) -> Unit,
-    onPermission: (PermissionMode) -> Unit, onContext: () -> Unit, onUndo: () -> Unit,
+    onPermission: () -> Unit, onContext: () -> Unit, onUndo: () -> Unit,
     canUndo: Boolean, onGitHub: () -> Unit, canGitHub: Boolean, onPreview: () -> Unit,
     thinkingResolved: com.androidharness.app.agent.ThinkingSpecs.ResolvedThinking?,
     onCustomizeThinking: (() -> Unit)?,
