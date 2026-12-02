@@ -211,15 +211,15 @@ internal class AppSettingsChangeTool(
     }
 
     /**
-     * The approval text when this call must wait for the user, or null when it
-     * can run straight away. Sensitive settings always ask, in every mode.
+     * The approval text when this call must wait for the user, or null when
+     * there is nothing to change. Settings are a dangerous action, so every
+     * real change asks in every mode.
      */
     suspend fun approvalPreview(args: JsonObject, mode: PermissionMode): String? {
         val current = settings()
         if (current.agentSettingsAccess == AgentSettingsAccess.OFF) return null
         val plan = plan(args, current, skills())
         if (plan.empty) return null
-        if (!plan.sensitive && current.agentSettingsAccess == AgentSettingsAccess.ALLOWED && mode != PermissionMode.CONFIRM_ALL) return null
         return buildString {
             plan.changes.forEach { appendLine("${it.setting.key}: ${it.before.ifEmpty { "(empty)" }.take(120)} → ${it.after.ifEmpty { "(empty)" }.take(120)}${if (it.setting.sensitive) "  (sensitive)" else ""}") }
             plan.sections?.let { appendLine("Your sections: ${it.done.joinToString("; ")}") }

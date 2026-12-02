@@ -106,13 +106,11 @@ internal class AppPluginsTool(
         if (plugin.replacing != null) appendLine("This updates an installed plugin.")
     }.trim()
 
-    /** The approval text when this call must wait for the user, or null when it can run straight away. */
+    /** The approval text; plugin changes are dangerous and ask in every mode. */
     suspend fun approvalPreview(args: JsonObject, mode: PermissionMode): String? {
         if (manager == null || !changes(args)) return null
         val current = settings()
         if (current.agentSettingsAccess == AgentSettingsAccess.OFF) return null
-        val sensitive = sensitive(args)
-        if (!sensitive && current.agentSettingsAccess == AgentSettingsAccess.ALLOWED && mode != PermissionMode.CONFIRM_ALL) return null
         return when (action(args)) {
             "install" -> {
                 val plugin = args.text("token")?.let { synchronized(lock) { prepared[it] } } ?: return null

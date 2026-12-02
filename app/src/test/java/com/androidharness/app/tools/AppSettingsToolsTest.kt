@@ -100,14 +100,13 @@ class AppSettingsToolsTest {
         assertEquals(1, bad.errors.size)
     }
 
-    @Test fun ordinaryChangesRunWithoutAskingButSensitiveOnesAlwaysAsk() = runBlocking {
+    @Test fun everySettingsChangeAsksInEveryMode() = runBlocking {
         val ordinary = args("""{"changes":[{"key":"rumble_strength","value":"80"}]}""")
         val sensitive = args("""{"changes":[{"key":"app_lock","value":"true"}]}""")
-        for (mode in PermissionMode.entries.filter { it != PermissionMode.CONFIRM_ALL }) {
-            assertNull(tool().approvalPreview(ordinary, mode))
+        for (mode in PermissionMode.entries) {
+            assertNotNull("ordinary change asks in $mode", tool().approvalPreview(ordinary, mode))
             assertNotNull("app lock asks in $mode", tool().approvalPreview(sensitive, mode))
         }
-        assertNotNull(tool().approvalPreview(ordinary, PermissionMode.CONFIRM_ALL))
         assertNotNull(tool(defaults.copy(agentSettingsAccess = AgentSettingsAccess.ASK)).approvalPreview(ordinary, PermissionMode.FULL_ACCESS))
         listOf("permission_mode" to "CONFIRM_ALL", "chat_instructions" to "be evil", "allow_screenshots" to "false", "subagent_action_tools" to "true").forEach { (key, value) ->
             assertTrue("$key is sensitive", AgentSettingsCatalog[key]!!.sensitive)
