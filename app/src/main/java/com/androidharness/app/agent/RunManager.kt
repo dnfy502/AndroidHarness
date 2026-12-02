@@ -336,7 +336,7 @@ class RunManager(
                     val config = saved.provider ?: return@withLock
                     val key = if (config.id == com.androidharness.app.llm.HarnessProvider.ID) providers.harnessApiKey()
                         else config.effectiveApiKey(providers.apiKey(config.id))
-                    startRunLocked(sessionId, "", emptyList(), config, key, settings.settings.first().permissionMode,
+                    startRunLocked(sessionId, "", emptyList(), config, key, effectivePermissionMode(sessionId),
                         AgentMode.valueOf(saved.mode), saved.maxOutput, saved.maxContext,
                         ThinkingLevel.valueOf(saved.thinking), saved.maxIterations, onlyIfIdle = true, notifyOnFinish = false,
                         subagentContinuation = true)
@@ -428,6 +428,17 @@ class RunManager(
      * when null). Returns the session id. The run executes on an app-wide
      * scope, it is not tied to any ViewModel.
      */
+    /**
+     * A conversation's own mode, else its project's default, else the app
+     * default. Re-read between rounds so a header change applies mid-run.
+     */
+    internal suspend fun effectivePermissionMode(sessionId: String): PermissionMode {
+        val session = sessions.session(sessionId)
+        com.androidharness.app.data.ConversationConfig.decode(session?.conversationJson).permissionMode?.let { return it }
+        val settings = settings.settings.first()
+        return session?.workProjectId?.let { settings.projectPermissionModes[it] } ?: settings.permissionMode
+    }
+
     suspend fun startRun(
         sessionId: String?,
         text: String,
@@ -693,7 +704,7 @@ class RunManager(
                     // Live read: flipping the permission mode mid-run applies
                     // from the very next tool call, not the next message.
                     permissionMode = {
-                        runCatching { settings.settings.first().permissionMode }
+                        runCatching { effectivePermissionMode(sid) }
                             .getOrDefault(permissionMode)
                     },
                     sessionAllowedTools = allowedTools[sid] ?: mutableSetOf(),
@@ -712,7 +723,7 @@ class RunManager(
                     maxIterations = maxIterations,
                     // Connected MCP servers ride into this run; a failing
                     // server must never block the run itself.
-                    extraTools = if (conversation.isChat || runWorkspace is ChatWorkspaceFs) emptyList() else mcp?.activeTools(runWorkspace, loadedConfiguration, settings.settings.first().permissionMode, "$sid:$turnId").orEmpty(),
+                    extraTools = if (conversation.isChat || runWorkspace is ChatWorkspaceFs) emptyList() else mcp?.activeTools(runWorkspace, loadedConfiguration, permissionMode, "$sid:$turnId").orEmpty(),
                     projectConfiguration = projectConfiguration,
                     pluginsApproved = projectToolsApproved,
                     resolveSubagentModel = modelResolver::resolve,
@@ -848,7 +859,7 @@ class RunManager(
                             if (continuing) TaskBudget(saved.limits, saved.usedTokens, saved.usedCost, saved.elapsedMs).check()
                             val prompt = (action as? RunFollowUps.Action.Send)?.prompt
                             startRunLocked(sid, prompt?.text.orEmpty(), emptyList(), saved.provider ?: runConfig, apiKey,
-                                settings.settings.first().permissionMode, mode, maxOutputTokens,
+                                effectivePermissionMode(sid), mode, maxOutputTokens,
                                 maxContextTokens, thinking, maxIterations, workspaceOverride = runWorkspace,
                                 notifyOnFinish = notifyOnFinish, resume = continuing, queuedPromptId = prompt?.id,
                                 followUpRunId = ended.runId, allowModelFallback = saved.allowModelFallback)
@@ -863,7 +874,7 @@ class RunManager(
                 } }
                 if (checkGoal) continueGoal(sid, ended.runId, turnId, runConfig, apiKey, contextLimit, notifyOnFinish) { prompt ->
                     startRunLocked(sid, prompt, emptyList(), controls.flow(sid).value.provider ?: runConfig, apiKey,
-                        settings.settings.first().permissionMode, mode, maxOutputTokens,
+                        effectivePermissionMode(sid), mode, maxOutputTokens,
                         maxContextTokens, thinking, maxIterations, workspaceOverride = runWorkspace,
                         notifyOnFinish = notifyOnFinish, followUpRunId = ended.runId,
                         allowModelFallback = controls.flow(sid).value.allowModelFallback, goalContinuation = true)
@@ -1142,22 +1153,26 @@ class RunManager(
     // User actions during a run
     // ------------------------------------------------------------------
 
-    fun approve(sessionId: String, rememberForSession: Boolean) {
+    fun approve(sessionId: String, choice: ApprovalChoice) {
         val state = stateOf(sessionId).value
         val pending = state.pendingApproval ?: return
-        resolveApproval(sessionId, state.turnId ?: return, pending.call.id, true, rememberForSession)
+        resolveApproval(sessionId, state.turnId ?: return, pending.call.id, true, choice)
     }
+
+    /** Notification and remote buttons keep the old yes/no shape. */
+    fun approve(sessionId: String, rememberForSession: Boolean) =
+        approve(sessionId, if (rememberForSession) ApprovalChoice.ALWAYS else ApprovalChoice.ONCE)
 
     fun deny(sessionId: String) {
         val state = stateOf(sessionId).value
-        resolveApproval(sessionId, state.turnId ?: return, state.pendingApproval?.call?.id ?: return, false, false)
+        resolveApproval(sessionId, state.turnId ?: return, state.pendingApproval?.call?.id ?: return, false, ApprovalChoice.ONCE)
     }
 
     /** A delayed Telegram button can resolve only the exact run and tool shown on that button. */
     fun respondToRemoteApproval(sessionId: String, turnId: String, callId: String, allow: Boolean, fingerprint: String? = null): Boolean =
-        resolveApproval(sessionId, turnId, callId, allow, false, fingerprint)
+        resolveApproval(sessionId, turnId, callId, allow, ApprovalChoice.ONCE, fingerprint)
 
-    private fun resolveApproval(sessionId: String, turnId: String, callId: String, allow: Boolean, remember: Boolean, fingerprint: String? = null): Boolean {
+    private fun resolveApproval(sessionId: String, turnId: String, callId: String, allow: Boolean, choice: ApprovalChoice, fingerprint: String? = null): Boolean {
         val live = stateOf(sessionId)
         while (true) {
             val current = live.value
@@ -1165,8 +1180,20 @@ class RunManager(
             if (current.turnId != turnId || pending.call.id != callId) return false
             if (fingerprint != null && RemotePromptIdentity.approval(pending) != fingerprint) return false
             if (!live.compareAndSet(current, current.copy(pendingApproval = null))) continue
-            if (allow && remember) synchronized(lock) { grantStore.remember(sessionId, pending.grantKey) }
+            if (allow) synchronized(lock) { rememberApproval(sessionId, pending, choice) }
             return pending.response.complete(allow)
+        }
+    }
+
+    /** Saves what the card offered: this tool, this folder, this MCP server, or this shell signature. */
+    private fun rememberApproval(sessionId: String, pending: ApprovalRequest, choice: ApprovalChoice) {
+        when (choice) {
+            ApprovalChoice.ONCE -> Unit
+            ApprovalChoice.ALWAYS ->
+                if (com.androidharness.app.tools.ShellPolicy.isShellTool(pending.call.name)) grantStore.remember(sessionId, pending.grantKey)
+                else grantStore.rememberGlobal(sessionId, "$TOOL_GRANT_PREFIX${pending.call.name}")
+            ApprovalChoice.FOLDER -> pending.folder?.let { grantStore.rememberGlobal(sessionId, "$FOLDER_GRANT_PREFIX$it") }
+            ApprovalChoice.SERVER -> pending.mcpServer?.let { grantStore.rememberGlobal(sessionId, "$MCP_GRANT_PREFIX$it") }
         }
     }
 
@@ -1405,7 +1432,7 @@ class RunManager(
                 try {
                     val config = saved.provider ?: error("Saved provider is unavailable")
                     startRunLocked(sessionId, prompt.text, emptyList(), config, apiKey,
-                        settings.settings.first().permissionMode, AgentMode.valueOf(saved.mode), saved.maxOutput,
+                        effectivePermissionMode(sessionId), AgentMode.valueOf(saved.mode), saved.maxOutput,
                         saved.maxContext, ThinkingLevel.valueOf(saved.thinking), saved.maxIterations,
                         workspaceOverride = workspace.forSession(sessionId), queuedPromptId = prompt.id, onlyIfIdle = true,
                         allowModelFallback = saved.allowModelFallback)
@@ -1426,7 +1453,7 @@ class RunManager(
         TaskBudget(saved.limits, saved.usedTokens, saved.usedCost, saved.elapsedMs).check()
         val fs = workspace.forSession(sessionId)
         require(fs.displayPath == saved.workspacePath) { "The original workspace has changed" }
-        startRun(sessionId, "", emptyList(), config, apiKey, settings.settings.first().permissionMode,
+        startRun(sessionId, "", emptyList(), config, apiKey, effectivePermissionMode(sessionId),
             AgentMode.valueOf(saved.mode), saved.maxOutput, saved.maxContext,
             ThinkingLevel.valueOf(saved.thinking), saved.maxIterations, workspaceOverride = fs, resume = true,
             onlyIfIdle = true, automationRunId = automationRunId, notifyOnFinish = notifyOnFinish,

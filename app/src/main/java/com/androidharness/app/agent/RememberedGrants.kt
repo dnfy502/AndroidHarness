@@ -9,6 +9,12 @@ import java.util.concurrent.ConcurrentHashMap
  * when [persistence] is given and [GrantPolicy] allows it, it is also saved for
  * its workspace so later runs start with it already approved.
  */
+/** Saved grants not tied to one workspace: tool names, folders and MCP servers. */
+internal const val GLOBAL_WORKSPACE = "*"
+internal const val TOOL_GRANT_PREFIX = "tool:"
+internal const val FOLDER_GRANT_PREFIX = "folder:"
+internal const val MCP_GRANT_PREFIX = "mcp:"
+
 internal class RememberedGrants(private val persistence: GrantPersistence? = null) {
     /** [saved] grants outlive the run that created them; [sessionId] is blank for those. */
     data class Grant(val sessionId: String, val workspacePath: String, val key: String, val saved: Boolean = false)
@@ -28,7 +34,10 @@ internal class RememberedGrants(private val persistence: GrantPersistence? = nul
     /** [useSaved] false starts the run with nothing pre-approved, for Confirm everything. */
     @Synchronized fun start(sessionId: String, workspacePath: String, useSaved: Boolean = true): MutableSet<String> {
         val keys = ConcurrentHashMap.newKeySet<String>()
-        if (useSaved) saved[workspacePath]?.let(keys::addAll)
+        if (useSaved) {
+            saved[workspacePath]?.let(keys::addAll)
+            saved[GLOBAL_WORKSPACE]?.let(keys::addAll)
+        }
         runs[sessionId] = Run(workspacePath, keys)
         publish()
         return keys
@@ -44,10 +53,20 @@ internal class RememberedGrants(private val persistence: GrantPersistence? = nul
         return keep
     }
 
+    /** Saves a grant that follows the user across workspaces, such as a tool or folder. */
+    @Synchronized fun rememberGlobal(sessionId: String, key: String): Boolean {
+        runs[sessionId]?.keys?.add(key)
+        val keep = persistence != null && GrantPolicy.canSave(key)
+        if (keep && saved.getOrPut(GLOBAL_WORKSPACE) { sortedSetOf() }.add(key)) persistence?.save(snapshot())
+        publish()
+        return keep
+    }
+
     @Synchronized fun revoke(grant: Grant) {
         if (grant.saved) {
             removeSaved(grant.workspacePath, grant.key)
-            runs.values.filter { it.workspacePath == grant.workspacePath }.forEach { it.keys.remove(grant.key) }
+            if (grant.workspacePath == GLOBAL_WORKSPACE) runs.values.forEach { it.keys.remove(grant.key) }
+            else runs.values.filter { it.workspacePath == grant.workspacePath }.forEach { it.keys.remove(grant.key) }
         } else {
             runs[grant.sessionId]?.takeIf { it.workspacePath == grant.workspacePath }?.keys?.remove(grant.key)
         }

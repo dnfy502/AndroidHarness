@@ -56,7 +56,14 @@ internal object GrantPolicy {
     fun canSave(key: String): Boolean {
         if (key.startsWith("config:") || key.startsWith("app_settings:")) return false
         val base = key.replace(workspacePrefix, "")
-        if (base.isBlank() || base in neverSaved || base.startsWith(PHONE_CONTROL_KEY)) return false
+        if (base.isBlank()) return false
+        if (base.startsWith(FOLDER_GRANT_PREFIX)) return base.length > FOLDER_GRANT_PREFIX.length
+        if (base.startsWith(MCP_GRANT_PREFIX)) return base.length > MCP_GRANT_PREFIX.length
+        if (base.startsWith(TOOL_GRANT_PREFIX)) {
+            val name = base.removePrefix(TOOL_GRANT_PREFIX)
+            return name.isNotBlank() && name !in neverSaved && !name.startsWith(PHONE_CONTROL_KEY)
+        }
+        if (base in neverSaved || base.startsWith(PHONE_CONTROL_KEY)) return false
         val hash = base.indexOf('#')
         if (hash < 0) return true
         val tool = base.substring(0, hash)

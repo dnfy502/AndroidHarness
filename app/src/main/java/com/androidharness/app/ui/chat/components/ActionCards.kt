@@ -56,8 +56,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.androidharness.app.agent.ApprovalChoice
 import com.androidharness.app.agent.ApprovalRequest
+import com.androidharness.app.agent.PermissionMode
 import com.androidharness.app.agent.describeToolCall
+import com.androidharness.app.tools.RiskTier
+import com.androidharness.app.ui.common.localizedOption
 import com.androidharness.app.data.env.EnvState
 import com.androidharness.app.ui.common.PackageInstallProgress
 import com.androidharness.app.ui.common.packageProgress
@@ -110,11 +114,12 @@ private const val PHONE_ONE_COMMAND = "\n\nCommand:"
 @Composable
 internal fun ApprovalCard(
     approval: ApprovalRequest,
-    onApprove: (Boolean) -> Unit,
+    onApprove: (ApprovalChoice) -> Unit,
     onDeny: () -> Unit,
+    onLoosen: ((PermissionMode) -> Unit)? = null,
 ) {
     if (approval.call.name == com.androidharness.app.tools.AndroidSdkInstallTool.NAME) {
-        AndroidBuildToolsApprovalCard(approval, onApprove = { onApprove(false) }, onDeny = onDeny)
+        AndroidBuildToolsApprovalCard(approval, onApprove = { onApprove(ApprovalChoice.ONCE) }, onDeny = onDeny)
         return
     }
     val uiContext = androidx.compose.ui.platform.LocalContext.current
@@ -126,6 +131,9 @@ internal fun ApprovalCard(
     // Phone control is allowed for the whole chat at once, so it has one Allow button.
     val isPhone = approval.isPhoneControl
     val isRiskyPhone = approval.isRiskyPhoneControl
+    // Dangerous cards keep only Deny / Allow once.
+    val dangerous = approval.tier == RiskTier.DANGEROUS || isPkg || isSchedule || isPullRequest
+    val isShell = com.androidharness.app.tools.ShellPolicy.isShellTool(approval.call.name)
     val scheme = MaterialTheme.colorScheme
     ActionCard(
         title = when {
@@ -153,14 +161,7 @@ internal fun ApprovalCard(
         iconTint = if (isRiskyPhone) scheme.error else if (isPkg) scheme.tertiary else scheme.primary,
         actions = {
             TextButton(onClick = onDeny) { Text(if (isPkg) uiContext.getString(R.string.ui_decline) else uiContext.getString(R.string.ui_deny)) }
-            if (!isPkg && !isSchedule && !isPhone) {
-                // Only approvals that are safe to keep are saved, anything else lasts for this run.
-                val saved = com.androidharness.app.agent.GrantPolicy.canSave(approval.grantKey)
-                FilledTonalButton(onClick = { onApprove(true) }) {
-                    Text(uiContext.getString(if (saved) R.string.ui_always else R.string.approval_for_this_run))
-                }
-            }
-            Button(onClick = { onApprove(false) }) {
+            Button(onClick = { onApprove(ApprovalChoice.ONCE) }) {
                 Text(uiContext.getString(when {
                     isRiskyPhone -> R.string.phone_control_allow_once
                     isPhone -> R.string.phone_control_allow
@@ -236,6 +237,33 @@ internal fun ApprovalCard(
         if (approval.diffPreview == null) {
             Spacer(Modifier.height(10.dp))
             CodePanel(prettyArgs(approval.call.argumentsJson), label = approval.call.name)
+        }
+        if (!dangerous && !isPhone) {
+            Spacer(Modifier.height(8.dp))
+            HorizontalDivider(color = scheme.outlineVariant.copy(alpha = .5f))
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+                approval.folder?.let { folder ->
+                    val name = folder.trimEnd('/').substringAfterLast('/').ifEmpty { folder }
+                    TextButton(onClick = { onApprove(ApprovalChoice.FOLDER) }) {
+                        Text(uiContext.getString(R.string.approval_always_folder, name), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                approval.mcpServer?.let { server ->
+                    TextButton(onClick = { onApprove(ApprovalChoice.SERVER) }) {
+                        Text(uiContext.getString(R.string.approval_always_mcp_server, server))
+                    }
+                }
+                if (com.androidharness.app.agent.GrantPolicy.canSave(approval.grantKey) || folder != null || approval.mcpServer != null) {
+                    TextButton(onClick = { onApprove(ApprovalChoice.ALWAYS) }) {
+                        Text(uiContext.getString(if (isShell) R.string.approval_always_command else R.string.approval_always_tool))
+                    }
+                }
+                approval.looserMode?.let { looser ->
+                    if (onLoosen != null) TextButton(onClick = { onLoosen(looser) }) {
+                        Text(uiContext.getString(R.string.approval_stop_asking, localizedOption(looser.label)))
+                    }
+                }
+            }
         }
     }
 }
