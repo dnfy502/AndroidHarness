@@ -414,7 +414,7 @@
     <string name="settings_providers_search_placeholder">"ارائه دهندگان یا مدل ها را جستجو کنید"</string>
     <string name="settings_providers_search_all_models">"جستجو در تمام مدل ها"</string>
     <string name="settings_permissions_title">مجوزهای ذخیره‌شده</string>
-    <string name="settings_permissions_note">فقط برای فضای کاری فعلی. «همیشه» اینجا ذخیره می‌شود و تا زمانی که لغو نکنید برای هر اجرای جدید اعمال می‌شود. تأیید shell شامل یک فرمان مانند git status است. نصب‌ها، پوش‌ها، درخواست‌های کشش و فرمان‌های باز هرگز ذخیره نمی‌شوند. لغو مجوز باعث می‌شود در صورت نیاز دوباره تأیید گرفته شود؛ عملیاتی که قبلاً تأیید شده است متوقف نمی‌شود. «تأیید همه اقدامات» مجوزهای ذخیره‌شده را نادیده می‌گیرد و حالت‌های کاملاً خودکار و دسترسی کامل همچنان می‌توانند این درخواست‌ها را دور بزنند.</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">برای این فضای کاری ذخیره شد</string>
     <string name="settings_permissions_revoke_all">لغو همه</string>
     <string name="approval_for_this_run">این اجرا</string>

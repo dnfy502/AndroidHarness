@@ -585,10 +585,12 @@ class RunManager(
             autoContinueAttempts = if (resume) it.autoContinueAttempts else 0,
         ) }
         val budget = TaskBudget(record.limits, record.usedTokens, record.usedCost, record.elapsedMs)
+        // Resolve from the conversation so a chat's own mode wins over a caller's global default.
+        val initialMode = effectivePermissionMode(sid)
         synchronized(lock) {
             turnIds[sid] = turnId
             // Confirm everything means every action asks, so saved approvals stay out of those runs.
-            allowedTools[sid] = grantStore.start(sid, runWorkspace.displayPath, useSaved = permissionMode != PermissionMode.CONFIRM_ALL)
+            allowedTools[sid] = grantStore.start(sid, runWorkspace.displayPath, useSaved = initialMode != PermissionMode.CONFIRM_ALL)
             deltaBuffers[sid] = DeltaBuffers()
         }
 

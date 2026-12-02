@@ -414,7 +414,7 @@
     <string name="settings_providers_search_placeholder">"Maghanap ng mga provider o modelo"</string>
     <string name="settings_providers_search_all_models">"Maghanap sa lahat ng mga modelo"</string>
     <string name="settings_permissions_title">"Mga natatandaang pahintulot"</string>
-    <string name="settings_permissions_note">"Kasalukuyang workspace lang. Ang \"Laging\" ay naka-save dito at nalalapat sa bawat bagong pagtakbo hanggang bawiin mo ito. Ang pag-apruba ng shell ay sumasaklaw sa isang utos, tulad ng git status. Ang mga install, push, pull request at bukas na utos ay hindi kailanman naka-save. Ang pagbawi ay nagtatanong muli kung kailan kinakailangan ang pag-apruba; hindi nito mapipigilan ang isang aksyon na naaprubahan na. Ang \"Kumpirmahin ang lahat\" ay binabalewala ang mga naka-save na pahintulot, at ang buong auto at Full access ay maaari pa ring i-bypass ang mga prompt."</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">"Naka-save para sa workspace na ito"</string>
     <string name="settings_permissions_revoke_all">"Bawiin lahat"</string>
     <string name="approval_for_this_run">"Ang pagtakbo na ito"</string>

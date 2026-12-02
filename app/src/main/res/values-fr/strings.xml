@@ -414,7 +414,7 @@
     <string name="settings_providers_search_placeholder">"Rechercher des fournisseurs ou des modèles"</string>
     <string name="settings_providers_search_all_models">"Rechercher tous les modèles"</string>
     <string name="settings_permissions_title">"Autorisations mémorisées"</string>
-    <string name="settings_permissions_note">"Espace de travail actuel uniquement. « Toujours » est enregistré ici et s\'applique à chaque nouvelle exécution jusqu\'à ce que vous le révoquiez. Une approbation de shell couvre une commande, comme git status. Les installations, les envois, les demandes de tirage et les commandes ouvertes ne sont jamais enregistrés. La révocation demande à nouveau quand l\'approbation est requise ; elle ne peut pas arrêter une action déjà approuvée. « Confirmez tout » ignore les autorisations enregistrées, et Entièrement automatique et Accès complet peuvent toujours contourner ces invites."</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">"Enregistré pour cet espace de travail"</string>
     <string name="settings_permissions_revoke_all">"Tout révoquer"</string>
     <string name="approval_for_this_run">"Cette exécution"</string>

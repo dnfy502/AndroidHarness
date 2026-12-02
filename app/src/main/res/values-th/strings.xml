@@ -414,7 +414,7 @@
     <string name="settings_providers_search_placeholder">"ค้นหาผู้ให้บริการหรือรุ่น"</string>
     <string name="settings_providers_search_all_models">"ค้นหาทุกรุ่น"</string>
     <string name="settings_permissions_title">"จำสิทธิ์แล้ว"</string>
-    <string name="settings_permissions_note">"พื้นที่ทำงานปัจจุบันเท่านั้น “เสมอ” จะถูกบันทึกไว้ที่นี่และมีผลกับการรันใหม่ทุกครั้งจนกว่าคุณจะเพิกถอน การอนุมัติ Shell ครอบคลุมคำสั่งเดียว เช่น git status การติดตั้ง การพุช พูลรีเควสต์ และคำสั่งแบบเปิดกว้างจะไม่ถูกบันทึกเลย การเพิกถอนจะถามอีกครั้งเมื่อจำเป็นต้องได้รับการอนุมัติ ไม่สามารถหยุดการดำเนินการที่ได้รับอนุมัติแล้วได้ “ยืนยันทุกอย่าง” จะไม่สนใจสิทธิ์ที่บันทึกไว้ และโหมดอัตโนมัติเต็มรูปแบบกับการเข้าถึงได้เต็มรูปแบบยังคงสามารถข้ามข้อความแจ้งเหล่านี้ได้"</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">"บันทึกไว้สำหรับพื้นที่ทำงานนี้"</string>
     <string name="settings_permissions_revoke_all">"เพิกถอนทั้งหมด"</string>
     <string name="approval_for_this_run">"การรันนี้"</string>

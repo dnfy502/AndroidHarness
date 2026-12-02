@@ -40,6 +40,7 @@ class RiskTierTest {
             "git branch new-branch",
             "git config user.name me",
             "sed -i 's/a/b/' file.txt",
+            "ls | tee files.txt",
         ).forEach { command ->
             assertTrue("expected WRITE or worse: $command", ShellRisk.tier(command) != RiskTier.READ)
         }
@@ -52,6 +53,9 @@ class RiskTierTest {
             "git push",
             "git push origin main",
             "git -C repo push origin feature",
+            "git push > push.log",
+            "sudo -u root rm -rf /tmp/x",
+            "bash -c 'git push origin main'",
             "dd if=/dev/zero of=/dev/block/x",
             "mkfs.ext4 /dev/block/x",
             "chmod -R 777 .",

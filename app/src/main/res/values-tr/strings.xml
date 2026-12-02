@@ -414,7 +414,7 @@
     <string name="settings_providers_search_placeholder">"Sağlayıcıları veya modelleri arayın"</string>
     <string name="settings_providers_search_all_models">"Tüm modelleri arayın"</string>
     <string name="settings_permissions_title">"Hatırlanan izinler"</string>
-    <string name="settings_permissions_note">"Yalnızca mevcut çalışma alanı. “Her zaman” burada saklanır ve siz iptal edene kadar her yeni çalıştırmada geçerli olur. Shell onayı git status gibi tek bir komutu kapsar. Kurulumlar, gönderimler, çekme istekleri ve açık uçlu komutlar hiçbir zaman saklanmaz. İptal etme, onay gerektiğinde tekrar sorar; zaten onaylanmış bir eylemi durduramaz. “Her şeyi onaylayın” kayıtlı izinleri yok sayar ve Tam otomatik ile Tam erişim yine de bu istemleri atlayabilir."</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">"Bu çalışma alanı için kaydedildi"</string>
     <string name="settings_permissions_revoke_all">"Tümünü iptal et"</string>
     <string name="approval_for_this_run">"Bu çalıştırma"</string>

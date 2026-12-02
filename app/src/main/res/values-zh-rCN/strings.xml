@@ -434,7 +434,7 @@
     <string name="settings_providers_search_placeholder">搜索提供商或模型</string>
     <string name="settings_providers_search_all_models">搜索所有模型</string>
     <string name="settings_permissions_title">记住的权限</string>
-    <string name="settings_permissions_note">仅限当前工作区。「始终允许」会保存在这里，并对每次新运行生效，直到你撤销。Shell 批准只覆盖一条命令，例如 git status。安装、推送、拉取请求和开放式命令永远不会保存。撤销后，需要批准时会再次询问；无法阻止已获批准的操作。「每次都确认」会忽略已保存的权限，完全自动和完全访问仍可绕过这些提示。</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">已为此工作区保存</string>
     <string name="settings_permissions_revoke_all">全部撤销</string>
     <string name="approval_for_this_run">本次运行</string>

@@ -414,7 +414,7 @@
     <string name="settings_providers_search_placeholder">"البحث عن مزوّدين أو نماذج"</string>
     <string name="settings_providers_search_all_models">"البحث في كل النماذج"</string>
     <string name="settings_permissions_title">"الأذونات المحفوظة"</string>
-    <string name="settings_permissions_note">"لمساحة العمل الحالية فقط. يُحفظ \"دائماً\" هنا ويُطبَّق على كل تشغيل جديد حتى تلغيه. موافقة shell تغطي أمرًا واحدًا مثل git status. لا تُحفظ عمليات التثبيت والدفع وطلبات السحب والأوامر المفتوحة أبدًا. يؤدي إلغاء الإذن إلى السؤال مجددًا عند الحاجة للموافقة؛ ولا يمكنه إيقاف إجراء وافقت عليه بالفعل. «تأكيد كل إجراء» يتجاهل الأذونات المحفوظة، وقد يتجاوز الوضع التلقائي بالكامل والوصول الكامل هذه الطلبات."</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">"محفوظ لمساحة العمل هذه"</string>
     <string name="settings_permissions_revoke_all">"إلغاء الكل"</string>
     <string name="approval_for_this_run">"هذا التشغيل"</string>

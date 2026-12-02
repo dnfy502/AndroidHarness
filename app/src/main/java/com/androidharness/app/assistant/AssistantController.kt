@@ -242,6 +242,7 @@ internal class AssistantController(private val context: Context, private val c: 
         generation++
         pendingText = wantsText
         pendingShot = wantsShot
+        pendingPermissionMode = null
         quiet()
         mutable.update { AssistantUiState(screenSettled = !wantsText && !wantsShot, modelLabel = it.modelLabel, thinking = it.thinking) }
         session.value = null

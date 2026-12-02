@@ -414,7 +414,7 @@
     <string name="settings_providers_search_placeholder">"Cari pembekal atau model"</string>
     <string name="settings_providers_search_all_models">"Cari semua model"</string>
     <string name="settings_permissions_title">"Keizinan yang diingati"</string>
-    <string name="settings_permissions_note">"Ruang kerja semasa sahaja. \"Sentiasa\" disimpan di sini dan terpakai pada setiap larian baharu sehingga anda menarik baliknya. Kelulusan shell merangkumi satu arahan, seperti git status. Pemasangan, push, permintaan tarik dan arahan terbuka tidak pernah disimpan. Menarik balik akan bertanya lagi apabila kelulusan diperlukan; ia tidak boleh menghentikan tindakan yang telah diluluskan. \"Sahkan semuanya\" mengabaikan kebenaran yang disimpan, dan Auto penuh serta Akses penuh masih boleh memintas gesaan ini."</string>
+    <string name="settings_permissions_note">Current workspace and global grants. “Always” is saved until you revoke it. A shell approval covers one command such as git status; a folder approval covers edits under that folder; an MCP approval covers every tool from that server. Installs, pushes, pull requests, settings, plugin changes and dangerous commands are never saved. Confirm everything ignores saved permissions, and Full auto and Full access can still bypass prompts except for dangerous actions.</string>
     <string name="settings_permissions_saved">"Disimpan untuk ruang kerja ini"</string>
     <string name="settings_permissions_revoke_all">"Tarik balik semua"</string>
     <string name="approval_for_this_run">"Larian ini"</string>

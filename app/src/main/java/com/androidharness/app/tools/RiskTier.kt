@@ -61,7 +61,7 @@ object ShellRisk {
         if (cmd.contains("`") || cmd.contains("$(")) note(RiskTier.WRITE)
         // Any redirection can create or truncate a file. Treat it as a write
         // even when the target is /dev/null: the classifier stays simple.
-        if (cmd.contains('>') || cmd.contains('<')) return if (highest == RiskTier.DANGEROUS) RiskTier.DANGEROUS else RiskTier.WRITE
+        if (cmd.contains('>') || cmd.contains('<')) note(RiskTier.WRITE)
 
         for (segment in segments(cmd)) {
             note(segmentTier(tokens(segment)))
@@ -72,6 +72,17 @@ object ShellRisk {
     /** True for a short flag group such as `-rf` that contains [flag]. */
     private fun isShortFlagWith(token: String, flag: Char): Boolean =
         token.startsWith("-") && !token.startsWith("--") && token.drop(1).any { it == flag }
+
+    /** Drops leading flags (and their values) from a wrapper such as sudo. */
+    private fun skipFlags(tokens: List<String>, valueFlags: Set<String> = emptySet()): List<String> {
+        var rest = tokens
+        while (rest.isNotEmpty() && rest.first().startsWith("-")) {
+            val flag = rest.first()
+            rest = rest.drop(1)
+            if (flag in valueFlags && rest.isNotEmpty()) rest = rest.drop(1)
+        }
+        return rest
+    }
 
     /** Extracts the body of `$(...)` and backtick substitutions. */
     private fun substitutionBodies(command: String): List<String> {
@@ -102,12 +113,28 @@ object ShellRisk {
     }
 
     private fun segmentTier(rawTokens: List<String>): RiskTier {
-        val args = rawTokens.dropWhile { token ->
+        var args = rawTokens.dropWhile { token ->
             token.matches(Regex("""[A-Za-z_][A-Za-z0-9_]*=.*""")) || token == "!" || token == "command" || token == "builtin"
+        }
+        // Wrappers run what follows; classify the wrapped command, not the wrapper.
+        while (true) {
+            val head = args.firstOrNull()?.substringAfterLast('/')?.lowercase() ?: break
+            args = when (head) {
+                "sudo", "doas" -> skipFlags(args.drop(1), valueFlags = setOf("-u", "-g", "-p", "-C", "-h", "-r", "-t", "-U"))
+                "nohup", "time", "exec" -> skipFlags(args.drop(1))
+                "env" -> args.drop(1).dropWhile { it.contains('=') }
+                else -> break
+            }
         }
         if (args.isEmpty()) return RiskTier.READ
         val command = args.first().substringAfterLast('/').lowercase()
         val rest = args.drop(1)
+
+        // A shell running a string is that string.
+        if (command in setOf("sh", "bash", "zsh", "dash", "ash")) {
+            val index = rest.indexOf("-c")
+            if (index >= 0) return tier(rest.getOrNull(index + 1).orEmpty())
+        }
 
         // Destructive regardless of where it appears.
         when {
